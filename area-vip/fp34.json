@@ -1,0 +1,100 @@
+{
+ "formato": 1,
+ "edicion": "fp34",
+ "version": 1,
+ "publicado": "2026-12-06T16:12:08.057Z",
+ "nota": "Extraído del código publicado el 6 dic 2026.",
+ "mostrarDia6": false,
+ "whatsapp": "https://chat.whatsapp.com/4i3gFTNwCDrshcdzwCPZaQ",
+ "previa": {
+  "long": "Domingo 13 de diciembre",
+  "at": "19:00",
+  "zoom": "https://us06web.zoom.us/meeting/register/HQ6ne1m7QW6VLTdoW08wMA"
+ },
+ "miniaturas": {
+  "dia6": "https://files.leadconnectorhq.com/file/6b04a6c2d50d9db796acbac6/areavip-vip6.webp",
+  "dia1": "https://files.leadconnectorhq.com/file/6afafad87c3b573a627d36ac/areavip-dia1.webp",
+  "dia2": "https://files.leadconnectorhq.com/file/6afafad8893246071fbef910/areavip-dia2.webp",
+  "dia3": "https://files.leadconnectorhq.com/file/6afafad86b9476a3ac8a122e/areavip-dia3.webp",
+  "dia4": "https://files.leadconnectorhq.com/file/6afafad854a6494bd6c1e64f/areavip-dia4.webp",
+  "dia5": "https://files.leadconnectorhq.com/file/6afafad854a6494bd6c1e643/areavip-dia5.webp",
+  "vip1": "https://files.leadconnectorhq.com/file/6afafadafdf6b54fd76aac52/areavip-vip1.webp",
+  "vip2": "https://files.leadconnectorhq.com/file/6afafada6223b8139d5bbb19/areavip-vip2.webp",
+  "vip3": "https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f9/areavip-vip3.webp",
+  "vip4": "https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f8/areavip-vip4.webp",
+  "vip6": "https://files.leadconnectorhq.com/file/6b04a6c2d50d9db796acbac6/areavip-vip6.webp"
+ },
+ "dias": {
+  "1": {
+   "fecha": "2026-12-14",
+   "short": "Lun",
+   "wd": "lunes",
+   "num": 14,
+   "long": "Lunes 14 de diciembre",
+   "title": "El nuevo mercado financiero",
+   "vip": "Práctica con los profesores",
+   "live": null,
+   "zoom": "https://us06web.zoom.us/meeting/register/9piZ8GSpRYm-m2QN5OEPJg",
+   "vipAt": "21:00"
+  },
+  "2": {
+   "fecha": "2026-12-15",
+   "short": "Mar",
+   "wd": "martes",
+   "num": 15,
+   "long": "Martes 15 de diciembre",
+   "title": "Pon tu dinero a trabajar",
+   "vip": "Práctica con los profesores",
+   "live": null,
+   "zoom": "https://us06web.zoom.us/meeting/register/PUfIaZhZSLyICa7SvJV9uQ",
+   "vipAt": "21:00"
+  },
+  "3": {
+   "fecha": "2026-12-16",
+   "short": "Mié",
+   "wd": "miércoles",
+   "num": 16,
+   "long": "Miércoles 16 de diciembre",
+   "title": "Financiación 2.0: cómo financiarte con DeFi",
+   "vip": "Práctica con los profesores",
+   "live": null,
+   "zoom": "https://us06web.zoom.us/meeting/register/d3e1SwZcTqywyFIMCbAGAg",
+   "vipAt": "21:00"
+  },
+  "4": {
+   "fecha": "2026-12-17",
+   "short": "Jue",
+   "wd": "jueves",
+   "num": 17,
+   "long": "Jueves 17 de diciembre",
+   "title": "Activos financieros 2.0",
+   "vip": null,
+   "live": null,
+   "zoom": null
+  },
+  "5": {
+   "fecha": "2026-12-18",
+   "short": "Vie",
+   "wd": "viernes",
+   "num": 18,
+   "long": "Viernes 18 de diciembre",
+   "title": "Gestiona mejor tu capital",
+   "vip": null,
+   "live": null,
+   "zoom": null
+  },
+  "6": {
+   "fecha": "2026-12-22",
+   "short": "Mar",
+   "wd": "martes",
+   "num": 22,
+   "long": "Martes 22 de diciembre",
+   "title": "Sesión final VIP: implementa lo aprendido",
+   "vip": null,
+   "live": "https://us06web.zoom.us/meeting/register/Ks2ZGDDsS1uq9Ce2UtpFsg",
+   "zoom": null,
+   "final": true
+  }
+ },
+ "kit": {}
+}

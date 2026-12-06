@@ -2,9 +2,11 @@
  "formato": 1,
  "edicion": "fp33",
  "version": 1,
- "publicado": "2026-11-18T09:45:27.327Z",
- "nota": "Extraído del código de la página publicada (Días 1 y 2).",
- "mostrarDia6": false,
+ "publicado": "2026-12-06T16:12:07.992Z",
+ "nota": "Extraído del código publicado el 6 dic 2026.",
+ "mostrarDia6": true,
+ "whatsapp": "https://sndflw.pro/i/LV5bcpkYNthFuKHTJU95",
+ "previa": null,
  "miniaturas": {
   "dia6": "https://files.leadconnectorhq.com/file/6afafad8a30b968e3fc42c38/areavip-dia6.webp",
   "dia1": "https://files.leadconnectorhq.com/file/6afafad87c3b573a627d36ac/areavip-dia1.webp",
@@ -15,7 +17,8 @@
   "vip1": "https://files.leadconnectorhq.com/file/6afafadafdf6b54fd76aac52/areavip-vip1.webp",
   "vip2": "https://files.leadconnectorhq.com/file/6afafada6223b8139d5bbb19/areavip-vip2.webp",
   "vip3": "https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f9/areavip-vip3.webp",
-  "vip4": "https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f8/areavip-vip4.webp"
+  "vip4": "https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f8/areavip-vip4.webp",
+  "vip6": "https://files.leadconnectorhq.com/file/6b04a6c2d50d9db796acbac6/areavip-vip6.webp"
  },
  "dias": {
   "1": {
@@ -57,7 +60,8 @@
    "vip": "Préstamos",
    "live": "https://streamyard.com/watch/FxN85N64FixX",
    "zoom": "https://us06web.zoom.us/meeting/register/dygbcmE3Qj-u1x2eecVIRg",
-   "yt": "https://youtube.com/live/YU5-LyJt-4I"
+   "yt": "https://youtube.com/live/YU5-LyJt-4I",
+   "vipRec": "https://youtu.be/CYKSZIPICwo"
   },
   "4": {
    "fecha": "2026-11-19",
@@ -69,7 +73,8 @@
    "vip": "Activos tokenizados",
    "live": "https://streamyard.com/watch/k2hvWRhr59Qs",
    "zoom": "https://us06web.zoom.us/meeting/register/IJlkm7wHQcSEG_MnEBazwA",
-   "yt": "https://youtube.com/live/yjioI1DcFcE"
+   "yt": "https://youtube.com/live/yjioI1DcFcE",
+   "vipRec": "https://youtu.be/kMIKp02saDQ"
   },
   "5": {
    "fecha": "2026-11-20",
@@ -93,8 +98,9 @@
    "vip": "Completa tu estrategia de inversión",
    "live": "https://us06web.zoom.us/meeting/register/fxo7eQssQ9CrU9uI8vXiEQ",
    "zoom": "https://us06web.zoom.us/meeting/register/S4TVRsKATlCTe9_6xJcgIg",
-   "vipAt": "21:00",
-   "hidden": true
+   "yt": "https://youtu.be/Bm7JpqnezWY",
+   "vipRec": "https://youtu.be/YqHqZuLUmcM",
+   "vipAt": "21:00"
   }
  },
  "kit": {
@@ -261,6 +267,10 @@
       "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6996d03520c0359188ee4e76.pdf"
      },
      {
+      "t": "Workbook Día 1",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dcc56d7322952d17fde97.pdf"
+     },
+     {
       "t": "Guía · Comprar con MoonPay",
       "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab030efbdaa5e26a957844b.pdf"
      }
@@ -410,6 +420,14 @@
      "Cuenta de MoonPay verificada",
      "Unos 50 € de ETH en la red de Base enviados a Rabby",
      "Chat del Grupo VIP silenciado y dudas etiquetando a Pablo"
+    ],
+    "ordPractico": [
+     2,
+     3,
+     1,
+     4,
+     5,
+     0
     ]
    }
   },
@@ -716,6 +734,1167 @@
       "c": 0,
       "why": "Trabajamos en la red de Base. Si lo envías por otra red, puede que no lo veas en Rabby o que tengas que moverlo después."
      }
+    ],
+    "descargas": [
+     {
+      "t": "Guía Uniswap 1",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/69c2f360cf4f9a44871282b3.pdf"
+     },
+     {
+      "t": "Guía Uniswap 2",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/699dec5631e2283c742ceac4.pdf"
+     },
+     {
+      "t": "Guía Uniswap ETH/USDC",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab246f64091fa65e6ca2c5d.pdf"
+     }
+    ],
+    "checklist": [
+     "Fondos pasados de la red de Ethereum a Base",
+     "Sé elegir entre la comisión del 0,05 % y la del 0,3 %",
+     "Entiendo que la rentabilidad del rango no depende del importe",
+     "He entrado al copiloto y sé qué preguntarle",
+     "Sé enviar fondos desde un exchange a mi billetera Rabby por la red de Base"
+    ]
+   }
+  },
+  "3": {
+   "clase": {
+    "yt": "YU5-LyJt-4I",
+    "audio": "https://files.leadconnectorhq.com/file/6afe92828b5100b36af1ff7b/areavip-en4min-d3-clase.mp3",
+    "dur": "2:26",
+    "min": 3,
+    "videos": [
+     {
+      "kind": "Ángel, Xavi y David · Dudas",
+      "t": "Las dudas del Día 2: pools, retirar cuando quieras y si baja el precio",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe9170306ac23751f484e5/d3-c1.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Revert",
+      "t": "Tu pool frente a no hacer nada: compáralo en Revert",
+      "d": "4 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe9255d50d9db796e7d595/d3-c2.mp4"
+     },
+     {
+      "kind": "Xavi y David · Préstamos",
+      "t": "Préstamo del banco frente a préstamo DeFi",
+      "d": "4 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe934e2c68ebcf46f96c71/d3-c3.mp4"
+     },
+     {
+      "kind": "David Bello · Préstamos",
+      "t": "Cómo se pide un préstamo en DeFi, paso a paso",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe93db2c68ebcf46f97a74/d3-c4.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Práctica",
+      "t": "Pide liquidez con tu pool como garantía, sin vender",
+      "d": "4 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe94cb898cec9ac753ddcc/d3-c5.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Estrategia",
+      "t": "El préstamo que se paga solo con las comisiones",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe95ad2c68ebcf46f9bb70/d3-c6.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Aave",
+      "t": "Aave: el coste real del préstamo, pedirlo y devolverlo",
+      "d": "5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe96db8b5100b36af28cb8/d3-c7.mp4"
+     },
+     {
+      "kind": "David Bello · Estrategia",
+      "t": "Mercado alcista o bajista: en qué activo pedir la deuda",
+      "d": "5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe98122c68ebcf46fa05db/d3-c8.mp4"
+     },
+     {
+      "kind": "David Bello · Caso real",
+      "t": "Cuando el mercado cae, la deuda en ethereum baja",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe98d4306ac23751f5723a/d3-c9.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Mentalidad",
+      "t": "Caso alcista y sin prisas: el mercado ya te da la velocidad",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe997b898cec9ac75475dd/d3-c10.mp4"
+     },
+     {
+      "kind": "Ángel y David · Método",
+      "t": "Las cuatro etapas te dicen qué estrategia usar",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe9a18d50d9db796e8d869/d3-c11.mp4"
+     }
+    ],
+    "ordPractico": [
+     4,
+     1,
+     6,
+     3,
+     7,
+     8,
+     10,
+     5,
+     0,
+     2,
+     9
+    ],
+    "ideas": [
+     "<strong>Liquidez sin vender tus activos.</strong> Dejas tu pool (o tus bitcoin y ether) como garantía y pides dólares contra él, como en una casa de empeño: <span class=\"d\">los activos siguen siendo tuyos</span> y, sin venderlos, evitas así la plusvalía que generaría una venta.",
+     "<strong>Préstamo DeFi frente a préstamo del banco.</strong> Es inmediato, funciona 24 horas los 7 días, sin papeles ni explicar para qué lo quieres. No hay cuotas mensuales: <span class=\"d\">solo se acumulan los intereses y tú decides cuándo devolverlo</span>.",
+     "<strong>Margen de seguridad.</strong> En Revert, con un pool de 5.000 $ como garantía, la plataforma dejaba pedir hasta un 77,5 %. Pedir el máximo tiene mucho riesgo: si la garantía cae, la plataforma la liquida automáticamente y sin avisar. <span class=\"d\">Lo prudente es quedarse entre el 30 y el 40 %</span>.",
+     "<strong>El préstamo que se paga solo.</strong> En el ejemplo del directo, las comisiones que genera el pool van cubriendo la deuda: si el mercado sube, se paga antes; si baja, tarda más. <span class=\"d\">Las comisiones del pool trabajan para devolver el préstamo</span>.",
+     "<strong>Aave y el coste real.</strong> Al depositar la garantía también te pagan un interés, que compensa parte del que pagas. En el ejemplo, un préstamo al 4,34 % anual costaba en realidad un 1,58 %. Y la estrategia cambia con el mercado: <span class=\"d\">en bajista, deuda en el activo que esperas que baje, pasada a dólares; en alcista, garantía en el activo volátil y deuda en dólares</span>. Las cuatro etapas te dicen en qué momento estás."
+    ],
+    "nota": [
+     "<b>No pidas el máximo:</b> quédate entre el 30 y el 40 % del valor de tu garantía. La liquidación es automática y no avisa.",
+     "<b>Si pides la deuda en un activo volátil</b> (por ejemplo, ether), pásala a dólares en el momento. Si el mercado se da la vuelta, rota la deuda con un swap.",
+     "<b>Para devolver:</b> Repay y firma en Rabby. La interfaz puede tardar un poco en actualizarse y pueden quedar unos céntimos de interés.",
+     "<b>En Revert puedes desmontar y volver a montar el pool</b> sin devolver el préstamo.",
+     "<b>Sin prisas:</b> el mercado ya te da la velocidad. Practica con importes pequeños.",
+     "<b>Las cifras de los ejemplos son del momento del directo.</b> Rentabilidades pasadas no garantizan rentabilidades futuras."
+    ],
+    "quiz": [
+     {
+      "q": "Si dejas tu pool como garantía de un préstamo, ¿qué pasa con él?",
+      "o": [
+       "Sigue siendo tuyo y sigue generando comisiones",
+       "Se vende para darte los dólares",
+       "Deja de generar comisiones hasta que devuelvas el préstamo"
+      ],
+      "c": 0,
+      "why": "La garantía no se vende: sigue a tu nombre y el pool sigue cobrando comisiones. Por eso obtienes liquidez sin vender, evitando así la plusvalía que generaría una venta."
+     },
+     {
+      "q": "¿Qué porcentaje de la garantía recomienda el equipo pedir como préstamo?",
+      "o": [
+       "Entre el 30 y el 40 %",
+       "El máximo que deje la plataforma",
+       "Siempre el 50 %"
+      ],
+      "c": 0,
+      "why": "Pedir el máximo deja muy poco margen: si la garantía cae, se liquida automáticamente y sin aviso. Entre el 30 y el 40 % vas tranquilo."
+     },
+     {
+      "q": "En la estrategia del directo, ¿con qué se va pagando el préstamo?",
+      "o": [
+       "Con las comisiones que genera el pool",
+       "Con cuotas mensuales desde tu banco",
+       "Vendiendo parte de la garantía cada mes"
+      ],
+      "c": 0,
+      "why": "Las comisiones del pool van cubriendo la deuda. Si el mercado acompaña, se paga antes; si no, tarda más."
+     },
+     {
+      "q": "Si esperas que el mercado baje, ¿cómo plantea David la deuda?",
+      "o": [
+       "En el activo que esperas que baje, pasada a dólares en el momento",
+       "En dólares y sin moverla",
+       "No se puede pedir préstamo en mercado bajista"
+      ],
+      "c": 0,
+      "why": "Si el activo baja, la deuda vale menos y la devuelves más barata. Por eso se pide en ese activo y se pasa a dólares enseguida."
+     },
+     {
+      "q": "¿Cuándo hay que devolver un préstamo DeFi?",
+      "o": [
+       "Cuando tú decidas: no hay cuotas mensuales",
+       "A los 30 días",
+       "Cada mes, con cuota fija"
+      ],
+      "c": 0,
+      "why": "Los intereses se van sumando a la deuda, pero no hay calendario de cuotas. Lo devuelves con Repay cuando quieras."
+     }
+    ],
+    "enlaces": [
+     {
+      "t": "Revert (escribe la dirección en el navegador)",
+      "u": "https://revert.finance/"
+     },
+     {
+      "t": "Aave (escribe la dirección en el navegador)",
+      "u": "https://app.aave.com/"
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Workbook Día 3",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dcc5ff563bf237f853270.pdf"
+     }
+    ],
+    "checklist": [
+     "Pool del Día 2 revisado",
+     "Revert abierto desde revert.finance y conectado con Rabby",
+     "Entiendo por qué no se pide más del 30-40 %",
+     "Sé devolver el préstamo (Repay) y firmar en Rabby",
+     "Distingo deuda en dólares de deuda en un activo volátil"
+    ]
+   },
+   "vip": {
+    "audio": "https://files.leadconnectorhq.com/file/6afe92828b5100b36af1ff71/areavip-en4min-d3-vip.mp3",
+    "dur": "1:51",
+    "min": 2,
+    "videos": [
+     {
+      "kind": "Xavi Molleví · Dudas",
+      "t": "Intereses de Aave: por qué cambian según la red y el activo",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe91812c68ebcf46f933f8/vip3-c1.mp4"
+     },
+     {
+      "kind": "David Bello · Práctica",
+      "t": "Conecta la billetera en Aave y deposita tu garantía",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe9183898cec9ac7537189/vip3-c2.mp4"
+     },
+     {
+      "kind": "David Bello · Práctica",
+      "t": "Pide el préstamo y vigila el factor de salud",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe9185306ac23751f487a4/vip3-c3.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Aave",
+      "t": "Cambia la garantía o la deuda de activo con un clic",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe91872c68ebcf46f934e4/vip3-c4.mp4"
+     },
+     {
+      "kind": "David Bello · Estrategia",
+      "t": "Garantía en bitcoin para aprovechar un rebote",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe91898b5100b36af1df8e/vip3-c5.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tokenización",
+      "t": "Un pool con acciones tokenizadas: Nvidia y ethereum",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe918b8b5100b36af1dfdc/vip3-c6.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Práctica",
+      "t": "Antes de entrar: liquidez del pool y un rango amplio",
+      "d": "4 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe918c2c68ebcf46f935a7/vip3-c7.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Dudas",
+      "t": "¿Dónde han ido 2 $? Las comisiones de la red de Ethereum",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6afe918e306ac23751f48950/vip3-c8.mp4"
+     }
+    ],
+    "ordPractico": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     0,
+     4
+    ],
+    "ideas": [
+     "<strong>Aave paso a paso:</strong> conectas la billetera, eliges la red (Base), depositas la garantía con Supply y pides el préstamo con Borrow. <span class=\"d\">Garantía y préstamo tienen que estar en la misma red</span>.",
+     "<strong>El factor de salud mide tu margen.</strong> Lo prudente es mantenerlo por encima de 2. En la práctica, con unos 66 $ de garantía se pidieron 22 $: <span class=\"d\">un tercio del valor</span>.",
+     "<strong>Los intereses se mueven por oferta y demanda</strong> de cada activo en cada red. Ese día, depositar dólares pagaba en torno a un 5,9 % anual. <span class=\"d\">No cambies de red solo por el tipo de interés</span>.",
+     "<strong>Aave es flexible:</strong> puedes cambiar el activo de la garantía o de la deuda con un swap dentro de la propia plataforma, <span class=\"d\">sin cerrar la posición</span>, para adaptar la estrategia al mercado.",
+     "<strong>Acciones tokenizadas en un pool:</strong> Xavi montó un pool Nvidia/ethereum en Base. Antes de entrar, mira la liquidez del pool (unos 40.000 $, válido solo para importes pequeños) y <span class=\"d\">usa un rango amplio</span>."
+    ],
+    "nota": [
+     "<b>Practica en Base:</b> en la red de Ethereum el gas se nota mucho con importes pequeños.",
+     "<b>No uses redes poco habituales solo por el tipo de interés</b> (Xavi desaconsejó Celo).",
+     "<b>Factor de salud por encima de 2.</b>",
+     "<b>Dudas operativas:</b> en el Grupo VIP, etiquetando a Pablo. Problemas de acceso: pregunta@metapro.academy.",
+     "<b>En estos vídeos se usa una billetera de pruebas.</b> Practica con importes pequeños."
+    ],
+    "quiz": [
+     {
+      "q": "En Aave, ¿la garantía y el préstamo pueden estar en redes distintas?",
+      "o": [
+       "No, tienen que estar en la misma red",
+       "Sí, en cualquier red",
+       "Solo si una de las dos es Ethereum"
+      ],
+      "c": 0,
+      "why": "Cada red tiene su propio mercado en Aave. Depositas y pides en la misma red; en el Área VIP trabajamos en Base."
+     },
+     {
+      "q": "¿Qué nivel de factor de salud se recomienda mantener?",
+      "o": [
+       "Por encima de 2",
+       "Por debajo de 1",
+       "Da igual mientras no sea 0"
+      ],
+      "c": 0,
+      "why": "Cuanto más alto, más margen tienes antes de una liquidación. Por encima de 2 vas tranquilo aunque el mercado corrija."
+     },
+     {
+      "q": "¿Por qué cambian los tipos de interés en Aave?",
+      "o": [
+       "Por la oferta y la demanda de cada activo en cada red",
+       "Porque los fija un banco central",
+       "Cambian solo una vez al año"
+      ],
+      "c": 0,
+      "why": "Los contratos inteligentes ajustan los tipos de forma automática según cuánto se deposita y cuánto se pide de cada activo."
+     },
+     {
+      "q": "Un pool con unos 40.000 $ de liquidez, ¿para qué importes es adecuado?",
+      "o": [
+       "Para importes pequeños",
+       "Para cualquier importe",
+       "Solo para grandes capitales"
+      ],
+      "c": 0,
+      "why": "Con poca liquidez, un capital grande movería demasiado el pool. Para importes grandes hay que buscar pools con mucha más liquidez."
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Workbook Día 3 · Préstamos",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dcc5ff563bf237f853270.pdf"
+     }
+    ],
+    "checklist": [
+     "Entiendo por qué los intereses de Aave cambian según la red y el activo",
+     "Sé depositar mi garantía y pedir un préstamo en Aave",
+     "Vigilo el factor de salud de mi préstamo",
+     "Sé cambiar la garantía o la deuda de activo",
+     "Antes de entrar en un pool reviso su liquidez y elijo un rango amplio"
+    ]
+   }
+  },
+  "4": {
+   "clase": {
+    "yt": "yjioI1DcFcE",
+    "audio": "https://files.leadconnectorhq.com/file/6aff843b2c68ebcf461745aa/areavip-en4min-d4-clase.mp3",
+    "dur": "2:11",
+    "min": 3,
+    "videos": [
+     {
+      "kind": "Xavi Molleví · Rangos",
+      "t": "Qué es el rango de un pool: rentabilidad frente a gestión",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff84738b5100b36a1045ee/d4-c1.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Rangos",
+      "t": "Rango mensual, semanal o diario: por qué cambia lo que rinde",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff854acad0c906333bfa59/d4-c2.mp4"
+     },
+     {
+      "kind": "Ángel y Xavi · Método",
+      "t": "El error del 90 %: perseguir el APR más alto",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff86278b5100b36a106fbe/d4-c3.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tokenización",
+      "t": "Qué es la tokenización y qué te permite hacer",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff87000c16246786b14be4/d4-c4.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Herramientas",
+      "t": "Cristal: el buscador de pools con acciones tokenizadas",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff87d6898cec9ac7722647/d4-c5.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tokenización",
+      "t": "¿Una acción tokenizada te da la propiedad? Los gemelos digitales",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff8876898cec9ac7723563/d4-c6.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Mentalidad",
+      "t": "Rentabilidad, activo y momento: no somos más listos que el mercado",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff8911d50d9db79606599a/d4-c7.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · MetaPro Brain",
+      "t": "Las etapas deciden: AMD sí, Google y Tesla no",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff89ed2c68ebcf4617cfb4/d4-c8.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Práctica",
+      "t": "Compra AMD tokenizada y elige el pool con más liquidez",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff8a98306ac237511340eb/d4-c9.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Criterio",
+      "t": "¿Cuánta liquidez debe tener un pool para entrar?",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff8b04898cec9ac772770a/d4-c10.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Estrategia",
+      "t": "Haz trabajar tus acciones: pool o garantía de un préstamo",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff8ba5ff777b8c6ec7962e/d4-c11.mp4"
+     }
+    ],
+    "ordPractico": [
+     8,
+     9,
+     4,
+     7,
+     0,
+     1,
+     2,
+     5,
+     3,
+     6,
+     10
+    ],
+    "ideas": [
+     "<strong>El rango decide rentabilidad y gestión.</strong> Un rango amplio rinde menos, pero casi no requiere seguimiento. Uno estrecho rinde más porque repartes las comisiones con menos liquidez, pero si el precio se sale <span class=\"d\">dejas de cobrar comisiones</span>.",
+     "<strong>No persigas el APR más alto.</strong> Si el precio se sale mientras duermes, esa rentabilidad se reduce a la mitad. <span class=\"d\">El rango lo marcan el tiempo que puedes dedicarle, tu perfil de riesgo y tu capital</span>. Xavi trabaja con rangos mensuales o más amplios.",
+     "<strong>La tokenización es el tercer gran uso de este mercado.</strong> Acciones, ETF, bonos, oro o inmuebles en la misma billetera, desde importes pequeños y sin intermediarios. <span class=\"d\">Puedes rotar entre activos sin cambiar de plataforma</span>.",
+     "<strong>Hoy, una acción tokenizada suele ser un gemelo digital.</strong> Es un derecho frente al emisor que la tokeniza y la custodia. Cotiza las 24 horas y va a la par de la acción real; el fin de semana se ajusta al abrir la bolsa.",
+     "<strong>Antes de entrar: activo, momento y liquidez.</strong> Con MetaPro Brain se vio AMD en etapa 2 en semanal y mensual, y Google y Tesla no. En acciones tokenizadas, <span class=\"d\">pools de al menos 100.000 $ de liquidez y nunca más del 5 % de la liquidez del pool</span>."
+    ],
+    "nota": [
+     "<b>Las rentabilidades de un lanzamiento no son sostenibles:</b> si la acción cae más de lo que cobras en comisiones, el resultado es negativo.",
+     "<b>No crees pools nuevos:</b> aporta liquidez a los que ya existen. Crear uno tiene un coste importante y riesgo de deslizamiento al salir.",
+     "<b>Cambiar de rango cuesta céntimos</b> en redes como Base o Solana, y las comisiones generadas son tuyas al desmontar el pool.",
+     "<b>Activo volátil, rango amplio:</b> en AMD, Xavi puso aproximadamente un 27 % por debajo y un 20 % por encima del precio.",
+     "<b>Cristal cobra un 0,1 %</b> si montas el pool desde su web; desde Uniswap no tiene ese coste.",
+     "<b>Las cifras de los ejemplos son del momento del directo.</b> Rentabilidades pasadas no garantizan rentabilidades futuras."
+    ],
+    "quiz": [
+     {
+      "q": "¿Qué ocurre si estrechas mucho el rango de un pool?",
+      "o": [
+       "Rinde más, pero exige más seguimiento y si el precio se sale dejas de cobrar",
+       "Rinde menos y no exige seguimiento",
+       "No cambia nada"
+      ],
+      "c": 0,
+      "why": "Con un rango estrecho repartes las comisiones con menos liquidez, pero el precio se sale antes. Fuera de rango no generas comisiones."
+     },
+     {
+      "q": "¿Qué debe marcar el rango que eliges?",
+      "o": [
+       "El tiempo que puedes dedicarle, tu perfil de riesgo y tu capital",
+       "El APR más alto que veas",
+       "Lo que haga la mayoría"
+      ],
+      "c": 0,
+      "why": "Un rango estrecho sin seguimiento acaba rindiendo menos que uno amplio bien elegido."
+     },
+     {
+      "q": "Hoy, en la mayoría de los casos, una acción tokenizada es…",
+      "o": [
+       "Un gemelo digital: un derecho frente al emisor que la custodia",
+       "La propiedad directa de la acción con derecho a voto",
+       "Un fondo de inversión"
+      ],
+      "c": 0,
+      "why": "El emisor compra las acciones, las deja en custodia y emite los tokens. Cotizan a la par de la acción real."
+     },
+     {
+      "q": "¿Qué liquidez mínima recomendó Xavi para un pool de acciones tokenizadas?",
+      "o": [
+       "Unos 100.000 $",
+       "1.000 $",
+       "No importa la liquidez"
+      ],
+      "c": 0,
+      "why": "Con poca liquidez el volumen es irregular y la rentabilidad no se sostiene. Además, no conviene tener más del 5 % de la liquidez del pool."
+     },
+     {
+      "q": "Según las etapas vistas en clase, ¿qué activo tenía sentido para montar el pool?",
+      "o": [
+       "AMD, en etapa 2 en semanal y mensual",
+       "Google, en etapa 4 en semanal",
+       "Tesla, en etapa 3 en mensual"
+      ],
+      "c": 0,
+      "why": "La etapa 2 es alcista. Las etapas 3 y 4 anticipan o están en corrección, por mucho APR que muestre el pool."
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Workbook Día 4",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dccacf258f15ece3d7179.pdf"
+     },
+     {
+      "t": "Guía Instalar Phantom",
+      "u": "https://storage.googleapis.com/msgsndr/kfKaFrSWBIS0536cPtFb/media/67e5a823e519ed4da0235b6d.pdf"
+     },
+     {
+      "t": "Guía Recursos y herramientas",
+      "u": "https://storage.googleapis.com/msgsndr/Ietaffc19MhejAvqt49N/media/688a59c7b1756e3e75797d50.pdf"
+     }
+    ],
+    "checklist": [
+     "Entiendo qué cambia entre un rango mensual, semanal y diario",
+     "Sé por qué no hay que perseguir el APR más alto",
+     "Distingo una acción tokenizada (gemelo digital) de la acción real",
+     "Reviso la etapa del activo antes de entrar",
+     "Compruebo la liquidez del pool antes de aportar"
+    ]
+   },
+   "vip": {
+    "audio": "https://files.leadconnectorhq.com/file/6aff843bb0c5b9afa3779123/areavip-en4min-d4-vip.mp3",
+    "dur": "1:34",
+    "min": 2,
+    "videos": [
+     {
+      "kind": "Xavi Molleví · Dudas",
+      "t": "¿Quién se queda los dividendos de una acción tokenizada?",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82b68b5100b36a1018d3/vip4-c1.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Práctica",
+      "t": "Compra acciones de Anthropic en Raydium (Solana)",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82b88b5100b36a10195e/vip4-c2.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Criterio",
+      "t": "Salidas a bolsa: por qué no entrar el primer día",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82bb306ac2375112835f/vip4-c3.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Criterio",
+      "t": "Las rentabilidades del día de lanzamiento no se sostienen",
+      "d": "3,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82bdd50d9db79605ba72/vip4-c4.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Estrategia",
+      "t": "Pool de Microsoft: un rango en el que lleva unos tres años",
+      "d": "4 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82bf8b5100b36a101a1c/vip4-c5.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Redes",
+      "t": "Por qué Solana para los pools con acciones",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82ce8b5100b36a101bd2/vip4-c6.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Préstamos",
+      "t": "Kamino: tus acciones tokenizadas como garantía",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82cfb0c5b9afa3776fd3/vip4-c7.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Práctica",
+      "t": "Compra Tesla tokenizada y pide un préstamo en un minuto",
+      "d": "5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82d1306ac23751128693/vip4-c8.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Método",
+      "t": "Primero el activo y su etapa, después la rentabilidad",
+      "d": "4 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82d40c16246786b0e93d/vip4-c9.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Dudas",
+      "t": "Qué protocolos y qué billetera usar",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6aff82d6ff777b8c6ec6c3f1/vip4-c10.mp4"
+     }
+    ],
+    "ordPractico": [
+     1,
+     7,
+     6,
+     4,
+     2,
+     3,
+     0,
+     5,
+     9,
+     8
+    ],
+    "ideas": [
+     "<strong>Dividendos:</strong> la acción tokenizada no da derecho a voto y, en general, tampoco a dividendos; <span class=\"d\">los suele conservar quien la tokeniza</span>. A Xavi le comentaron que los xStocks depositados en Kraken sí podrían recibirlos.",
+     "<strong>Salidas a bolsa:</strong> no entrar el primer día. Anthropic ya cotizaba por debajo de su precio de salida y SpaceX tardó unos dos meses en hacer suelo. <span class=\"d\">Hay que esperar a que el activo forme su suelo</span>.",
+     "<strong>Rentabilidad del lanzamiento:</strong> mucho volumen y poca liquidez disparan el APR durante unos días. Si la acción baja más de lo que cobras en comisiones, pierdes: <span class=\"d\">entrar y salir, no quedarse</span>.",
+     "<strong>Préstamo con acciones:</strong> en Kamino, Xavi depositó Tesla tokenizada como garantía y pidió en torno a un tercio de su valor, <span class=\"d\">sin papeles y por céntimos</span>, lo que antes solo ofrecía la banca privada.",
+     "<strong>Criterio antes que rentabilidad:</strong> como en un piso, primero la zona. <span class=\"d\">Activo y etapa primero</span>, y protocolos con años de historia y auditados: Rabby para la mayoría y Phantom para Solana."
+    ],
+    "nota": [
+     "<b>Phantom es la billetera de Solana;</b> Rabby no funciona en esa red.",
+     "<b>En un préstamo, pide mucho menos del máximo</b> que permita la plataforma, para evitar la liquidación.",
+     "<b>Las rentabilidades del día de un lanzamiento son puntuales</b> y bajan en los días siguientes.",
+     "<b>Las operaciones del directo se hicieron con importes de prueba.</b> Practica con importes pequeños.",
+     "<b>Dudas operativas:</b> en el Grupo VIP. Problemas de acceso: pregunta@metapro.academy."
+    ],
+    "quiz": [
+     {
+      "q": "¿Quién se queda, en general, los dividendos de una acción tokenizada?",
+      "o": [
+       "El emisor que la ha tokenizado",
+       "El titular de la billetera",
+       "Nadie, la empresa no reparte"
+      ],
+      "c": 0,
+      "why": "El emisor compra las acciones reales y cobra sus dividendos. El token no da esos derechos en la mayoría de los casos."
+     },
+     {
+      "q": "¿Qué recomendó Xavi ante una salida a bolsa?",
+      "o": [
+       "Esperar a que el activo forme suelo antes de entrar",
+       "Comprar el primer día",
+       "Pedir un préstamo para comprar más"
+      ],
+      "c": 0,
+      "why": "Anthropic y SpaceX cayeron después de salir. Esperar días o semanas suele dar mejor precio."
+     },
+     {
+      "q": "¿Qué billetera se usa en la red de Solana?",
+      "o": [
+       "Phantom",
+       "Rabby",
+       "Cualquiera de las dos"
+      ],
+      "c": 0,
+      "why": "Rabby cubre la mayoría de redes, pero no Solana. Allí se usa Phantom."
+     },
+     {
+      "q": "Al pedir un préstamo con acciones tokenizadas como garantía…",
+      "o": [
+       "Hay que pedir bastante menos del máximo",
+       "Conviene pedir el máximo",
+       "La garantía se vende al pedir el préstamo"
+      ],
+      "c": 0,
+      "why": "Con margen evitas la liquidación si la acción cae. Xavi pidió en torno a un tercio del valor de la garantía."
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Guía Instalar Phantom (Solana)",
+      "u": "https://storage.googleapis.com/msgsndr/kfKaFrSWBIS0536cPtFb/media/67e5a823e519ed4da0235b6d.pdf"
+     },
+     {
+      "t": "Guía Recursos y herramientas",
+      "u": "https://storage.googleapis.com/msgsndr/Ietaffc19MhejAvqt49N/media/688a59c7b1756e3e75797d50.pdf"
+     }
+    ],
+    "checklist": [
+     "Sé quién se queda los dividendos de una acción tokenizada",
+     "Phantom instalada para operar en Solana",
+     "No entro en una salida a bolsa el primer día",
+     "Sé usar mis acciones tokenizadas como garantía en Kamino",
+     "Primero miro el activo y su etapa, después la rentabilidad"
+    ]
+   }
+  },
+  "5": {
+   "clase": {
+    "yt": "OE4pPDIbbV0",
+    "audio": "https://files.leadconnectorhq.com/file/6b00c246d50d9db7962b7861/areavip-en4min-d5-clase.mp3",
+    "dur": "2:23",
+    "min": 3,
+    "videos": [
+     {
+      "kind": "Ángel Pardo · Mentalidad",
+      "t": "El ejercicio del 7: por qué la IA genérica no te da ventaja",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c2812c68ebcf463d231a/d5-c1.mp4"
+     },
+     {
+      "kind": "Ángel y Xavi · DeFIRE",
+      "t": "De gastos ×25 a gastos ×8: la libertad financiera más cerca",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c32d268fda5bfe6be795/d5-c2.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Claves",
+      "t": "La volatilidad es tu aliada",
+      "d": "1,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c394268fda5bfe6bf110/d5-c3.mp4"
+     },
+     {
+      "kind": "Ángel y Xavi · Claves",
+      "t": "Tu tiempo decide la estrategia: rango mensual o diario",
+      "d": "1,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c3fa8b5100b36a361c1a/d5-c4.mp4"
+     },
+     {
+      "kind": "Ángel y Xavi · Claves",
+      "t": "Menos es más: diversificar no es dispersarse",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c469d40dd20617511503/d5-c5.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Inmuebles",
+      "t": "Compra un inmueble sin vender tu Bitcoin",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c50b17b3903898b85c94/d5-c6.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tesorería",
+      "t": "La póliza de crédito que trabaja los meses que no la usas",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c5bc268fda5bfe6c25f6/d5-c7.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tesorería",
+      "t": "El IVA trimestral, trabajando hasta el día del pago",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c67317b3903898b88044/d5-c8.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tesorería",
+      "t": "Cobras en dólares y pagas en euros: pools euro/dólar",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c7208b5100b36a366948/d5-c9.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Método",
+      "t": "Miedo extremo: por qué el método evita vender en el peor momento",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c7d08b5100b36a36a870/d5-c10.mp4"
+     },
+     {
+      "kind": "Xavi Molleví · Tokenización",
+      "t": "Un pool con la acción de Microsoft tokenizada",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c88bd50d9db7962c3ba5/d5-c11.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Mentalidad",
+      "t": "Sin prisa y sin FOMO: primero el conocimiento",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b00c8fc8368d0ae4846e815/d5-c12.mp4"
+     },
+     {
+      "kind": "Testimonio · Vero, alumna Platinum",
+      "t": "Vero, del sector financiero: «la academia me dio metodología»",
+      "d": "11,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0522392c68ebcf46cd1e73/d5-testimonio-vero.mp4"
+     },
+     {
+      "kind": "Testimonio · Joao Custodio, alumno Platinum",
+      "t": "Joao Custodio, ingeniero: sus activos digitales, por fin trabajando",
+      "d": "7,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05240d8b5100b36ac63e72/d5-testimonio-joao.mp4"
+     }
+    ],
+    "ordPractico": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     9,
+     2,
+     3,
+     4,
+     0,
+     1,
+     11,
+     12,
+     13
+    ],
+    "ideas": [
+     "<strong>La IA genérica responde lo mismo a todos.</strong> Pide a ChatGPT un número del 1 al 10 y casi todos recibiréis un 7. En un mercado donde para que uno gane otro tiene que perder, <span class=\"d\">la ventaja está en el contexto y el criterio que le das</span>.",
+     "<strong>DeFIRE: de gastos ×25 a gastos ×8.</strong> Con el modelo tradicional, una familia con 100.000 € de gastos al año necesitaría unos 2,5 millones bien invertidos. Con este nuevo mercado, la referencia baja a sus gastos anuales ×8.",
+     "<strong>Las claves para ser rentable.</strong> La volatilidad es una aliada (más volumen, más comisiones); el tiempo que puedes dedicarle decide la estrategia; no hace falta análisis técnico; y <span class=\"d\">menos es más: la diversificación es buena, la dispersión es mala</span>.",
+     "<strong>Inmuebles sin vender tus activos.</strong> Depositar 100.000 € en Bitcoin como garantía en Aave y pedir unos 70.000 € para comprar un inmueble: exposición a los dos activos, sin vender el Bitcoin, evitando así la plusvalía que generaría una venta, y sin cuota mensual.",
+     "<strong>DeFi en la tesorería de una empresa.</strong> Tres casos: una póliza de crédito puesta a trabajar los meses que no se usa, el IVA guardado hasta el pago trimestral y una empresa que cobra en dólares y paga en euros. <span class=\"d\">Lo mismo se puede aplicar como inversor particular</span>."
+    ],
+    "nota": [
+     "<b>Regla de Xavi para entrar en un pool:</b> que tu posición no supere el 5 % de la liquidez (TVL) del pool.",
+     "<b>En la estrategia del inmueble no hay cuota mensual,</b> pero el préstamo sigue ahí: el colateral en Bitcoin se puede cambiar a dólares o euros para protegerse si el mercado corrige.",
+     "<b>El índice de miedo y codicia estaba en miedo extremo.</b> Ángel compra Bitcoin por niveles y no invierte todo en una etapa 4 mensual.",
+     "<b>No entres con prisa ni por FOMO.</b> Primero el conocimiento, después la inversión: este mercado no requiere prisa.",
+     "<b>Las cifras de los ejemplos (rentabilidades de pools, depósitos o cambios de divisa) son del momento del directo.</b> Rentabilidades pasadas no garantizan rentabilidades futuras."
+    ],
+    "quiz": [
+     {
+      "q": "¿Qué enseña el ejercicio de pedirle a ChatGPT un número del 1 al 10?",
+      "o": [
+       "Que la IA genérica da la misma respuesta a todos y eso no da ventaja",
+       "Que la IA acierta siempre el número",
+       "Que no hay que usar inteligencia artificial"
+      ],
+      "c": 0,
+      "why": "Si todos hacemos la misma pregunta, todos recibimos la misma respuesta. La diferencia la marcan el contexto y el criterio."
+     },
+     {
+      "q": "Según la fórmula DeFIRE vista en clase, la seguridad financiera se calcula como…",
+      "o": [
+       "Gastos anuales ×8",
+       "Gastos anuales ×25",
+       "Ingresos anuales ×10"
+      ],
+      "c": 0,
+      "why": "El modelo tradicional multiplica los gastos anuales por 25. En este nuevo mercado, la referencia baja a ×8."
+     },
+     {
+      "q": "¿Por qué la volatilidad puede ser una aliada en los pools de liquidez?",
+      "o": [
+       "Porque suele traer más volumen y, por tanto, más comisiones",
+       "Porque elimina el riesgo",
+       "Porque fija el precio del activo"
+      ],
+      "c": 0,
+      "why": "Más volumen de intercambio significa más comisiones generadas para quien aporta liquidez."
+     },
+     {
+      "q": "En la estrategia del inmueble, ¿qué se hace con los 100.000 € en Bitcoin?",
+      "o": [
+       "Se depositan como garantía en Aave para pedir un préstamo de unos 70.000 €",
+       "Se venden para pagar el piso",
+       "Se dejan en un exchange sin usar"
+      ],
+      "c": 0,
+      "why": "Así mantienes la exposición al Bitcoin y al inmueble, sin vender y sin cuota mensual."
+     },
+     {
+      "q": "¿Qué regla dio Xavi para el tamaño de tu posición en un pool?",
+      "o": [
+       "No más del 5 % de la liquidez del pool",
+       "Al menos el 50 % del pool",
+       "No importa el tamaño"
+      ],
+      "c": 0,
+      "why": "Es una regla genérica para no tener un peso excesivo en un pool concreto."
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Workbook Día 5",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dccb6d7322952d17fe728.pdf"
+     }
+    ],
+    "checklist": [
+     "Entiendo por qué la IA genérica no me da ventaja sin contexto",
+     "Conozco la diferencia entre la fórmula ×25 y la DeFIRE ×8",
+     "Sé cómo usar un activo como garantía sin venderlo",
+     "Identifico al menos un uso de DeFi en una tesorería",
+     "Aplico la regla del 5 % de la liquidez del pool",
+     "No entro con prisa ni por FOMO"
+    ]
+   }
+  },
+  "6": {
+   "clase": {
+    "audio": "https://files.leadconnectorhq.com/file/6b05227d2c68ebcf46cd2625/areavip-en4min-d6-clase.mp3",
+    "dur": "1:46",
+    "min": 2,
+    "videos": [
+     {
+      "kind": "Ángel Pardo · Estrategia",
+      "t": "Todo el capital trabajando, sin invertirlo todo de golpe",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05243b2c68ebcf46cd5be8/d6-c1.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Mentalidad",
+      "t": "Los dos errores: esperar el precio perfecto o comprar por FOMO",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05243cd50d9db796bb571e/d6-c2.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Mercado",
+      "t": "Miedo extremo: qué ha pasado este fin de semana",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05243d306ac23751c78114/d6-c3.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Estrategia",
+      "t": "Mi plan de compra de Bitcoin por niveles con auto-exit",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05243fd40dd20617e0d38c/d6-c4.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Estrategia",
+      "t": "Así se ejecutaron mis pools el sábado de madrugada",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b052440306ac23751c78178/d6-c5.mp4"
+     },
+     {
+      "kind": "Joan Caules · Datos",
+      "t": "Pools frente a mantener Ethereum desde octubre de 2025",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b052442306ac23751c781bc/d6-c6.mp4"
+     },
+     {
+      "kind": "Ángel y Joan · Préstamos",
+      "t": "Usar tus bitcoins como garantía en lugar de venderlos",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b052444306ac23751c781ec/d6-c7.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Interés compuesto",
+      "t": "Auto-compound en Revert: que el pool reinvierta las comisiones",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0524458b5100b36ac64507/d6-c8.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Estrategia",
+      "t": "Pool más préstamo para reinvertir: escenario al alza y a la baja",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0524472c68ebcf46cd5d1d/d6-c9.mp4"
+     },
+     {
+      "kind": "Joan Caules · MetaPro Brain",
+      "t": "Rangos según la volatilidad y la etapa del mercado",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0524498b5100b36ac64547/d6-c10.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · MetaPro Brain",
+      "t": "MetaPro Brain frente a una IA genérica",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05244ad50d9db796bb58a6/d6-c11.mp4"
+     },
+     {
+      "kind": "Joan Caules · Caso real",
+      "t": "Un pool que se salió de rango y cómo lo recolocó",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05244cd50d9db796bb58c6/d6-c12.mp4"
+     }
+    ],
+    "ordPractico": [
+     3,
+     4,
+     7,
+     8,
+     6,
+     11,
+     9,
+     10,
+     0,
+     1,
+     2,
+     5
+    ],
+    "ideas": [
+     "<strong>Todo el capital trabajando, pero no todo invertido.</strong> En etapa 4 (corrección) Ángel acumula sin prisa: hasta el sábado tenía un 80 % de su capital para Bitcoin en liquidez, <span class=\"d\">esperando sus niveles de compra</span>.",
+     "<strong>Los dos errores.</strong> El que espera el precio perfecto y acaba comprando más caro, y el que compra por FOMO, a destiempo y con todo su dinero. <span class=\"d\">El dato mata al relato</span>.",
+     "<strong>Comprar con pools (pool trading).</strong> Pools escalonados por debajo del precio con auto-exit: cuando el precio cruza el rango, el pool se desmonta y te quedas con Bitcoin comprado, <span class=\"d\">cobrando comisiones mientras compras</span>.",
+     "<strong>Interés compuesto.</strong> El auto-compound de Revert reinvierte las comisiones en el pool de forma automática. <span class=\"d\">El efecto se nota a partir de los seis meses o el año</span>.",
+     "<strong>MetaPro Brain frente a una IA genérica.</strong> La IA genérica da a todos la misma respuesta. Brain trabaja con los datos y el método de MetaPro: etapas, rangos según la volatilidad y comprobación de APR que parecen demasiado altos."
+    ],
+    "nota": [
+     "<b>Plan de Ángel:</b> compró en torno a 62.300 $ y escaló sus compras en tres niveles (58.000–55.000, 51.000–49.000 y 48.000–44.000), con un 15 %, un 35 % y un 35 % de ese capital.",
+     "<b>El sábado</b> se ejecutaron sus pools de 58.000–56.000 y 57.000–56.000. El de 56.000–55.000 no: el mínimo fue 55.130 $, a solo 130 $.",
+     "<b>Si pides un préstamo para llevarlo al banco,</b> como máximo el 50 % del valor del pool.",
+     "<b>El índice de miedo y codicia</b> estaba en 8–10 sobre 100: miedo extremo.",
+     "<b>Las cifras de los ejemplos son del momento del directo.</b> Rentabilidades pasadas no garantizan rentabilidades futuras."
+    ],
+    "quiz": [
+     {
+      "q": "Según Ángel, en etapa 4 (corrección) lo prudente es…",
+      "o": [
+       "Acumular por niveles, sin prisa y sin invertirlo todo de golpe",
+       "Invertir todo el capital de una vez",
+       "Vender todo y esperar"
+      ],
+      "c": 0,
+      "why": "En etapa 4 el precio puede seguir corrigiendo; por eso compra escalonadamente y mantiene liquidez."
+     },
+     {
+      "q": "¿Qué hace el auto-exit en un pool de compra?",
+      "o": [
+       "Desmonta el pool cuando el precio cruza el rango y te quedas con el activo comprado",
+       "Duplica las comisiones",
+       "Cierra el préstamo de Aave"
+      ],
+      "c": 0,
+      "why": "Funciona de forma parecida a una orden de stop: asegura la compra en ese nivel de precio."
+     },
+     {
+      "q": "¿Qué es el auto-compound?",
+      "o": [
+       "Reinvertir automáticamente las comisiones dentro del pool",
+       "Pedir un préstamo automático",
+       "Cambiar de red sin coste"
+      ],
+      "c": 0,
+      "why": "Genera rentabilidad sobre la propia rentabilidad: es el interés compuesto aplicado al pool."
+     },
+     {
+      "q": "¿Cuándo se empieza a notar de verdad el interés compuesto?",
+      "o": [
+       "A partir de los seis meses o el año",
+       "El primer día",
+       "Nunca en DeFi"
+      ],
+      "c": 0,
+      "why": "Ángel insistió en que el efecto no se ve en los primeros treinta días, sino a medio plazo."
+     },
+     {
+      "q": "¿Por qué no basta con una IA genérica para invertir?",
+      "o": [
+       "Porque da la misma respuesta a todos y no aporta ventaja",
+       "Porque no sabe sumar",
+       "Porque no habla español"
+      ],
+      "c": 0,
+      "why": "Sin datos ni método propios, todos recibimos la misma respuesta, como en el ejercicio del número 7."
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Workbook Día 6",
+      "u": "https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1f0a0f2e08098a07de0383.pdf"
+     }
+    ],
+    "checklist": [
+     "Sé en qué etapa está el mercado antes de comprar",
+     "Entiendo los dos errores: esperar el precio perfecto y el FOMO",
+     "Sé qué es el pool trading con auto-exit",
+     "Entiendo el auto-compound y el interés compuesto",
+     "Conozco el límite del 50 % al pedir un préstamo para llevarlo al banco"
+    ]
+   },
+   "vip": {
+    "audio": "https://files.leadconnectorhq.com/file/6b05227d8b5100b36ac60ef2/areavip-en4min-d6-vip.mp3",
+    "dur": "1:08",
+    "min": 2,
+    "videos": [
+     {
+      "kind": "Joan Caules · MetaPro Brain",
+      "t": "Acciones tokenizadas en la app: etapas, liquidez y cuentas de la SEC",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0522708b5100b36ac60d3a/vip6-c1.mp4"
+     },
+     {
+      "kind": "Joan Caules · Práctica",
+      "t": "Compra Anthropic tokenizada en Jupiter y monta el pool",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0522722c68ebcf46cd2569/vip6-c2.mp4"
+     },
+     {
+      "kind": "Joan Caules · Préstamos",
+      "t": "Kamino: tus acciones como garantía para pedir un préstamo",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b052274306ac23751c74fd7/vip6-c3.mp4"
+     },
+     {
+      "kind": "Joan Caules · Dudas",
+      "t": "¿Qué pasa si el pool se sale de rango por arriba o por abajo?",
+      "d": "2 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b052276306ac23751c75013/vip6-c4.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · MetaPro Brain",
+      "t": "El mismo pool en dos redes: no siempre gana la comisión más baja",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b052278d40dd20617e09cef/vip6-c5.mp4"
+     },
+     {
+      "kind": "Ángel y Joan · Conceptos",
+      "t": "Pérdida impermanente: cuándo es real y cuándo no",
+      "d": "2,5 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b0522798b5100b36ac60e6e/vip6-c6.mp4"
+     },
+     {
+      "kind": "Ángel Pardo · Estrategia",
+      "t": "Pool trading: comprar Bitcoin escalonado con auto-exit",
+      "d": "3 min",
+      "mp4": "https://files.leadconnectorhq.com/file/6b05227c8b5100b36ac60ed6/vip6-c7.mp4"
+     }
+    ],
+    "ordPractico": [
+     1,
+     2,
+     6,
+     4,
+     0,
+     3,
+     5
+    ],
+    "ideas": [
+     "<strong>Acciones tokenizadas en MetaPro Brain.</strong> Para cada activo: etapa diaria, semanal y mensual, liquidez en DeFi, pools disponibles e incluso las cuentas presentadas ante la SEC.",
+     "<strong>Comprar y montar el pool.</strong> En Solana se compra la acción tokenizada en Jupiter y se monta el pool en Raydium; hay que elegir el mismo emisor que el del pool.",
+     "<strong>Préstamos con acciones.</strong> En Kamino (Solana) se depositan las acciones como garantía y se pide un préstamo; <span class=\"d\">Joan pidió como mucho un 30 % para quedarse en zona segura</span>.",
+     "<strong>Fuera de rango.</strong> Por arriba o por abajo dejas de cobrar comisiones: si sale por abajo acumulas el activo; si sale por arriba te quedas en dólares.",
+     "<strong>Comparar antes de elegir.</strong> Con MetaPro Brain se compara el mismo par en distintas redes y comisiones: <span class=\"d\">la comisión más baja no siempre es la más rentable</span>."
+    ],
+    "nota": [
+     "<b>Para pasar el dinero de tu wallet al banco</b> se hace a través de un exchange como Bybit: tienes las guías en las descargas de esta sesión.",
+     "<b>La pérdida impermanente</b> solo se hace real si vendes el activo por debajo de su precio de compra.",
+     "<b>No se pueden usar los mismos tokens</b> a la vez en un pool y como garantía de un préstamo.",
+     "<b>Las rentabilidades de pools muy nuevos</b> (como Anthropic recién salida a bolsa) son puntuales y muy volátiles."
+    ],
+    "quiz": [
+     {
+      "q": "¿Qué pasa si un pool se sale de rango por abajo?",
+      "o": [
+       "Dejas de cobrar comisiones y acumulas el activo",
+       "Pierdes todo el capital",
+       "Te quedas solo en dólares"
+      ],
+      "c": 0,
+      "why": "Durante la caída el pool va comprando el activo; fuera de rango deja de cobrar comisiones."
+     },
+     {
+      "q": "¿Puedes usar los mismos tokens en un pool y como garantía de un préstamo a la vez?",
+      "o": [
+       "No, o están en el pool o están como garantía",
+       "Sí, siempre",
+       "Solo en Solana"
+      ],
+      "c": 0,
+      "why": "Los mismos tokens no pueden estar en dos sitios; sí puedes usar el préstamo para comprar más y montar otro pool."
+     },
+     {
+      "q": "Al comparar el mismo par en dos redes, ¿la comisión más baja es siempre la mejor?",
+      "o": [
+       "No, hay que comparar la rentabilidad a 7 y 30 días",
+       "Sí, siempre",
+       "Da igual la red"
+      ],
+      "c": 0,
+      "why": "En el ejemplo, la opción de comisión más baja solo ganaba en las últimas 24 horas."
+     },
+     {
+      "q": "¿Cómo se pasa el dinero de la wallet al banco?",
+      "o": [
+       "A través de un exchange, como Bybit",
+       "Directamente desde Rabby a la cuenta bancaria",
+       "No se puede"
+      ],
+      "c": 0,
+      "why": "El exchange hace de puente entre las finanzas descentralizadas y tu cuenta bancaria."
+     }
+    ],
+    "descargas": [
+     {
+      "t": "Guía Bybit 1 · Registro y verificación",
+      "u": "https://files.leadconnectorhq.com/file/6af23d5c8128ae72d8cc7077/clase1-guia-bybit-1-registro.pdf"
+     },
+     {
+      "t": "Guía Bybit 2 · Seguridad",
+      "u": "https://files.leadconnectorhq.com/file/6af23d5c1ac4234dcd250c60/clase1-guia-bybit-2-seguridad.pdf"
+     },
+     {
+      "t": "Guía Bybit 3 · Ingresar dinero, comprar y retirar",
+      "u": "https://files.leadconnectorhq.com/file/6af23d5cac5a20a1b0b3a046/clase1-guia-bybit-3-compra-y-envio.pdf"
+     }
+    ],
+    "checklist": [
+     "Sé consultar en la app la etapa, la liquidez y las cuentas de un activo tokenizado",
+     "Sé qué pasa si mi pool se sale de rango por arriba o por abajo",
+     "Entiendo cuándo la pérdida impermanente se hace real",
+     "Comparo el mismo pool en distintas redes antes de elegir",
+     "Sé que para pasar el dinero al banco se usa un exchange como Bybit"
     ]
    }
   }
