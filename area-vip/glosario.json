@@ -1,0 +1,191 @@
+{
+ "_nota": "Glosario de transcripción del Área VIP (v1, dic 2026). Cada entrada corrige cómo suele transcribir la máquina un término de las clases. Se aplica con tools/aplicar_glosario.mjs. Ampliarlo cada vez que el revisor o el productor encuentren un error nuevo. Construido con el vocabulario real de los kits del FP33.",
+ "nombres": [
+  [
+   "\\b(?:[áa]ngel pardo|angel pardo)\\b",
+   "Ángel Pardo"
+  ],
+  [
+   "\\b(?:xavi|javi|xabi) moll?ev[ií]\\b",
+   "Xavi Molleví"
+  ],
+  [
+   "\\b(?:carmen blanco)\\b",
+   "Carmen Blanco"
+  ],
+  [
+   "\\b(?:joan|juan) caul[ée]s\\b",
+   "Joan Caules"
+  ],
+  [
+   "\\b(?:david bello|david vello)\\b",
+   "David Bello"
+  ],
+  [
+   "\\bjes[uú]s de pablos\\b",
+   "Jesús de Pablos"
+  ],
+  [
+   "\\bmeta ?pro(?: academy| academi)?\\b",
+   "MetaPro"
+  ],
+  [
+   "\\bmeta ?pro brain\\b",
+   "MetaPro Brain"
+  ],
+  [
+   "\\bfinanzas pro\\b",
+   "Finanzas Pro"
+  ]
+ ],
+ "aplicaciones": [
+  [
+   "\\b(?:rabi|rabbi|raby|rabbie|ravi)\\b",
+   "Rabby"
+  ],
+  [
+   "\\b(?:moon ?pay|mun ?pei|moon ?pei)\\b",
+   "MoonPay"
+  ],
+  [
+   "\\b(?:uni ?swap|uniswat|yuniswap)\\b",
+   "Uniswap"
+  ],
+  [
+   "\\b(?:aave|ave|abe|aavé)\\b(?= (?:v3|protocol|app|para|de pr[ée]stamos|y))",
+   "Aave"
+  ],
+  [
+   "\\b(?:phantom|fantom|fantóm)\\b",
+   "Phantom"
+  ],
+  [
+   "\\b(?:raydium|radium|raidium)\\b",
+   "Raydium"
+  ],
+  [
+   "\\b(?:kamino|camino finance)\\b",
+   "Kamino"
+  ],
+  [
+   "\\b(?:revert finance|re vert)\\b",
+   "Revert"
+  ],
+  [
+   "\\b(?:bybit|bai bit|bay bit)\\b",
+   "Bybit"
+  ],
+  [
+   "\\b(?:kraken|craken)\\b",
+   "Kraken"
+  ],
+  [
+   "\\b(?:hyper ?liquid|hiperliquid|hiper liquid)\\b",
+   "Hyperliquid"
+  ],
+  [
+   "\\b(?:ondo finance|hondo finance|hondo)\\b",
+   "Ondo Finance"
+  ],
+  [
+   "\\b(?:chat ?gpt|chat g p t)\\b",
+   "ChatGPT"
+  ],
+  [
+   "\\bstream ?yard\\b",
+   "StreamYard"
+  ]
+ ],
+ "redes_y_activos": [
+  [
+   "\\b(?:de ?fi|defy|di fai|de fai)\\b",
+   "DeFi"
+  ],
+  [
+   "\\bde ?fire\\b",
+   "DeFIRE"
+  ],
+  [
+   "\\b(?:usdc|u s d c|usd c)\\b",
+   "USDC"
+  ],
+  [
+   "\\b(?:usdt|u s d t|tether)\\b",
+   "USDT"
+  ],
+  [
+   "\\b(?:eth|e t h|ether)\\b",
+   "ETH"
+  ],
+  [
+   "\\b(?:ethereum|etereum|ether ?ium)\\b",
+   "Ethereum"
+  ],
+  [
+   "\\b(?:bitcoin|bitcóin|bit coin)\\b",
+   "Bitcoin"
+  ],
+  [
+   "\\b(?:solana|zolana)\\b",
+   "Solana"
+  ],
+  [
+   "\\b(?:arbitrum|arbitrun)\\b",
+   "Arbitrum"
+  ],
+  [
+   "\\bla red de beis\\b",
+   "la red de Base"
+  ],
+  [
+   "\\bbnb chain|binance smart chain|bsc\\b",
+   "BNB Chain"
+  ]
+ ],
+ "conceptos": [
+  [
+   "\\b(?:pules|pulls|poles|pools) de liquidez\\b",
+   "pools de liquidez"
+  ],
+  [
+   "\\b(?:pul|pull|pol) de liquidez\\b",
+   "pool de liquidez"
+  ],
+  [
+   "\\b(?:a p r|apr|a pe erre)\\b",
+   "APR"
+  ],
+  [
+   "\\b(?:staking|esteiquin|steaking)\\b",
+   "staking"
+  ],
+  [
+   "\\b(?:wallet|guálet|güalet)\\b",
+   "billetera"
+  ],
+  [
+   "\\bfrase semi?lla\\b",
+   "frase semilla"
+  ],
+  [
+   "\\b(?:swap|suap|suop)\\b",
+   "swap"
+  ],
+  [
+   "\\b(?:repay|ripei)\\b",
+   "Repay"
+  ],
+  [
+   "\\b(?:fomo|fo mo)\\b",
+   "FOMO"
+  ],
+  [
+   "\\btokeni[sz]aci[oó]n\\b",
+   "tokenización"
+  ],
+  [
+   "\\bgas fee(s)?\\b",
+   "gas"
+  ]
+ ]
+}

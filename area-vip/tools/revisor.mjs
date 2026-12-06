@@ -108,7 +108,7 @@ fs.rmSync(TMP, { recursive: true, force: true });
 
 const n = e => filas.filter(f => f.estado === e).length;
 const icon = { ok: '✓', bloquea: '✗ BLOQUEA', aviso: '⚠ aviso', pendiente: '… pendiente' };
-let md = `# Revisión ${C.edicion.toUpperCase()} · días ${DIAS.join(', ')} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC\n\n`;
+let md = `# Revisión ${C.edicion.toUpperCase()} v${C.version} · días ${DIAS.join(', ')} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC\n\n`;
 md += `**Resultado: ${n('bloquea') ? 'BLOQUEADO' : 'APROBADO'}** · ${n('ok')} correctas · ${n('bloquea')} bloquean · ${n('aviso')} avisos · ${n('pendiente')} pendientes\n\n`;
 md += `Reglas 5, 6 y 7 (píxel, trazabilidad, carga en móvil y días anteriores iguales) se comprueban sobre la página con \`tools/probar_pagina.cjs\`.\n\n| Regla | Día | Qué | Estado | Detalle |\n|---|---|---|---|---|\n`;
 const orden = { bloquea: 0, aviso: 1, pendiente: 2, ok: 3 };

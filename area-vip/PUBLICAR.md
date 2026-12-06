@@ -35,9 +35,12 @@ Desde este momento, el Área VIP se edita SOLO desde este repositorio.
 2. Al principio de `doGet(e)` añade esta línea:
    `if (e && e.parameter && e.parameter.accion === 'contenido') return contenidoVip_(e);`
 3. Implementar → Gestionar implementaciones → editar la actual → Versión: «Nueva versión» → Implementar.
-   (Así la URL del backend no cambia.)
-4. En la hoja «AREA VIP · Accesos», pestaña `CONTENIDO` (la crea Claude), cada publicación añade una fila:
-   fecha | edicion | canal (prueba / publicada) | version | url | nota | autor.
-   Volver atrás = añadir una fila con la url de la versión anterior.
+   (Así la URL del backend no cambia.) Si pide permisos para Drive, acéptalos: lee la carpeta de punteros.
+4. Comprobación: `node tools/publicar.mjs fp34.json --verificar --canal prueba` tiene que responder ✓.
 
-Hasta que esté el paso 3, la página usa la copia del contenido que lleva dentro (la de hoy).
+Cómo se activa una versión (lo hace el publicador): crea en la carpeta de Drive
+«AREA VIP · Punteros de contenido» (https://drive.google.com/drive/folders/1bgkKSICo4zRUYpWz8q_l2yybYATx_XGG)
+un archivo «AREA VIP · puntero · <edicion> · <canal> · v<N>» con la línea JSON que imprime `tools/publicar.mjs`.
+El backend sirve el más reciente de cada edición y canal. Volver atrás = crear un puntero nuevo con la url anterior.
+
+Hasta que esté el paso 3, la página usa la copia del contenido que lleva dentro.

@@ -1,0 +1,20 @@
+[
+ {
+  "fecha": "2026-11-18T10:00:00Z",
+  "edicion": "fp33",
+  "canal": "prueba",
+  "version": 1,
+  "url": "https://files.leadconnectorhq.com/file/6afd7d970d373d43e0e15d38/areavip-fp33-v1.json",
+  "nota": "Prueba técnica (estructura de noviembre, Días 1 y 2)",
+  "autor": "Claude"
+ },
+ {
+  "fecha": "2026-12-06T19:23:23.632Z",
+  "edicion": "fp34",
+  "canal": "prueba",
+  "version": 1,
+  "url": "https://files.leadconnectorhq.com/file/6b15b62b50ab51809a3e3e27/areavip-fp34-v1.json",
+  "nota": "Extraído del código publicado el 6 dic 2026.",
+  "autor": "Claude · publicador"
+ }
+]
