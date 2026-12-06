@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área VIP · Finanzas Pro</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Área VIP · diseño «Blanco y oro» (v2 · dic 2026)
+   Fondo blanco, titulares en dorado, negro para el texto y el bloque de «Hoy». Letra grande (público 45+).
+   Ordenador: menú lateral. Móvil: cabecera con logo + barra inferior (Hoy, Clases, Recursos, Tests, Brain, Admisión). */
+:root{
+  --bg:#FFFFFF; --surf:#FFFFFF; --surf2:#FAF7F2; --line:#ECE6DB; --chip:#F6F0E5; --hl:#F6E3BF;
+  --ink:#141414; --ink2:#2E2B27; --muted:#6E675E; --head:#A97A2E; --acc:#C9974A; --acc-hi:#D9A564; --acc-lo:#B8842F;
+  --hero:#111111; --hero-ink:#F4EEE3; --hero-mute:#B5AB9C;
+  --ok:#1E6B3A; --ok-bg:#E3F1E7; --pend:#8A5A12; --pend-bg:#FBEAD1; --live:#C2372B; --err:#A3261B; --err-bg:#FBEAE7;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif; --label:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18.5px;line-height:1.55;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+img{max-width:100%;display:block}
+.lab{font-family:var(--label);letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.d{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+h1,h2,h3{margin:0;text-wrap:balance}
+.h1{font-size:36px;font-weight:400;line-height:1.12;color:var(--head);letter-spacing:-.01em}
+.h1 b,.h2 b{font-weight:700}
+.h2{font-size:25px;font-weight:400;line-height:1.2;color:var(--head)}
+.h3{font-size:19.5px;font-weight:600;line-height:1.3}
+.eb{font-size:17px;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:16.5px;color:var(--muted)}
+p{margin:0}
+
+/* cinta superior */
+.ticker{display:block;overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#B8842F,#D9A564 50%,#B8842F);color:#141414;padding:10px 0;cursor:pointer}
+.tk-pista{display:inline-flex;width:max-content;animation:tk var(--tkdur,60s) linear infinite;will-change:transform}
+.tk-grupo{display:inline-flex;align-items:center}
+.tk{font-family:var(--label);font-size:22px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;padding:0 .7em}
+.tk-sep{font-size:17px;opacity:.6;padding:0 .4em}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .tk-pista,.ticker.paused .tk-pista{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.tk-pista{animation-duration:180s!important}}
+
+/* ---------- estructura ---------- */
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
+.app.solo{grid-template-columns:minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px;background:var(--bg);position:sticky;top:0;height:100vh;overflow-y:auto}
+.side .logo{padding:2px 10px 14px}
+.side .logo img{width:190px}
+.nh{color:var(--head);font-size:17.5px;padding:14px 10px 6px}
+.ni{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:8px 10px;text-decoration:none}
+.ni:hover{background:var(--surf2)}
+.ni[aria-current="page"]{background:var(--chip)}
+.ni .ic{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--surf2);border:1px solid var(--line);color:var(--head);font-family:var(--label);font-size:20px}
+.ni[aria-current="page"] .ic{background:var(--acc);border-color:var(--acc);color:#141414}
+.ni .ic svg{width:18px;height:18px}
+.ni .t{min-width:0;flex:1}
+.ni .t b{display:block;font-weight:500;font-size:17px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni .t span{display:block;font-size:14.5px;color:var(--muted)}
+.ni.lk .t b{color:var(--muted)}
+.side .foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line)}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 32px;border-bottom:1px solid var(--line);background:var(--bg)}
+.top .lg{display:none;height:32px;width:auto}
+.app.solo .top .lg{display:block}
+.crumb{color:var(--muted);font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb b{color:var(--ink);font-weight:600}
+.av{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#141414;display:grid;place-items:center;font-weight:700;font-size:18px;border:0;position:relative;flex:none}
+.av .dot{position:absolute;top:-1px;right:-1px;width:12px;height:12px;border-radius:50%;background:var(--live);border:2px solid var(--bg)}
+.content{padding:28px 32px 40px;display:flex;flex-direction:column;gap:26px;max-width:1060px;width:100%}
+.app.solo .content{max-width:720px;margin:0 auto}
+.bnav{display:none}
+footer{border-top:1px solid var(--line);padding:22px 32px 28px;font-size:15.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px;max-width:1060px}
+footer a{color:var(--head)}
+
+/* ---------- piezas ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:600;font-size:17.5px;border:1.5px solid transparent;text-decoration:none;line-height:1.2;min-height:50px;text-align:center}
+.btn-acc{background:var(--acc);color:#141414}.btn-acc:hover{background:var(--acc-hi)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:transparent;border-color:#DDD3C2;color:var(--ink)}
+.btn-wa{background:#1F7A4D;color:#fff}
+.btn-wa svg{width:22px;height:22px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 11px;font-size:14.5px;font-weight:600;white-space:nowrap}
+.p-live{background:var(--live);color:#fff}.p-ok{background:var(--ok-bg);color:var(--ok)}.p-pend{background:var(--pend-bg);color:var(--pend)}.p-lock{background:var(--chip);color:var(--muted)}.p-vip{background:var(--acc);color:#141414}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.note{background:var(--surf2);border-radius:16px;padding:16px 18px;font-size:17px}
+
+/* acceso */
+.entry{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.field label{font-weight:600;font-size:19px}
+.field select,.field input{width:100%;min-height:60px;font:500 21px var(--font);color:var(--ink);background:#fff;border:2px solid #D8CBB3;border-radius:14px;padding:10px 16px}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#333 50%),linear-gradient(135deg,#333 50%,transparent 50%);background-position:calc(100% - 26px) 50%,calc(100% - 18px) 50%;background-size:8px 8px;background-repeat:no-repeat;padding-right:48px}
+.err{background:var(--err-bg);border:2px solid #E3A097;color:var(--err);border-radius:14px;padding:16px 18px;font-weight:500;margin:0 0 16px}
+form .btn{width:100%}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .num{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--label);font-size:24px;background:var(--chip);color:var(--head)}
+.step .num.ok{background:var(--ok);color:#fff}
+.step .b{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.step .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* hoy */
+.today{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--hero);color:var(--hero-ink);align-items:center}
+.today .th img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.today .in{padding:22px;display:flex;flex-direction:column;gap:14px}
+.today h3{color:#fff;font-size:25px;font-weight:600;line-height:1.25}
+.today .tz{font-size:15px;color:var(--hero-mute)}
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #2E2B26;border-radius:14px;padding:12px 14px}
+.slot .hr{font-family:var(--label);font-size:31px;line-height:1;color:var(--acc-hi);letter-spacing:.02em}
+.slot .v{font-size:19px;color:#fff;font-weight:600;line-height:1.3;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.slot .w{display:block;width:100%;font-size:15px;font-weight:400;color:var(--hero-mute)}
+.slot.vip{border-color:#5A4523;background:#1C1710}
+.slot .btn{padding:11px 18px;font-size:16.5px;min-height:46px}
+.slot .btn-line{color:#fff;border-color:#4A443B}
+.slot .now{display:inline-flex;align-items:center;gap:6px;color:#FF8A7E;font-size:15px;font-weight:600}
+.slot .nolink{font-size:15px;color:var(--hero-mute);max-width:28ch}
+.wa{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#F1F8F3;border:1px solid #CFE6D7;border-radius:18px;padding:18px 20px}
+.wa p{font-size:17px;color:var(--ink2);max-width:54ch}
+.cta{display:flex;flex-direction:column;gap:10px;border-radius:20px;padding:24px;background:var(--hero);color:var(--hero-ink)}
+.cta h2{color:#fff;font-size:26px;font-weight:600}
+.cta .btn{align-self:flex-start}
+
+/* tests */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tst{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.tst.pend{border-color:#EBCB95;background:#FFFBF3}
+.tst b{font-size:19px;line-height:1.3}
+.tst .muted{font-size:16.5px;line-height:1.45}
+.tst .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.tst .btn{padding:10px 16px;font-size:16.5px;min-height:46px}
+.lt-q{font-size:22px;font-weight:600;line-height:1.35}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:7px;border-radius:7px;background:var(--chip)}.qbar i.on{background:var(--acc)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;background:var(--surf);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:18px;min-height:56px}
+.opt:hover{border-color:var(--acc)}
+.opt.on{border-color:var(--acc);background:#FFFBF3}
+.opt.good{border-color:var(--ok);background:var(--ok-bg)}.opt.bad{border-color:#C9584C;background:#FBEAE7}
+
+/* días */
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.days.n6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dc{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.dc:hover{border-color:var(--acc)}
+.dc .im{position:relative}
+.dc .im img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.dc.lk .im img{filter:grayscale(1) brightness(.75)}
+.lo{position:absolute;inset:0;display:grid;place-items:center}
+.lo span{width:42px;height:42px;border-radius:50%;background:rgba(17,17,17,.72);display:grid;place-items:center;color:#F2D29A}
+.dc .cp{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.dc .cp .lab{color:var(--head);font-size:16.5px}
+.dc .cp b{font-size:16.5px;line-height:1.3;font-weight:600}
+.dc.lk .cp b{color:var(--muted)}
+
+/* día */
+.dhead{display:flex;gap:20px;align-items:center}
+.dhead img{width:200px;border-radius:14px;flex:none}
+.dhead .t{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px}
+.dhead .lab{color:var(--head);font-size:18px}
+.dhead h1{font-size:33px;font-weight:700;line-height:1.15}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;color:var(--muted);font-weight:500;font-size:18px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.tab .n{font-size:14.5px;color:var(--head);margin-left:4px}
+.order{font-size:16px;color:var(--muted)}
+.rec{max-width:640px}
+.thumb{display:block;position:relative;aspect-ratio:16/9;background:#e9e0d0;cursor:pointer;text-decoration:none;border:0;width:100%;padding:0;border-radius:16px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .lplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(201,151,74,.95);display:grid;place-items:center}
+.thumb .lplay svg{width:34px;height:34px;margin-left:5px}
+.thumb.lframe{cursor:default;background:#000}.thumb.lframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.vframe{position:relative;aspect-ratio:16/9;background:#111;border-radius:16px;overflow:hidden}
+.vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vframe .poster{position:absolute;inset:0;background:radial-gradient(120% 120% at 20% 20%,#2D2618,#0E0D0B);padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding-right:110px}
+.vframe .pk{color:var(--acc-hi);font-family:var(--label);letter-spacing:.08em;text-transform:uppercase;font-size:17px}
+.vframe .pt{color:#fff;font-weight:600;font-size:24px;line-height:1.25}
+.vframe .bigplay{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:68px;height:68px;border-radius:50%;background:var(--acc);border:0;display:grid;place-items:center}
+.vframe .bigplay svg{width:28px;height:28px;margin-left:4px}
+.chh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.chs{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.ch{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:58px}
+.ch:hover{border-color:var(--acc)}
+.ch[aria-current="true"]{border-color:var(--acc);background:#FFFBF3}
+.ch .ck{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;background:var(--ink);color:var(--acc-hi)}
+.ch .ck svg{width:12px;height:12px;margin-left:2px}
+.ch .t{flex:1;min-width:0;font-size:17px;line-height:1.35}
+.ch .t span{display:block;font-family:var(--label);letter-spacing:.05em;font-size:15.5px;color:var(--head)}
+.ch .du{font-size:15px;color:var(--muted);flex:none}
+.subseg{display:inline-flex;background:var(--chip);border-radius:999px;padding:4px;gap:4px;align-self:flex-start;flex-wrap:wrap}
+.subseg button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-size:17px;font-weight:500;color:var(--muted)}
+.subseg button[aria-pressed="true"]{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.audio{display:flex;gap:16px;align-items:center;background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:16px 18px;flex-wrap:wrap}
+.audio .pb{width:58px;height:58px;border-radius:50%;background:var(--acc);border:0;display:grid;place-items:center;flex:none}
+.audio .pb svg{width:24px;height:24px}
+.audio .w{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px}
+.audio .track{height:12px;background:#3A352D;border-radius:6px;overflow:hidden;cursor:pointer}
+.audio .fill{height:100%;width:0;background:var(--acc)}
+.audio .times{display:flex;justify-content:space-between;font-size:15px;color:var(--hero-mute)}
+.audio .speed{background:transparent;border:1.5px solid #4A443B;color:#fff;border-radius:999px;font-size:15.5px;padding:8px 14px;min-height:44px}
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.idea{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.idea .n{font-family:var(--label);font-size:46px;line-height:.9;color:var(--acc)}
+.idea h3{font-size:20px;font-weight:700;line-height:1.3}
+.idea p{font-size:17px;color:var(--muted)}
+.idea p strong,.idea p b{color:var(--ink)}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:16px;background:var(--surf2)}
+.tip .ti{width:40px;height:40px;border-radius:12px;background:var(--chip);color:var(--head);display:grid;place-items:center;flex:none}
+.tip h3{font-size:18.5px;font-weight:700;margin-bottom:3px}
+.tip p{font-size:17px;color:var(--muted)}
+.check{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:17.5px}
+.check input{width:26px;height:26px;accent-color:var(--ok);margin-top:1px;flex:none}
+.tpick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tp{text-align:left;background:var(--surf);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tp[aria-pressed="true"]{border-color:var(--acc);background:#FFFBF3}
+.tp .lab{color:var(--head);font-size:17px}
+.tp b{font-size:18px;line-height:1.3}
+.tp .f{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+.q{display:flex;flex-direction:column;gap:14px}
+.why{border-radius:14px;padding:14px 16px;font-size:17px}
+.why.ok{background:var(--ok-bg)}.why.ko{background:#FBEAE7}
+.why a{color:var(--head);font-weight:600}
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:30px 18px}
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sub{font-size:15px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.res{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-size:17px;text-decoration:none;color:inherit;min-height:56px}
+.res:hover{border-color:var(--acc)}
+.res .k{font-family:var(--label);letter-spacing:.05em;font-size:17px;color:var(--head);flex:none}
+.res .u{display:block;font-size:14px;color:var(--muted)}
+.rday{display:flex;flex-direction:column;gap:10px}
+.rband{display:flex;gap:14px;align-items:center;border-radius:18px;padding:12px;background:var(--surf2);border:1px solid var(--line)}
+.rband img{width:116px;border-radius:10px;flex:none}
+.rband .dn{font-family:var(--label);font-size:38px;line-height:.9;color:var(--head)}
+.rband b{display:block;font-size:20px;line-height:1.25;font-weight:700}
+.rlock{display:flex;gap:10px;align-items:center;font-size:17px;color:var(--muted);padding:2px 4px}
+.lockbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:36px 20px}
+.lockbox .lab{color:var(--head);font-size:19px}
+
+/* ---------- móvil ---------- */
+@media (max-width: 880px){
+  body{font-size:18px}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:12px 18px;position:sticky;top:0;z-index:20}
+  .top .lg{display:block}
+  .crumb{display:none}
+  .content{padding:18px 18px 28px;gap:22px}
+  footer{padding:18px 18px 110px}
+  .h1{font-size:31px}
+  .today{grid-template-columns:1fr}
+  .slot{grid-template-columns:66px minmax(0,1fr)} .slot .act{grid-column:1 / -1} .slot .act .btn{width:100%}
+  .tgrid,.player,.dlg,.igrid,.tips,.tpick{grid-template-columns:1fr}
+  .days,.days.n6{display:flex;flex-direction:column;gap:10px}
+  .dc{flex-direction:row;align-items:center;padding:10px;gap:12px}
+  .dc .im{width:104px;flex:none}.dc .im img{border-radius:10px}
+  .dc .cp{padding:0;flex:1;min-width:0}
+  .lo span{width:34px;height:34px}
+  .dhead{flex-direction:column;align-items:stretch;gap:12px}
+  .dhead img{width:100%}
+  .dhead h1{font-size:27px}
+  .tabs{margin:0 -18px;padding:0 18px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .tab{padding:11px 10px;font-size:17px}
+  .vframe .poster{padding:14px;padding-right:80px}.vframe .pt{font-size:19px}.vframe .bigplay{width:54px;height:54px;right:14px}
+  .rband img{width:84px}.rband .dn{font-size:32px}.rband b{font-size:18.5px}
+  .bnav{display:grid;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(10px + env(safe-area-inset-bottom,0px));z-index:30}
+  .bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;color:var(--muted);padding:6px 0;min-height:56px}
+  .bnav .bi{position:relative;display:grid;place-items:center;height:32px;min-width:32px}
+  .bnav svg{width:24px;height:24px}
+  .bnav .bd{position:absolute;top:-2px;right:-6px;width:10px;height:10px;border-radius:50%;background:var(--live);border:2px solid var(--bg)}
+  .bnav button.adm{color:var(--head)}
+  .bnav button.adm .bi{background:var(--chip);border-radius:10px;padding:0 10px}
+  .bnav button[aria-current="page"]{color:var(--head);font-weight:600}
+  .tk{font-size:20px}
+}
+@media (prefers-reduced-motion:no-preference){ .ch,.dc,.opt,.tp,.res{transition:border-color .15s,background .15s} }
+</style>
+</head>
+<body>
+
+<div class="ticker" id="ticker" role="marquee" aria-live="off" title="Toca para pausar"></div>
+<div id="app"></div>
+
+<script>
+/* ======================================================================
+   ÁREA VIP · Finanzas Pro · página fija (diseño «Blanco y oro», dic 2026)
+   El contenido de cada edición (fechas, enlaces, miniaturas, kits) vive en
+   fpXX.json. Esta página no se toca para publicar un día: se sube un JSON
+   nuevo y el backend apunta a él (accion=contenido).
+   ====================================================================== */
+const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#141414"/></svg>';
+const ICON_PLAY_W='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#D9A564"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#141414"/></svg>';
+const ICON_WA='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 5 16 5s11.1 4.8 11.1 10.8S22.1 26.4 16 26.4zm6.1-8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const LOCK=(s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.2" r="1.5" fill="currentColor"/></svg>`;
+const LOCK_BIG=`<svg width="116" height="116" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#F6F0E5"/><circle cx="60" cy="60" r="44" fill="none" stroke="#ECE6DB" stroke-width="1.5" stroke-dasharray="3 5"/><path d="M45 55V46a15 15 0 0 1 30 0v9" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/><rect x="36" y="54" width="48" height="36" rx="9" fill="#C9974A"/><rect x="36" y="54" width="48" height="8" rx="4" fill="#D9A564"/><circle cx="60" cy="71" r="5" fill="#141414"/><path d="M60 74v7" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>`;
+const SHIELD='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC={hoy:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  clases:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
+  rec:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v6m-3-3l3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  test:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  brain:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  adm:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h12m-5-5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const LOGO='https://files.leadconnectorhq.com/file/6b158fd814594c289ff98db1/areavip-logo-metapro-claro.png';
+const BRAIN_URL='https://copilot.metaproacademy.app/';
+const ADMISION_URL='https://empieza.metapro.academy/admision-academia';
+const INV_BASE='https://empieza.metapro.academy/test-inversor?o=areavip';
+const API='https://script.google.com/macros/s/AKfycbzejeEWe38mKw7A0VbCzTCOiH56CCdF7n7rN4TLHlA1RBvgBwK521dyiPruztjyyRzI/exec';
+const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== Edición (FP33 / FP34): la decide el backend en el login (r.ed) y se recuerda en el navegador ===== */
+const EDICIONES=['fp33','fp34'];
+const ED=(function(){try{const q=new URLSearchParams(location.search).get('ed');if(EDICIONES.includes(q)){localStorage.setItem('vipEd',q);return q;}const e=localStorage.getItem('vipEd');if(EDICIONES.includes(e))return e;return localStorage.getItem('vipTel')?'fp33':'fp34';}catch(e){return 'fp34'}})();
+const PREVIEW=new URLSearchParams(location.search).get('revision')==='mp33equipo';
+
+/* ===== Contenido (separado de la página) =====
+   1) copia incluida aquí  2) última versión guardada en este navegador  3) versión vigente del servidor. */
+const CONTENIDO_BASE={fp33:{"formato":1,"edicion":"fp33","version":1,"publicado":"2026-12-06T16:12:07.992Z","nota":"Extraído del código publicado el 6 dic 2026.","rango":"16–20 de noviembre","mostrarDia6":true,"whatsapp":"https://sndflw.pro/i/LV5bcpkYNthFuKHTJU95","previa":null,"miniaturas":{"dia6":"https://files.leadconnectorhq.com/file/6afafad8a30b968e3fc42c38/areavip-dia6.webp","dia1":"https://files.leadconnectorhq.com/file/6afafad87c3b573a627d36ac/areavip-dia1.webp","dia2":"https://files.leadconnectorhq.com/file/6afafad8893246071fbef910/areavip-dia2.webp","dia3":"https://files.leadconnectorhq.com/file/6afafad86b9476a3ac8a122e/areavip-dia3.webp","dia4":"https://files.leadconnectorhq.com/file/6afafad854a6494bd6c1e64f/areavip-dia4.webp","dia5":"https://files.leadconnectorhq.com/file/6afafad854a6494bd6c1e643/areavip-dia5.webp","vip1":"https://files.leadconnectorhq.com/file/6afafadafdf6b54fd76aac52/areavip-vip1.webp","vip2":"https://files.leadconnectorhq.com/file/6afafada6223b8139d5bbb19/areavip-vip2.webp","vip3":"https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f9/areavip-vip3.webp","vip4":"https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f8/areavip-vip4.webp","vip6":"https://files.leadconnectorhq.com/file/6b04a6c2d50d9db796acbac6/areavip-vip6.webp"},"dias":{"1":{"fecha":"2026-11-16","short":"Lun","wd":"lunes","num":16,"long":"Lunes 16 de noviembre","title":"El nuevo mercado financiero","vip":"Instalación Setup inversión y 1ª práctica","live":"https://streamyard.com/watch/NpdthqJ2ppS6","zoom":"https://us06web.zoom.us/j/86175267309?pwd=nQoHBrZk8Pbq7mASxB5YQwmnoDfl8x.1","vipAt":"21:00","opinion":"https://empieza.metapro.academy/cuestionario-dia1","yt":"https://youtube.com/live/Od5Axuc3v-4","vipRec":"https://youtu.be/AymHr1HzLfA"},"2":{"fecha":"2026-11-17","short":"Mar","wd":"martes","num":17,"long":"Martes 17 de noviembre","title":"Pon tu dinero a trabajar","vip":"Cómo montar un pool de liquidez","live":"https://streamyard.com/watch/eyMVBxUQ62Zc","zoom":"https://us06web.zoom.us/meeting/register/JVVDrE0xQ4evG_Jtd1ACHA","opinion":"https://empieza.metapro.academy/cuestionario-dia2","yt":"https://youtube.com/live/29ERUYEu14s","vipRec":"https://youtu.be/wxRuPY11riI"},"3":{"fecha":"2026-11-18","short":"Mié","wd":"miércoles","num":18,"long":"Miércoles 18 de noviembre","title":"Financiación 2.0: cómo financiarte con DeFi","vip":"Préstamos","live":"https://streamyard.com/watch/FxN85N64FixX","zoom":"https://us06web.zoom.us/meeting/register/dygbcmE3Qj-u1x2eecVIRg","yt":"https://youtube.com/live/YU5-LyJt-4I","vipRec":"https://youtu.be/CYKSZIPICwo"},"4":{"fecha":"2026-11-19","short":"Jue","wd":"jueves","num":19,"long":"Jueves 19 de noviembre","title":"Activos financieros 2.0","vip":"Activos tokenizados","live":"https://streamyard.com/watch/k2hvWRhr59Qs","zoom":"https://us06web.zoom.us/meeting/register/IJlkm7wHQcSEG_MnEBazwA","yt":"https://youtube.com/live/yjioI1DcFcE","vipRec":"https://youtu.be/kMIKp02saDQ"},"5":{"fecha":"2026-11-20","short":"Vie","wd":"viernes","num":20,"long":"Viernes 20 de noviembre","title":"Gestiona mejor tu capital","vip":null,"live":"https://streamyard.com/watch/T8ubWgWcp2qb","zoom":null,"yt":"https://youtube.com/live/OE4pPDIbbV0"},"6":{"fecha":"2026-11-23","short":"Lun","wd":"lunes","num":23,"long":"Lunes 23 de noviembre","title":"Invierte en directo con Ángel Pardo","vip":"Completa tu estrategia de inversión","live":"https://us06web.zoom.us/meeting/register/fxo7eQssQ9CrU9uI8vXiEQ","zoom":"https://us06web.zoom.us/meeting/register/S4TVRsKATlCTe9_6xJcgIg","yt":"https://youtu.be/Bm7JpqnezWY","vipRec":"https://youtu.be/YqHqZuLUmcM","vipAt":"21:00"}},"kit":{"1":{"clase":{"yt":"Od5Axuc3v-4","audio":"https://files.leadconnectorhq.com/file/6afc18b8a30b968e3fe66d5e/areavip-en4min-d1-clase-real.mp3","dur":"2:39","min":4,"videos":[{"kind":"Ángel Pardo · Patrimonio","t":"La fórmula de la seguridad patrimonial: tus gastos anuales × 25","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afccf10893246071ff7a39c/d1-c1.mp4","s":2716,"e":2957},{"kind":"Ángel Pardo · Patrimonio","t":"De FIRE a DeFIRE: del × 25 al × 8","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afccfc9716ed595fda3c388/d1-c2.mp4","s":3025,"e":3208},{"kind":"Jesús de Pablos · IA","t":"IA gratuita o IA con contexto: por qué importa al invertir","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afcd0befdf6b54fd7a3bcfc/d1-c3.mp4","s":3322,"e":3564},{"kind":"Ángel Pardo · Nuevo mercado","t":"Pignorar: obtener liquidez sin vender tus inversiones","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afcd1853589612e68a9713e/d1-c4.mp4","s":4928,"e":5124},{"kind":"Ángel Pardo · Nuevo mercado","t":"Hacer de market maker: cobrar comisiones como un bróker","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afcd24b3589612e68a98a93/d1-c5.mp4","s":5124,"e":5319},{"kind":"Ángel Pardo · Práctica","t":"Tu billetera: clave pública, clave privada, Rabby y MoonPay","d":"4,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcd35c716ed595fda432f5/d1-c6.mp4","s":6031,"e":6301}],"ordPractico":[5,3,4,0,1,2],"ideas":["<strong>No cambia lo que queremos de nuestro dinero<\/strong>: que no pierda valor, sacarle rentabilidad, vivir mejor y dar mejores oportunidades a nuestros hijos. Lo que cambia es <span class=\"d\">cómo accedemos al mercado<\/span>, igual que pasamos del fax al email o del videoclub a Netflix.","<strong>La fórmula de la seguridad patrimonial<\/strong>: tus gastos mensuales × 12 × 25 es el capital que necesitas bien invertido para ser libre financieramente (regla del 4 %). Con las finanzas descentralizadas ese múltiplo <span class=\"d\">baja de × 25 a × 8<\/span>: de FIRE a DeFIRE. Con 100.000 € de gastos al año, de 2,5 millones a 800.000 €.","<strong>Este mercado no es más rentable que el tradicional<\/strong>: es el mismo mercado, pero sin intermediarios que se queden parte de la rentabilidad. Es 24/7, global y transparente, y por eso <span class=\"d\">se puede ganar y también perder a cualquier hora<\/span>: hay que operar de forma responsable.","<strong>Tres usos de las finanzas descentralizadas<\/strong>: pignorar (dejar tus activos como garantía y obtener liquidez sin vender), hacer de market maker (cobrar comisiones como un bróker) y la tokenización, que <span class=\"d\">trae acciones, fondos, bonos, oro o inmuebles a este mercado<\/span>.","<strong>La IA potencia tu criterio, no decide por ti<\/strong>. La gratuita tiende a complacerte; con contexto (método, documentos, prudencia) es consistente. MetaPro Brain te permite <span class=\"d\">probar una estrategia con datos del pasado, compararla con otras y seguir tu cartera<\/span>."],"nota":["<b>Tu cifra de referencia:<\/b> gastos de un mes × 12 × 25. Apunta también cuánto tienes hoy para invertir y cuánto tiempo necesitarías para llegar con tu capacidad de ahorro.","<b>La rentabilidad que te gustaría conseguir:<\/b> apúntala. El viernes la revisaremos.","<b>Clave pública y clave privada:<\/b> la pública es tu dirección (como tu IBAN) y se puede compartir. La privada solo la tienes tú: quien la tenga puede llevarse tus fondos y una transferencia en blockchain no se puede revertir.","<b>Nadie de MetaPro te pedirá nunca<\/b> tus contraseñas, tu frase semilla ni gestionar tu dinero. Si alguien lo hace, no se lo des.","<b>Para la práctica de mañana:<\/b> instala Rabby (mejor en el ordenador) y envía entre 25 y 50 € con MoonPay; desde Latinoamérica puede ser menos. Si ya tienes un exchange (Bybit, Kraken, Binance…), puedes enviarlo desde ahí.","<b>Revisar no es operar:<\/b> revisa tus inversiones como mínimo una vez a la semana. Y recuerda que en este mercado todo queda registrado: las ganancias tributan."],"quiz":[{"q":"Según la fórmula de la seguridad patrimonial, ¿cómo calculas el capital que necesitas invertido?","o":["Tus ingresos anuales × 10","Tus gastos anuales × 25","Tus ahorros actuales × 4"],"c":1,"why":"Se parte de lo que gastas al año (gasto mensual × 12) y se multiplica por 25, que sale de la regla del 4 %: un 8 % bruto histórico menos inflación e impuestos.","v":0},{"q":"¿Por qué con las finanzas descentralizadas el múltiplo puede bajar de × 25 a × 8?","o":["Porque es un mercado con rentabilidades garantizadas","Porque es el mismo mercado, pero sin intermediarios que se queden parte de la rentabilidad","Porque no hay que pagar impuestos"],"c":1,"why":"La rentabilidad que genera el mercado es la misma; la diferencia es que no hay banqueros, gestores ni brókers quedándose una parte, así que llega directamente al inversor.","v":1},{"q":"¿Qué significa pignorar un activo?","o":["Venderlo para obtener liquidez","Dejarlo como garantía para pedir un préstamo sin venderlo","Transferirlo a otra persona"],"c":1,"why":"Es como una hipoteca: el activo queda como garantía, pero sigue siendo tuyo. Es lo que hacen los grandes patrimonios para no vender. Lo practicaremos el miércoles.","v":3},{"q":"¿Qué haces cuando actúas como market maker?","o":["Cobras comisiones cada vez que otros intercambian los activos que tú aportas","Compras y vendes muchas veces al día","Prestas dinero a un banco tradicional"],"c":0,"why":"Haces lo mismo que un bróker o un exchange: cobras una pequeña comisión en cada intercambio, una capa extra de rentabilidad sobre la de tus activos. Lo veremos mañana con los pools de liquidez.","v":4},{"q":"¿Qué dato de tu billetera puedes compartir sin riesgo?","o":["La clave privada","La clave pública (tu dirección), que funciona como tu IBAN","Las dos, si es alguien de confianza"],"c":1,"why":"La dirección sirve para recibir fondos. La clave privada solo la tienes tú: con ella cualquiera podría acceder a tu billetera y mover tu dinero.","v":5},{"q":"Si le preguntas a una IA gratuita si es buena idea invertir todo tu dinero en un solo activo, ¿qué riesgo hay?","o":["Ninguno: la IA siempre es objetiva","Que por complacencia te dé la razón si no tiene el contexto y las reglas de prudencia necesarios","Que no sepa qué es ese activo"],"c":1,"why":"Las IA gratuitas tienden a complacer. Con contexto (método, documentos, prudencia) la respuesta es consistente. Y la decisión final siempre es tuya.","v":2}],"enlaces":[{"t":"Instalar Rabby (billetera)","u":"https://rabby.io/"},{"t":"Comprar con MoonPay","u":"https://www.moonpay.com/es"}],"descargas":[{"t":"Guía · Instalar Rabby","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6996d03520c0359188ee4e76.pdf"},{"t":"Workbook Día 1","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dcc56d7322952d17fde97.pdf"},{"t":"Guía · Comprar con MoonPay","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab030efbdaa5e26a957844b.pdf"}],"checklist":["Tu cifra de seguridad patrimonial calculada","La rentabilidad que te gustaría conseguir, apuntada","Test del perfil inversor hecho","Rabby instalada desde el enlace oficial","Entre 25 y 50 € enviados a tu billetera para la práctica de mañana"]},"vip":{"audio":"https://files.leadconnectorhq.com/file/6afb93a67c3b573a6290e6b7/areavip-en4min-d1-vip-real.mp3","dur":"2:32","min":4,"videos":[{"kind":"Ángel Pardo · Mentalidad","t":"Prudencia: por qué empezamos con 50 € y sin prisa","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afce4c4893246071ffa055d/vip1-c1-v2.mp4"},{"kind":"Carmen Blanco · Práctica","t":"El recorrido del dinero: MoonPay, ETH en Base y tu billetera Rabby","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afce4c53589612e68ab8ed3/vip1-c2-v2.mp4"},{"kind":"Carmen Blanco · Práctica","t":"Instala Rabby desde el enlace oficial y crea tu billetera","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afce4c73309cfeb5382892d/vip1-c3-v2.mp4"},{"kind":"Carmen Blanco · Práctica","t":"La frase semilla y la dirección de tu billetera","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afce4c8893246071ffa05dd/vip1-c4-v2.mp4"},{"kind":"Carmen Blanco · Práctica","t":"Compra 50 € de ETH en la red de Base con MoonPay","d":"1,5 min","mp4":"https://files.leadconnectorhq.com/file/6afce4ca7c3b573a62b841cc/vip1-c5-v2.mp4"},{"kind":"Carmen Blanco · Práctica","t":"Por qué la red de Base: el gas se paga con ETH","d":"1 min","mp4":"https://files.leadconnectorhq.com/file/6afce4cb3309cfeb53828966/vip1-c6-v2.mp4"}],"ideas":["Las tres emes: <strong>mentalidad, método y mentoría<\/strong>. Este mercado es muy accesible y por eso es fácil precipitarse u operar de más: <span class=\"d\">aquí los errores se pagan con dinero<\/span>. Operar no garantiza ser rentable, ni siquiera con MetaPro Brain.","<strong>La prudencia es nuestra arma secreta.<\/strong> Como el joven que acaba de sacarse el carné: nadie le daría las llaves de un superdeportivo. Ángel perdió un millón de euros al empezar <span class=\"d\">por no ser prudente<\/span>.","Las prácticas se hacen con <strong>el equivalente a unos 50 €<\/strong>: la rentabilidad es la misma que con más dinero y, si hay un error, <span class=\"d\">la pérdida es pequeña<\/span>. Lo que veis en pantalla es lo mismo que conseguiréis en casa.","El recorrido del capital: <strong>MoonPay<\/strong> (pasarela que cambia tus euros o dólares por un activo digital y, como un banco, te pide identificarte) → <strong>ETH en la red de Base<\/strong> → tu billetera <strong>Rabby<\/strong>. Desde mañana, con esa billetera, <span class=\"d\">os conectaréis a los protocolos<\/span>.","Descentralizado no es estar fuera del sistema: para entrar con euros o dólares hay que identificarse, y <strong>los beneficios tributan<\/strong>. Lo que aporta este mercado es <span class=\"d\">eliminar intermediarios y acceder a operaciones que antes solo ofrecía la banca privada<\/span>."],"nota":["<b>Frase semilla:<\/b> son 12 palabras y nadie te las puede recuperar. Nunca una foto ni en la nube: en papel en un sitio seguro o en un gestor de contraseñas cifrado.","<b>Bloqueo automático:<\/b> en Rabby, en la rueda de configuración, pon el tiempo de bloqueo en 10 minutos.","<b>Dirección de la billetera:<\/b> empieza por 0x y funciona como tu IBAN. Cópiala y pégala, nunca a mano: un carácter mal escrito envía el dinero a otra billetera.","<b>Red de Base:<\/b> compra ETH en la red de Base. Si lo envías por otra red (por ejemplo, Solana), puede que Rabby no lo muestre. Si ya lo tienes en Arbitrum, mañana os explicamos cómo pasarlo.","<b>Verificación en MoonPay:<\/b> escribe tu nombre exactamente como en tu documento y usa teléfono, documento y dirección del mismo país. Tarjeta de crédito, Apple Pay o PayPal son lo más sencillo; algunas tarjetas de débito no se aceptan, según el emisor.","<b>Si la compra no llega al momento:<\/b> espera unos minutos; el pago con tarjeta puede tardar un poco más.","<b>Si hoy no te da tiempo:<\/b> no pasa nada, no es un examen. Tienes la grabación y las guías en PDF. Las dudas, en el chat del Grupo VIP, etiquetando a Pablo, tu profesor asignado."],"quiz":[{"q":"¿Por qué se hacen las prácticas con el equivalente a unos 50 €?","o":["Porque es el mínimo que exige MoonPay","Porque la rentabilidad es la misma y, si hay un error, la pérdida es pequeña","Porque Rabby no admite importes mayores"],"c":1,"why":"El objetivo es aprender a operar. La rentabilidad porcentual es la misma con poco dinero y, ante un error, la pérdida es pequeña."},{"q":"¿Qué ocurre si olvidas la contraseña y has perdido la frase semilla?","o":["El soporte de Rabby te la envía por email","Nadie puede recuperar la billetera: es descentralizada","MoonPay te la restablece con tu documento"],"c":1,"why":"En una billetera descentralizada no hay nadie detrás. Las 12 palabras son la única forma de recuperarla: guárdalas en un sitio seguro."},{"q":"¿Cómo debes introducir la dirección de tu billetera en MoonPay?","o":["Escribiéndola a mano, carácter por carácter","Copiándola desde Rabby y pegándola","Dictándola por voz al móvil"],"c":1,"why":"Un solo carácter equivocado envía el dinero a otra billetera, y ahí no se recupera. Copia y pega siempre."},{"q":"Al comprar ETH en MoonPay, ¿qué red tienes que elegir?","o":["La red de Base","La red de Solana","Cualquiera: todas llegan igual a Rabby"],"c":0,"why":"Trabajamos en la red de Base, donde el gas (el coste de cada operación) se paga con ETH. Otras redes pueden no verse en tu billetera."},{"q":"Según Ángel, ¿cuál es «nuestra arma secreta» como inversores?","o":["La prudencia","La rapidez para operar","El apalancamiento"],"c":0,"why":"Un mercado tan accesible invita a precipitarse. La prudencia y la paciencia son las que permiten invertir de forma responsable y ser rentable."}],"enlaces":[{"t":"Instalar Rabby (billetera)","u":"https://rabby.io/"},{"t":"Comprar con MoonPay","u":"https://www.moonpay.com/es"}],"descargas":[{"t":"Guía · Instalar Rabby","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6996d03520c0359188ee4e76.pdf"},{"t":"Guía · Comprar con MoonPay","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab030efbdaa5e26a957844b.pdf"}],"checklist":["Rabby instalada desde el enlace oficial","Frase semilla guardada en un sitio seguro","Bloqueo automático en 10 minutos","Cuenta de MoonPay verificada","Unos 50 € de ETH en la red de Base enviados a Rabby","Chat del Grupo VIP silenciado y dudas etiquetando a Pablo"],"ordPractico":[2,3,1,4,5,0]}},"2":{"clase":{"yt":"29ERUYEu14s","audio":"https://files.leadconnectorhq.com/file/6afccc05716ed595fda3526d/areavip-en4min-d2-clase.mp3","dur":"3:19","min":4,"videos":[{"kind":"Xavi Molleví · Ethereum","t":"Ethereum: la blockchain programable que hace posibles las finanzas descentralizadas","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcd405716ed595fda446b7/d2-c1.mp4"},{"kind":"Xavi Molleví · Nuevo mercado","t":"Deja de apostar: sé el dueño de la pista y cobra comisiones","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afcd4c17c3b573a62b67b12/d2-c2.mp4"},{"kind":"Ángel y Xavi · Seguridad","t":"Los consejos para operar con seguridad","d":"4,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcd5daa30b968e3ffde680/d2-c3.mp4"},{"kind":"Xavi Molleví · Pools","t":"Qué es un pool de liquidez: el negocio de los exchanges, ahora tuyo","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcd6b57c3b573a62b6c151/d2-c4.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Entra en Uniswap y conecta tu billetera Rabby","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afcd773fdf6b54fd7a48d8e/d2-c5.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Cambia parte de tu ETH por USDC con un swap","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcd8106b0928827a3261fd/d2-c6.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Crea la posición: elige el pool ETH/USDC","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afcd9087c3b573a62b711a6/d2-c7.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Define el rango, aporta la liquidez y empieza a cobrar","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afcda057c3b573a62b72ccc/d2-c8.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Retira liquidez cuando quieras","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcdae33309cfeb53818b63/d2-c9.mp4"},{"kind":"Xavi Molleví · Estrategias","t":"Estrategias mensual, semanal y diaria","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afcdbbe716ed595fda5309c/d2-c10.mp4"},{"kind":"Ángel Pardo · Método","t":"Las cuatro etapas de un activo y cómo usarlas","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afcdcba3309cfeb5381b756/d2-c11.mp4"}],"ordPractico":[4,5,6,7,8,3,1,9,2,0,10],"ideas":["<strong>Ethereum es una blockchain programable.<\/strong> Bitcoin nació para enviar valor sin intermediarios; Ethereum añadió los <span class=\"d\">contratos inteligentes<\/span>, programas que se ejecutan solos. Sobre ellos funcionan las finanzas descentralizadas, y hoy ya no solo con criptoactivos: también con acciones, fondos u oro tokenizados.","<strong>Dejar de apostar y ser el dueño de la pista.<\/strong> Si juegas contra Alcaraz, pierdes casi siempre; si eres el dueño de la pista de tenis, cobras el alquiler gane quien gane. Haciendo de <span class=\"d\">market maker<\/span> cobras comisiones tanto si el mercado sube como si baja.","<strong>Un pool de liquidez es una gran bolsa con dos activos<\/strong>, por ejemplo ETH y USDC. Cada intercambio paga una comisión (0,05 % en el pool de la práctica) que se reparte entre los proveedores de liquidez <span class=\"d\">en proporción a lo que cada uno ha aportado<\/span>, y se cobra en los mismos activos del pool.","<strong>Como alquilar un piso:<\/strong> el valor del activo puede subir o bajar, pero mientras tanto cobras el alquiler. Puedes <span class=\"d\">entrar y salir cuando quieras<\/span>, cada operación en Base cuesta menos de un céntimo y la rentabilidad en porcentaje es la misma con 50 $ que con miles.","<strong>Tres estrategias según el rango:<\/strong> mensual (rango amplio, poca gestión, en torno a un 2-4 % mensual), semanal (5-9 %) y diaria (rangos muy estrechos y gestión constante). Son cifras orientativas que dependen del mercado. Y el mensaje clave: <span class=\"d\">el riesgo somos nosotros mismos<\/span>."],"nota":["<b>Los cuatro consejos de seguridad:<\/b> instala y abre las aplicaciones solo desde el enlace oficial (nunca desde Google), usa un navegador o perfil dedicado a invertir, guarda la frase semilla en papel y practica de vez en cuando la recuperación de tu billetera.","<b>Uniswap no se instala:<\/b> se entra en app.uniswap.org y se conecta la billetera Rabby. No hay usuario ni contraseña.","<b>La primera vez verás dos firmas:<\/b> la autorización de gasto (aprobar el token) y la confirmación de la operación.","<b>Elige el pool con más liquidez y volumen<\/b> del par ETH/USDC en la red de Base, versión V3. La rentabilidad anual que muestra es una foto del momento, no una garantía.","<b>Si el precio sale del rango, dejas de cobrar comisiones.<\/b> Las comisiones nunca son negativas: lo que puede bajar es el valor de los activos.","<b>Apunta tu pool, el rango y la fecha<\/b> para seguir su evolución el resto de la semana."],"quiz":[{"q":"¿Qué aportó Ethereum frente a Bitcoin?","o":["Contratos inteligentes: una blockchain programable","Un minado más rápido","Un precio estable ligado al dólar"],"c":0,"why":"Ethereum permite programar operaciones con contratos inteligentes que se ejecutan solos. Sobre ellos funcionan las finanzas descentralizadas."},{"q":"En un pool de liquidez, ¿de dónde sale tu rentabilidad?","o":["De que suba el precio del ETH","De las comisiones que pagan quienes intercambian los dos activos","De un interés fijo que paga Uniswap"],"c":1,"why":"Cada intercambio paga una pequeña comisión que se reparte entre los proveedores de liquidez, en proporción a lo que cada uno ha aportado."},{"q":"Si aportas 50 $ en lugar de 10.000 $ al mismo pool y con el mismo rango, ¿qué rentabilidad porcentual obtienes?","o":["La misma","Menor","Mayor"],"c":0,"why":"El porcentaje es el mismo; lo que cambia es el importe que cobras, proporcional a tu liquidez. Por eso se practica con poco."},{"q":"¿Cuándo dejas de cobrar comisiones en un pool?","o":["Cuando el precio sale del rango que has definido","Los fines de semana","Cuando el ETH baja de precio"],"c":0,"why":"Mientras el precio está dentro de tu rango, cobras. Si sale por arriba o por abajo, dejas de cobrar hasta que vuelva o ajustes el rango."},{"q":"¿Qué estrategia requiere menos gestión?","o":["La diaria","La semanal","La mensual"],"c":2,"why":"La mensual usa un rango amplio: es poco probable que el precio salga y puedes revisarla con calma. A cambio, la rentabilidad es menor."}],"enlaces":[{"t":"Uniswap (escribe la dirección en el navegador)","u":"https://app.uniswap.org/"}],"descargas":[{"t":"Guía Uniswap 1","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/69c2f360cf4f9a44871282b3.pdf"},{"t":"Guía Uniswap 2","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/699dec5631e2283c742ceac4.pdf"},{"t":"Guía Uniswap ETH/USDC","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab246f64091fa65e6ca2c5d.pdf"},{"t":"Guía Uniswap BTC/ETH","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab2248b4091fa65e6c6a4ce.pdf"},{"t":"Workbook Día 2","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a15f05c449f78709eda886b.pdf"}],"checklist":["Uniswap abierto desde app.uniswap.org","Rabby conectada en la red de Base","Parte del ETH cambiada a USDC con un swap","Posición ETH/USDC creada con unos 50 $","Pool, rango y fecha apuntados para seguirlo"]},"vip":{"audio":"https://files.leadconnectorhq.com/file/6afccc05a30b968e3ffc83c0/areavip-en4min-d2-vip.mp3","dur":"2:47","min":4,"videos":[{"kind":"Xavi Molleví · Práctica","t":"Pasa tus fondos de la red de Ethereum a Base con un swap","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afce4ccfdf6b54fd7a5f7c9/vip2-c1-v2.mp4"},{"kind":"Xavi Molleví · Pools","t":"La filosofía de los pools: haz trabajar tus activos","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afce4ce893246071ffa068b/vip2-c2-v2.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Comisión del 0,05 % o del 0,3 %: cómo elegir el pool","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afce4d03309cfeb538289fa/vip2-c3-v2.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Un rango más estrecho y la misma rentabilidad con 1 $ que con un millón","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6afce4d13589612e68ab8ff7/vip2-c4-v2.mp4"},{"kind":"Ángel Pardo · MetaPro Brain","t":"Cómo entrar al copiloto y qué preguntarle","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afce4d3fdf6b54fd7a5f845/vip2-c5-v2.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Del exchange (Kraken) a tu billetera Rabby","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afce4d4716ed595fda623e6/vip2-c6-v2.mp4"},{"kind":"Ángel Pardo · Mentalidad","t":"Prudencia y paciencia: los pools más rentables y la liquidez en espera","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afce4d6a30b968e3fff7e3b/vip2-c7-v2.mp4"}],"ordPractico":[0,2,3,5,4,1,6],"ideas":["<strong>Haz trabajar tus activos.<\/strong> Si compras acciones, bitcoin u oro y solo esperas a que suban, están parados. Con un piso lo alquilas mientras se revaloriza: <span class=\"d\">eso es un pool de liquidez<\/span>.","<strong>Si el precio baja, tu inversión baja igual que en la billetera<\/strong>, pero mientras tanto sigues cobrando comisiones. Sin el pool, el valor habría bajado igual y <span class=\"d\">no tendrías esas comisiones<\/span>.","<strong>Más comisión no siempre es más rentabilidad.<\/strong> En ETH/USDC, el pool del 0,3 % tenía mucho menos volumen que el del 0,05 %, y este último <span class=\"d\">daba más rentabilidad<\/span>: importa el volumen y la liquidez con la que repartes.","<strong>El rango define la estrategia.<\/strong> Un rango de alrededor de un 3,5 % de amplitud sería una estrategia diaria; el de 1.600 a 2.000 del directo, semanal. Fijar rangos tiene su método, y <span class=\"d\">la app de MetaPro te los indica según la estrategia<\/span>.","<strong>El copiloto es la versión lite de MetaPro Brain<\/strong>: datos de pools, etapas y activos tokenizados. Está limitado a propósito, como un kart capado, para que <span class=\"d\">aprendas sin hacerte daño<\/span>."],"nota":["<b>Dudas operativas<\/b> (MoonPay, billetera, tarjeta…): en el chat del Grupo VIP, etiquetando a Pablo.","<b>Los dos logos de un token en Uniswap:<\/b> el grande es el token y el pequeño, la red. Comprueba que el pequeño sea el de Base.","<b>Acceso al copiloto:<\/b> botón «Accede aquí» al final de esta Área VIP. Entras con tu teléfono y un PIN que eliges tú; si lo olvidas, lo recuperas con tu email.","<b>En el copiloto añade solo la dirección pública<\/b> de tu billetera (empieza por 0x). Nunca la frase semilla.","<b>Desde un exchange como Kraken:<\/b> Retirar → elige la red de Base → pega la dirección de tu Rabby. En pocos minutos lo verás en tu billetera.","<b>Haz el test del perfil inversor y el de cómo aprendes:<\/b> así adaptamos el contenido a ti."],"quiz":[{"q":"En Uniswap, un token muestra dos logos. ¿Qué indica el pequeño?","o":["La red en la que está","El exchange de origen","La comisión del pool"],"c":0,"why":"El logo grande es el token y el pequeño, la red. Trabajamos en Base: comprueba que el logo pequeño sea el de Base."},{"q":"Entre un pool ETH/USDC del 0,05 % con mucho volumen y otro del 0,3 % con poco volumen, ¿cuál daba más rentabilidad?","o":["El del 0,05 %","El del 0,3 %","Los dos igual"],"c":0,"why":"Aunque cobra menos por intercambio, el volumen es mucho mayor, y las comisiones se reparten entre menos liquidez en proporción."},{"q":"¿Qué dato puedes añadir al copiloto para que te ayude a seguir tu operativa?","o":["La dirección pública de tu billetera","Tu frase semilla","La contraseña de Rabby"],"c":0,"why":"La dirección pública es como tu IBAN: se puede compartir. La frase semilla y la contraseña nunca se dan a nadie."},{"q":"Para enviar ETH desde Kraken a tu Rabby, ¿qué red eliges?","o":["Base","Cualquiera, todas llegan igual","Solana"],"c":0,"why":"Trabajamos en la red de Base. Si lo envías por otra red, puede que no lo veas en Rabby o que tengas que moverlo después."}],"descargas":[{"t":"Guía Uniswap 1","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/69c2f360cf4f9a44871282b3.pdf"},{"t":"Guía Uniswap 2","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/699dec5631e2283c742ceac4.pdf"},{"t":"Guía Uniswap ETH/USDC","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6ab246f64091fa65e6ca2c5d.pdf"}],"checklist":["Fondos pasados de la red de Ethereum a Base","Sé elegir entre la comisión del 0,05 % y la del 0,3 %","Entiendo que la rentabilidad del rango no depende del importe","He entrado al copiloto y sé qué preguntarle","Sé enviar fondos desde un exchange a mi billetera Rabby por la red de Base"]}},"3":{"clase":{"yt":"YU5-LyJt-4I","audio":"https://files.leadconnectorhq.com/file/6afe92828b5100b36af1ff7b/areavip-en4min-d3-clase.mp3","dur":"2:26","min":3,"videos":[{"kind":"Ángel, Xavi y David · Dudas","t":"Las dudas del Día 2: pools, retirar cuando quieras y si baja el precio","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe9170306ac23751f484e5/d3-c1.mp4"},{"kind":"Ángel Pardo · Revert","t":"Tu pool frente a no hacer nada: compáralo en Revert","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afe9255d50d9db796e7d595/d3-c2.mp4"},{"kind":"Xavi y David · Préstamos","t":"Préstamo del banco frente a préstamo DeFi","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afe934e2c68ebcf46f96c71/d3-c3.mp4"},{"kind":"David Bello · Préstamos","t":"Cómo se pide un préstamo en DeFi, paso a paso","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe93db2c68ebcf46f97a74/d3-c4.mp4"},{"kind":"Ángel Pardo · Práctica","t":"Pide liquidez con tu pool como garantía, sin vender","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afe94cb898cec9ac753ddcc/d3-c5.mp4"},{"kind":"Ángel Pardo · Estrategia","t":"El préstamo que se paga solo con las comisiones","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe95ad2c68ebcf46f9bb70/d3-c6.mp4"},{"kind":"Ángel Pardo · Aave","t":"Aave: el coste real del préstamo, pedirlo y devolverlo","d":"5 min","mp4":"https://files.leadconnectorhq.com/file/6afe96db8b5100b36af28cb8/d3-c7.mp4"},{"kind":"David Bello · Estrategia","t":"Mercado alcista o bajista: en qué activo pedir la deuda","d":"5 min","mp4":"https://files.leadconnectorhq.com/file/6afe98122c68ebcf46fa05db/d3-c8.mp4"},{"kind":"David Bello · Caso real","t":"Cuando el mercado cae, la deuda en ethereum baja","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afe98d4306ac23751f5723a/d3-c9.mp4"},{"kind":"Ángel Pardo · Mentalidad","t":"Caso alcista y sin prisas: el mercado ya te da la velocidad","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe997b898cec9ac75475dd/d3-c10.mp4"},{"kind":"Ángel y David · Método","t":"Las cuatro etapas te dicen qué estrategia usar","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe9a18d50d9db796e8d869/d3-c11.mp4"}],"ordPractico":[4,1,6,3,7,8,10,5,0,2,9],"ideas":["<strong>Liquidez sin vender tus activos.<\/strong> Dejas tu pool (o tus bitcoin y ether) como garantía y pides dólares contra él, como en una casa de empeño: <span class=\"d\">los activos siguen siendo tuyos<\/span> y, sin venderlos, evitas así la plusvalía que generaría una venta.","<strong>Préstamo DeFi frente a préstamo del banco.<\/strong> Es inmediato, funciona 24 horas los 7 días, sin papeles ni explicar para qué lo quieres. No hay cuotas mensuales: <span class=\"d\">solo se acumulan los intereses y tú decides cuándo devolverlo<\/span>.","<strong>Margen de seguridad.<\/strong> En Revert, con un pool de 5.000 $ como garantía, la plataforma dejaba pedir hasta un 77,5 %. Pedir el máximo tiene mucho riesgo: si la garantía cae, la plataforma la liquida automáticamente y sin avisar. <span class=\"d\">Lo prudente es quedarse entre el 30 y el 40 %<\/span>.","<strong>El préstamo que se paga solo.<\/strong> En el ejemplo del directo, las comisiones que genera el pool van cubriendo la deuda: si el mercado sube, se paga antes; si baja, tarda más. <span class=\"d\">Las comisiones del pool trabajan para devolver el préstamo<\/span>.","<strong>Aave y el coste real.<\/strong> Al depositar la garantía también te pagan un interés, que compensa parte del que pagas. En el ejemplo, un préstamo al 4,34 % anual costaba en realidad un 1,58 %. Y la estrategia cambia con el mercado: <span class=\"d\">en bajista, deuda en el activo que esperas que baje, pasada a dólares; en alcista, garantía en el activo volátil y deuda en dólares<\/span>. Las cuatro etapas te dicen en qué momento estás."],"nota":["<b>No pidas el máximo:<\/b> quédate entre el 30 y el 40 % del valor de tu garantía. La liquidación es automática y no avisa.","<b>Si pides la deuda en un activo volátil<\/b> (por ejemplo, ether), pásala a dólares en el momento. Si el mercado se da la vuelta, rota la deuda con un swap.","<b>Para devolver:<\/b> Repay y firma en Rabby. La interfaz puede tardar un poco en actualizarse y pueden quedar unos céntimos de interés.","<b>En Revert puedes desmontar y volver a montar el pool<\/b> sin devolver el préstamo.","<b>Sin prisas:<\/b> el mercado ya te da la velocidad. Practica con importes pequeños.","<b>Las cifras de los ejemplos son del momento del directo.<\/b> Rentabilidades pasadas no garantizan rentabilidades futuras."],"quiz":[{"q":"Si dejas tu pool como garantía de un préstamo, ¿qué pasa con él?","o":["Sigue siendo tuyo y sigue generando comisiones","Se vende para darte los dólares","Deja de generar comisiones hasta que devuelvas el préstamo"],"c":0,"why":"La garantía no se vende: sigue a tu nombre y el pool sigue cobrando comisiones. Por eso obtienes liquidez sin vender, evitando así la plusvalía que generaría una venta."},{"q":"¿Qué porcentaje de la garantía recomienda el equipo pedir como préstamo?","o":["Entre el 30 y el 40 %","El máximo que deje la plataforma","Siempre el 50 %"],"c":0,"why":"Pedir el máximo deja muy poco margen: si la garantía cae, se liquida automáticamente y sin aviso. Entre el 30 y el 40 % vas tranquilo."},{"q":"En la estrategia del directo, ¿con qué se va pagando el préstamo?","o":["Con las comisiones que genera el pool","Con cuotas mensuales desde tu banco","Vendiendo parte de la garantía cada mes"],"c":0,"why":"Las comisiones del pool van cubriendo la deuda. Si el mercado acompaña, se paga antes; si no, tarda más."},{"q":"Si esperas que el mercado baje, ¿cómo plantea David la deuda?","o":["En el activo que esperas que baje, pasada a dólares en el momento","En dólares y sin moverla","No se puede pedir préstamo en mercado bajista"],"c":0,"why":"Si el activo baja, la deuda vale menos y la devuelves más barata. Por eso se pide en ese activo y se pasa a dólares enseguida."},{"q":"¿Cuándo hay que devolver un préstamo DeFi?","o":["Cuando tú decidas: no hay cuotas mensuales","A los 30 días","Cada mes, con cuota fija"],"c":0,"why":"Los intereses se van sumando a la deuda, pero no hay calendario de cuotas. Lo devuelves con Repay cuando quieras."}],"enlaces":[{"t":"Revert (escribe la dirección en el navegador)","u":"https://revert.finance/"},{"t":"Aave (escribe la dirección en el navegador)","u":"https://app.aave.com/"}],"descargas":[{"t":"Workbook Día 3","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dcc5ff563bf237f853270.pdf"}],"checklist":["Pool del Día 2 revisado","Revert abierto desde revert.finance y conectado con Rabby","Entiendo por qué no se pide más del 30-40 %","Sé devolver el préstamo (Repay) y firmar en Rabby","Distingo deuda en dólares de deuda en un activo volátil"]},"vip":{"audio":"https://files.leadconnectorhq.com/file/6afe92828b5100b36af1ff71/areavip-en4min-d3-vip.mp3","dur":"1:51","min":2,"videos":[{"kind":"Xavi Molleví · Dudas","t":"Intereses de Aave: por qué cambian según la red y el activo","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afe91812c68ebcf46f933f8/vip3-c1.mp4"},{"kind":"David Bello · Práctica","t":"Conecta la billetera en Aave y deposita tu garantía","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe9183898cec9ac7537189/vip3-c2.mp4"},{"kind":"David Bello · Práctica","t":"Pide el préstamo y vigila el factor de salud","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6afe9185306ac23751f487a4/vip3-c3.mp4"},{"kind":"Xavi Molleví · Aave","t":"Cambia la garantía o la deuda de activo con un clic","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afe91872c68ebcf46f934e4/vip3-c4.mp4"},{"kind":"David Bello · Estrategia","t":"Garantía en bitcoin para aprovechar un rebote","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe91898b5100b36af1df8e/vip3-c5.mp4"},{"kind":"Xavi Molleví · Tokenización","t":"Un pool con acciones tokenizadas: Nvidia y ethereum","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6afe918b8b5100b36af1dfdc/vip3-c6.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Antes de entrar: liquidez del pool y un rango amplio","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6afe918c2c68ebcf46f935a7/vip3-c7.mp4"},{"kind":"Xavi Molleví · Dudas","t":"¿Dónde han ido 2 $? Las comisiones de la red de Ethereum","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6afe918e306ac23751f48950/vip3-c8.mp4"}],"ordPractico":[1,2,3,5,6,7,0,4],"ideas":["<strong>Aave paso a paso:<\/strong> conectas la billetera, eliges la red (Base), depositas la garantía con Supply y pides el préstamo con Borrow. <span class=\"d\">Garantía y préstamo tienen que estar en la misma red<\/span>.","<strong>El factor de salud mide tu margen.<\/strong> Lo prudente es mantenerlo por encima de 2. En la práctica, con unos 66 $ de garantía se pidieron 22 $: <span class=\"d\">un tercio del valor<\/span>.","<strong>Los intereses se mueven por oferta y demanda<\/strong> de cada activo en cada red. Ese día, depositar dólares pagaba en torno a un 5,9 % anual. <span class=\"d\">No cambies de red solo por el tipo de interés<\/span>.","<strong>Aave es flexible:<\/strong> puedes cambiar el activo de la garantía o de la deuda con un swap dentro de la propia plataforma, <span class=\"d\">sin cerrar la posición<\/span>, para adaptar la estrategia al mercado.","<strong>Acciones tokenizadas en un pool:<\/strong> Xavi montó un pool Nvidia/ethereum en Base. Antes de entrar, mira la liquidez del pool (unos 40.000 $, válido solo para importes pequeños) y <span class=\"d\">usa un rango amplio<\/span>."],"nota":["<b>Practica en Base:<\/b> en la red de Ethereum el gas se nota mucho con importes pequeños.","<b>No uses redes poco habituales solo por el tipo de interés<\/b> (Xavi desaconsejó Celo).","<b>Factor de salud por encima de 2.<\/b>","<b>Dudas operativas:<\/b> en el Grupo VIP, etiquetando a Pablo. Problemas de acceso: pregunta@metapro.academy.","<b>En estos vídeos se usa una billetera de pruebas.<\/b> Practica con importes pequeños."],"quiz":[{"q":"En Aave, ¿la garantía y el préstamo pueden estar en redes distintas?","o":["No, tienen que estar en la misma red","Sí, en cualquier red","Solo si una de las dos es Ethereum"],"c":0,"why":"Cada red tiene su propio mercado en Aave. Depositas y pides en la misma red; en el Área VIP trabajamos en Base."},{"q":"¿Qué nivel de factor de salud se recomienda mantener?","o":["Por encima de 2","Por debajo de 1","Da igual mientras no sea 0"],"c":0,"why":"Cuanto más alto, más margen tienes antes de una liquidación. Por encima de 2 vas tranquilo aunque el mercado corrija."},{"q":"¿Por qué cambian los tipos de interés en Aave?","o":["Por la oferta y la demanda de cada activo en cada red","Porque los fija un banco central","Cambian solo una vez al año"],"c":0,"why":"Los contratos inteligentes ajustan los tipos de forma automática según cuánto se deposita y cuánto se pide de cada activo."},{"q":"Un pool con unos 40.000 $ de liquidez, ¿para qué importes es adecuado?","o":["Para importes pequeños","Para cualquier importe","Solo para grandes capitales"],"c":0,"why":"Con poca liquidez, un capital grande movería demasiado el pool. Para importes grandes hay que buscar pools con mucha más liquidez."}],"descargas":[{"t":"Workbook Día 3 · Préstamos","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dcc5ff563bf237f853270.pdf"}],"checklist":["Entiendo por qué los intereses de Aave cambian según la red y el activo","Sé depositar mi garantía y pedir un préstamo en Aave","Vigilo el factor de salud de mi préstamo","Sé cambiar la garantía o la deuda de activo","Antes de entrar en un pool reviso su liquidez y elijo un rango amplio"]}},"4":{"clase":{"yt":"yjioI1DcFcE","audio":"https://files.leadconnectorhq.com/file/6aff843b2c68ebcf461745aa/areavip-en4min-d4-clase.mp3","dur":"2:11","min":3,"videos":[{"kind":"Xavi Molleví · Rangos","t":"Qué es el rango de un pool: rentabilidad frente a gestión","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff84738b5100b36a1045ee/d4-c1.mp4"},{"kind":"Xavi Molleví · Rangos","t":"Rango mensual, semanal o diario: por qué cambia lo que rinde","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff854acad0c906333bfa59/d4-c2.mp4"},{"kind":"Ángel y Xavi · Método","t":"El error del 90 %: perseguir el APR más alto","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff86278b5100b36a106fbe/d4-c3.mp4"},{"kind":"Xavi Molleví · Tokenización","t":"Qué es la tokenización y qué te permite hacer","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff87000c16246786b14be4/d4-c4.mp4"},{"kind":"Xavi Molleví · Herramientas","t":"Cristal: el buscador de pools con acciones tokenizadas","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff87d6898cec9ac7722647/d4-c5.mp4"},{"kind":"Xavi Molleví · Tokenización","t":"¿Una acción tokenizada te da la propiedad? Los gemelos digitales","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff8876898cec9ac7723563/d4-c6.mp4"},{"kind":"Ángel Pardo · Mentalidad","t":"Rentabilidad, activo y momento: no somos más listos que el mercado","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff8911d50d9db79606599a/d4-c7.mp4"},{"kind":"Ángel Pardo · MetaPro Brain","t":"Las etapas deciden: AMD sí, Google y Tesla no","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff89ed2c68ebcf4617cfb4/d4-c8.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Compra AMD tokenizada y elige el pool con más liquidez","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6aff8a98306ac237511340eb/d4-c9.mp4"},{"kind":"Xavi Molleví · Criterio","t":"¿Cuánta liquidez debe tener un pool para entrar?","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6aff8b04898cec9ac772770a/d4-c10.mp4"},{"kind":"Xavi Molleví · Estrategia","t":"Haz trabajar tus acciones: pool o garantía de un préstamo","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff8ba5ff777b8c6ec7962e/d4-c11.mp4"}],"ordPractico":[8,9,4,7,0,1,2,5,3,6,10],"ideas":["<strong>El rango decide rentabilidad y gestión.<\/strong> Un rango amplio rinde menos, pero casi no requiere seguimiento. Uno estrecho rinde más porque repartes las comisiones con menos liquidez, pero si el precio se sale <span class=\"d\">dejas de cobrar comisiones<\/span>.","<strong>No persigas el APR más alto.<\/strong> Si el precio se sale mientras duermes, esa rentabilidad se reduce a la mitad. <span class=\"d\">El rango lo marcan el tiempo que puedes dedicarle, tu perfil de riesgo y tu capital<\/span>. Xavi trabaja con rangos mensuales o más amplios.","<strong>La tokenización es el tercer gran uso de este mercado.<\/strong> Acciones, ETF, bonos, oro o inmuebles en la misma billetera, desde importes pequeños y sin intermediarios. <span class=\"d\">Puedes rotar entre activos sin cambiar de plataforma<\/span>.","<strong>Hoy, una acción tokenizada suele ser un gemelo digital.<\/strong> Es un derecho frente al emisor que la tokeniza y la custodia. Cotiza las 24 horas y va a la par de la acción real; el fin de semana se ajusta al abrir la bolsa.","<strong>Antes de entrar: activo, momento y liquidez.<\/strong> Con MetaPro Brain se vio AMD en etapa 2 en semanal y mensual, y Google y Tesla no. En acciones tokenizadas, <span class=\"d\">pools de al menos 100.000 $ de liquidez y nunca más del 5 % de la liquidez del pool<\/span>."],"nota":["<b>Las rentabilidades de un lanzamiento no son sostenibles:<\/b> si la acción cae más de lo que cobras en comisiones, el resultado es negativo.","<b>No crees pools nuevos:<\/b> aporta liquidez a los que ya existen. Crear uno tiene un coste importante y riesgo de deslizamiento al salir.","<b>Cambiar de rango cuesta céntimos<\/b> en redes como Base o Solana, y las comisiones generadas son tuyas al desmontar el pool.","<b>Activo volátil, rango amplio:<\/b> en AMD, Xavi puso aproximadamente un 27 % por debajo y un 20 % por encima del precio.","<b>Cristal cobra un 0,1 %<\/b> si montas el pool desde su web; desde Uniswap no tiene ese coste.","<b>Las cifras de los ejemplos son del momento del directo.<\/b> Rentabilidades pasadas no garantizan rentabilidades futuras."],"quiz":[{"q":"¿Qué ocurre si estrechas mucho el rango de un pool?","o":["Rinde más, pero exige más seguimiento y si el precio se sale dejas de cobrar","Rinde menos y no exige seguimiento","No cambia nada"],"c":0,"why":"Con un rango estrecho repartes las comisiones con menos liquidez, pero el precio se sale antes. Fuera de rango no generas comisiones."},{"q":"¿Qué debe marcar el rango que eliges?","o":["El tiempo que puedes dedicarle, tu perfil de riesgo y tu capital","El APR más alto que veas","Lo que haga la mayoría"],"c":0,"why":"Un rango estrecho sin seguimiento acaba rindiendo menos que uno amplio bien elegido."},{"q":"Hoy, en la mayoría de los casos, una acción tokenizada es…","o":["Un gemelo digital: un derecho frente al emisor que la custodia","La propiedad directa de la acción con derecho a voto","Un fondo de inversión"],"c":0,"why":"El emisor compra las acciones, las deja en custodia y emite los tokens. Cotizan a la par de la acción real."},{"q":"¿Qué liquidez mínima recomendó Xavi para un pool de acciones tokenizadas?","o":["Unos 100.000 $","1.000 $","No importa la liquidez"],"c":0,"why":"Con poca liquidez el volumen es irregular y la rentabilidad no se sostiene. Además, no conviene tener más del 5 % de la liquidez del pool."},{"q":"Según las etapas vistas en clase, ¿qué activo tenía sentido para montar el pool?","o":["AMD, en etapa 2 en semanal y mensual","Google, en etapa 4 en semanal","Tesla, en etapa 3 en mensual"],"c":0,"why":"La etapa 2 es alcista. Las etapas 3 y 4 anticipan o están en corrección, por mucho APR que muestre el pool."}],"descargas":[{"t":"Workbook Día 4","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dccacf258f15ece3d7179.pdf"},{"t":"Guía Instalar Phantom","u":"https://storage.googleapis.com/msgsndr/kfKaFrSWBIS0536cPtFb/media/67e5a823e519ed4da0235b6d.pdf"},{"t":"Guía Recursos y herramientas","u":"https://storage.googleapis.com/msgsndr/Ietaffc19MhejAvqt49N/media/688a59c7b1756e3e75797d50.pdf"}],"checklist":["Entiendo qué cambia entre un rango mensual, semanal y diario","Sé por qué no hay que perseguir el APR más alto","Distingo una acción tokenizada (gemelo digital) de la acción real","Reviso la etapa del activo antes de entrar","Compruebo la liquidez del pool antes de aportar"]},"vip":{"audio":"https://files.leadconnectorhq.com/file/6aff843bb0c5b9afa3779123/areavip-en4min-d4-vip.mp3","dur":"1:34","min":2,"videos":[{"kind":"Xavi Molleví · Dudas","t":"¿Quién se queda los dividendos de una acción tokenizada?","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6aff82b68b5100b36a1018d3/vip4-c1.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Compra acciones de Anthropic en Raydium (Solana)","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6aff82b88b5100b36a10195e/vip4-c2.mp4"},{"kind":"Xavi Molleví · Criterio","t":"Salidas a bolsa: por qué no entrar el primer día","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6aff82bb306ac2375112835f/vip4-c3.mp4"},{"kind":"Xavi Molleví · Criterio","t":"Las rentabilidades del día de lanzamiento no se sostienen","d":"3,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff82bdd50d9db79605ba72/vip4-c4.mp4"},{"kind":"Xavi Molleví · Estrategia","t":"Pool de Microsoft: un rango en el que lleva unos tres años","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6aff82bf8b5100b36a101a1c/vip4-c5.mp4"},{"kind":"Xavi Molleví · Redes","t":"Por qué Solana para los pools con acciones","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6aff82ce8b5100b36a101bd2/vip4-c6.mp4"},{"kind":"Xavi Molleví · Préstamos","t":"Kamino: tus acciones tokenizadas como garantía","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6aff82cfb0c5b9afa3776fd3/vip4-c7.mp4"},{"kind":"Xavi Molleví · Práctica","t":"Compra Tesla tokenizada y pide un préstamo en un minuto","d":"5 min","mp4":"https://files.leadconnectorhq.com/file/6aff82d1306ac23751128693/vip4-c8.mp4"},{"kind":"Ángel Pardo · Método","t":"Primero el activo y su etapa, después la rentabilidad","d":"4 min","mp4":"https://files.leadconnectorhq.com/file/6aff82d40c16246786b0e93d/vip4-c9.mp4"},{"kind":"Ángel Pardo · Dudas","t":"Qué protocolos y qué billetera usar","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6aff82d6ff777b8c6ec6c3f1/vip4-c10.mp4"}],"ordPractico":[1,7,6,4,2,3,0,5,9,8],"ideas":["<strong>Dividendos:<\/strong> la acción tokenizada no da derecho a voto y, en general, tampoco a dividendos; <span class=\"d\">los suele conservar quien la tokeniza<\/span>. A Xavi le comentaron que los xStocks depositados en Kraken sí podrían recibirlos.","<strong>Salidas a bolsa:<\/strong> no entrar el primer día. Anthropic ya cotizaba por debajo de su precio de salida y SpaceX tardó unos dos meses en hacer suelo. <span class=\"d\">Hay que esperar a que el activo forme su suelo<\/span>.","<strong>Rentabilidad del lanzamiento:<\/strong> mucho volumen y poca liquidez disparan el APR durante unos días. Si la acción baja más de lo que cobras en comisiones, pierdes: <span class=\"d\">entrar y salir, no quedarse<\/span>.","<strong>Préstamo con acciones:<\/strong> en Kamino, Xavi depositó Tesla tokenizada como garantía y pidió en torno a un tercio de su valor, <span class=\"d\">sin papeles y por céntimos<\/span>, lo que antes solo ofrecía la banca privada.","<strong>Criterio antes que rentabilidad:<\/strong> como en un piso, primero la zona. <span class=\"d\">Activo y etapa primero<\/span>, y protocolos con años de historia y auditados: Rabby para la mayoría y Phantom para Solana."],"nota":["<b>Phantom es la billetera de Solana;<\/b> Rabby no funciona en esa red.","<b>En un préstamo, pide mucho menos del máximo<\/b> que permita la plataforma, para evitar la liquidación.","<b>Las rentabilidades del día de un lanzamiento son puntuales<\/b> y bajan en los días siguientes.","<b>Las operaciones del directo se hicieron con importes de prueba.<\/b> Practica con importes pequeños.","<b>Dudas operativas:<\/b> en el Grupo VIP. Problemas de acceso: pregunta@metapro.academy."],"quiz":[{"q":"¿Quién se queda, en general, los dividendos de una acción tokenizada?","o":["El emisor que la ha tokenizado","El titular de la billetera","Nadie, la empresa no reparte"],"c":0,"why":"El emisor compra las acciones reales y cobra sus dividendos. El token no da esos derechos en la mayoría de los casos."},{"q":"¿Qué recomendó Xavi ante una salida a bolsa?","o":["Esperar a que el activo forme suelo antes de entrar","Comprar el primer día","Pedir un préstamo para comprar más"],"c":0,"why":"Anthropic y SpaceX cayeron después de salir. Esperar días o semanas suele dar mejor precio."},{"q":"¿Qué billetera se usa en la red de Solana?","o":["Phantom","Rabby","Cualquiera de las dos"],"c":0,"why":"Rabby cubre la mayoría de redes, pero no Solana. Allí se usa Phantom."},{"q":"Al pedir un préstamo con acciones tokenizadas como garantía…","o":["Hay que pedir bastante menos del máximo","Conviene pedir el máximo","La garantía se vende al pedir el préstamo"],"c":0,"why":"Con margen evitas la liquidación si la acción cae. Xavi pidió en torno a un tercio del valor de la garantía."}],"descargas":[{"t":"Guía Instalar Phantom (Solana)","u":"https://storage.googleapis.com/msgsndr/kfKaFrSWBIS0536cPtFb/media/67e5a823e519ed4da0235b6d.pdf"},{"t":"Guía Recursos y herramientas","u":"https://storage.googleapis.com/msgsndr/Ietaffc19MhejAvqt49N/media/688a59c7b1756e3e75797d50.pdf"}],"checklist":["Sé quién se queda los dividendos de una acción tokenizada","Phantom instalada para operar en Solana","No entro en una salida a bolsa el primer día","Sé usar mis acciones tokenizadas como garantía en Kamino","Primero miro el activo y su etapa, después la rentabilidad"]}},"5":{"clase":{"yt":"OE4pPDIbbV0","audio":"https://files.leadconnectorhq.com/file/6b00c246d50d9db7962b7861/areavip-en4min-d5-clase.mp3","dur":"2:23","min":3,"videos":[{"kind":"Ángel Pardo · Mentalidad","t":"El ejercicio del 7: por qué la IA genérica no te da ventaja","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c2812c68ebcf463d231a/d5-c1.mp4"},{"kind":"Ángel y Xavi · DeFIRE","t":"De gastos ×25 a gastos ×8: la libertad financiera más cerca","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c32d268fda5bfe6be795/d5-c2.mp4"},{"kind":"Xavi Molleví · Claves","t":"La volatilidad es tu aliada","d":"1,5 min","mp4":"https://files.leadconnectorhq.com/file/6b00c394268fda5bfe6bf110/d5-c3.mp4"},{"kind":"Ángel y Xavi · Claves","t":"Tu tiempo decide la estrategia: rango mensual o diario","d":"1,5 min","mp4":"https://files.leadconnectorhq.com/file/6b00c3fa8b5100b36a361c1a/d5-c4.mp4"},{"kind":"Ángel y Xavi · Claves","t":"Menos es más: diversificar no es dispersarse","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6b00c469d40dd20617511503/d5-c5.mp4"},{"kind":"Ángel Pardo · Inmuebles","t":"Compra un inmueble sin vender tu Bitcoin","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b00c50b17b3903898b85c94/d5-c6.mp4"},{"kind":"Xavi Molleví · Tesorería","t":"La póliza de crédito que trabaja los meses que no la usas","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c5bc268fda5bfe6c25f6/d5-c7.mp4"},{"kind":"Xavi Molleví · Tesorería","t":"El IVA trimestral, trabajando hasta el día del pago","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c67317b3903898b88044/d5-c8.mp4"},{"kind":"Xavi Molleví · Tesorería","t":"Cobras en dólares y pagas en euros: pools euro/dólar","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c7208b5100b36a366948/d5-c9.mp4"},{"kind":"Ángel Pardo · Método","t":"Miedo extremo: por qué el método evita vender en el peor momento","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c7d08b5100b36a36a870/d5-c10.mp4"},{"kind":"Xavi Molleví · Tokenización","t":"Un pool con la acción de Microsoft tokenizada","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b00c88bd50d9db7962c3ba5/d5-c11.mp4"},{"kind":"Ángel Pardo · Mentalidad","t":"Sin prisa y sin FOMO: primero el conocimiento","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6b00c8fc8368d0ae4846e815/d5-c12.mp4"},{"kind":"Testimonio · Vero, alumna Platinum","t":"Vero, del sector financiero: «la academia me dio metodología»","d":"11,5 min","mp4":"https://files.leadconnectorhq.com/file/6b0522392c68ebcf46cd1e73/d5-testimonio-vero.mp4"},{"kind":"Testimonio · Joao Custodio, alumno Platinum","t":"Joao Custodio, ingeniero: sus activos digitales, por fin trabajando","d":"7,5 min","mp4":"https://files.leadconnectorhq.com/file/6b05240d8b5100b36ac63e72/d5-testimonio-joao.mp4"}],"ordPractico":[5,6,7,8,10,9,2,3,4,0,1,11,12,13],"ideas":["<strong>La IA genérica responde lo mismo a todos.<\/strong> Pide a ChatGPT un número del 1 al 10 y casi todos recibiréis un 7. En un mercado donde para que uno gane otro tiene que perder, <span class=\"d\">la ventaja está en el contexto y el criterio que le das<\/span>.","<strong>DeFIRE: de gastos ×25 a gastos ×8.<\/strong> Con el modelo tradicional, una familia con 100.000 € de gastos al año necesitaría unos 2,5 millones bien invertidos. Con este nuevo mercado, la referencia baja a sus gastos anuales ×8.","<strong>Las claves para ser rentable.<\/strong> La volatilidad es una aliada (más volumen, más comisiones); el tiempo que puedes dedicarle decide la estrategia; no hace falta análisis técnico; y <span class=\"d\">menos es más: la diversificación es buena, la dispersión es mala<\/span>.","<strong>Inmuebles sin vender tus activos.<\/strong> Depositar 100.000 € en Bitcoin como garantía en Aave y pedir unos 70.000 € para comprar un inmueble: exposición a los dos activos, sin vender el Bitcoin, evitando así la plusvalía que generaría una venta, y sin cuota mensual.","<strong>DeFi en la tesorería de una empresa.<\/strong> Tres casos: una póliza de crédito puesta a trabajar los meses que no se usa, el IVA guardado hasta el pago trimestral y una empresa que cobra en dólares y paga en euros. <span class=\"d\">Lo mismo se puede aplicar como inversor particular<\/span>."],"nota":["<b>Regla de Xavi para entrar en un pool:<\/b> que tu posición no supere el 5 % de la liquidez (TVL) del pool.","<b>En la estrategia del inmueble no hay cuota mensual,<\/b> pero el préstamo sigue ahí: el colateral en Bitcoin se puede cambiar a dólares o euros para protegerse si el mercado corrige.","<b>El índice de miedo y codicia estaba en miedo extremo.<\/b> Ángel compra Bitcoin por niveles y no invierte todo en una etapa 4 mensual.","<b>No entres con prisa ni por FOMO.<\/b> Primero el conocimiento, después la inversión: este mercado no requiere prisa.","<b>Las cifras de los ejemplos (rentabilidades de pools, depósitos o cambios de divisa) son del momento del directo.<\/b> Rentabilidades pasadas no garantizan rentabilidades futuras."],"quiz":[{"q":"¿Qué enseña el ejercicio de pedirle a ChatGPT un número del 1 al 10?","o":["Que la IA genérica da la misma respuesta a todos y eso no da ventaja","Que la IA acierta siempre el número","Que no hay que usar inteligencia artificial"],"c":0,"why":"Si todos hacemos la misma pregunta, todos recibimos la misma respuesta. La diferencia la marcan el contexto y el criterio."},{"q":"Según la fórmula DeFIRE vista en clase, la seguridad financiera se calcula como…","o":["Gastos anuales ×8","Gastos anuales ×25","Ingresos anuales ×10"],"c":0,"why":"El modelo tradicional multiplica los gastos anuales por 25. En este nuevo mercado, la referencia baja a ×8."},{"q":"¿Por qué la volatilidad puede ser una aliada en los pools de liquidez?","o":["Porque suele traer más volumen y, por tanto, más comisiones","Porque elimina el riesgo","Porque fija el precio del activo"],"c":0,"why":"Más volumen de intercambio significa más comisiones generadas para quien aporta liquidez."},{"q":"En la estrategia del inmueble, ¿qué se hace con los 100.000 € en Bitcoin?","o":["Se depositan como garantía en Aave para pedir un préstamo de unos 70.000 €","Se venden para pagar el piso","Se dejan en un exchange sin usar"],"c":0,"why":"Así mantienes la exposición al Bitcoin y al inmueble, sin vender y sin cuota mensual."},{"q":"¿Qué regla dio Xavi para el tamaño de tu posición en un pool?","o":["No más del 5 % de la liquidez del pool","Al menos el 50 % del pool","No importa el tamaño"],"c":0,"why":"Es una regla genérica para no tener un peso excesivo en un pool concreto."}],"descargas":[{"t":"Workbook Día 5","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1dccb6d7322952d17fe728.pdf"}],"checklist":["Entiendo por qué la IA genérica no me da ventaja sin contexto","Conozco la diferencia entre la fórmula ×25 y la DeFIRE ×8","Sé cómo usar un activo como garantía sin venderlo","Identifico al menos un uso de DeFi en una tesorería","Aplico la regla del 5 % de la liquidez del pool","No entro con prisa ni por FOMO"]}},"6":{"clase":{"audio":"https://files.leadconnectorhq.com/file/6b05227d2c68ebcf46cd2625/areavip-en4min-d6-clase.mp3","dur":"1:46","min":2,"videos":[{"kind":"Ángel Pardo · Estrategia","t":"Todo el capital trabajando, sin invertirlo todo de golpe","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b05243b2c68ebcf46cd5be8/d6-c1.mp4"},{"kind":"Ángel Pardo · Mentalidad","t":"Los dos errores: esperar el precio perfecto o comprar por FOMO","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b05243cd50d9db796bb571e/d6-c2.mp4"},{"kind":"Ángel Pardo · Mercado","t":"Miedo extremo: qué ha pasado este fin de semana","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b05243d306ac23751c78114/d6-c3.mp4"},{"kind":"Ángel Pardo · Estrategia","t":"Mi plan de compra de Bitcoin por niveles con auto-exit","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b05243fd40dd20617e0d38c/d6-c4.mp4"},{"kind":"Ángel Pardo · Estrategia","t":"Así se ejecutaron mis pools el sábado de madrugada","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b052440306ac23751c78178/d6-c5.mp4"},{"kind":"Joan Caules · Datos","t":"Pools frente a mantener Ethereum desde octubre de 2025","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b052442306ac23751c781bc/d6-c6.mp4"},{"kind":"Ángel y Joan · Préstamos","t":"Usar tus bitcoins como garantía en lugar de venderlos","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b052444306ac23751c781ec/d6-c7.mp4"},{"kind":"Ángel Pardo · Interés compuesto","t":"Auto-compound en Revert: que el pool reinvierta las comisiones","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b0524458b5100b36ac64507/d6-c8.mp4"},{"kind":"Ángel Pardo · Estrategia","t":"Pool más préstamo para reinvertir: escenario al alza y a la baja","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b0524472c68ebcf46cd5d1d/d6-c9.mp4"},{"kind":"Joan Caules · MetaPro Brain","t":"Rangos según la volatilidad y la etapa del mercado","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b0524498b5100b36ac64547/d6-c10.mp4"},{"kind":"Ángel Pardo · MetaPro Brain","t":"MetaPro Brain frente a una IA genérica","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b05244ad50d9db796bb58a6/d6-c11.mp4"},{"kind":"Joan Caules · Caso real","t":"Un pool que se salió de rango y cómo lo recolocó","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b05244cd50d9db796bb58c6/d6-c12.mp4"}],"ordPractico":[3,4,7,8,6,11,9,10,0,1,2,5],"ideas":["<strong>Todo el capital trabajando, pero no todo invertido.<\/strong> En etapa 4 (corrección) Ángel acumula sin prisa: hasta el sábado tenía un 80 % de su capital para Bitcoin en liquidez, <span class=\"d\">esperando sus niveles de compra<\/span>.","<strong>Los dos errores.<\/strong> El que espera el precio perfecto y acaba comprando más caro, y el que compra por FOMO, a destiempo y con todo su dinero. <span class=\"d\">El dato mata al relato<\/span>.","<strong>Comprar con pools (pool trading).<\/strong> Pools escalonados por debajo del precio con auto-exit: cuando el precio cruza el rango, el pool se desmonta y te quedas con Bitcoin comprado, <span class=\"d\">cobrando comisiones mientras compras<\/span>.","<strong>Interés compuesto.<\/strong> El auto-compound de Revert reinvierte las comisiones en el pool de forma automática. <span class=\"d\">El efecto se nota a partir de los seis meses o el año<\/span>.","<strong>MetaPro Brain frente a una IA genérica.<\/strong> La IA genérica da a todos la misma respuesta. Brain trabaja con los datos y el método de MetaPro: etapas, rangos según la volatilidad y comprobación de APR que parecen demasiado altos."],"nota":["<b>Plan de Ángel:<\/b> compró en torno a 62.300 $ y escaló sus compras en tres niveles (58.000–55.000, 51.000–49.000 y 48.000–44.000), con un 15 %, un 35 % y un 35 % de ese capital.","<b>El sábado<\/b> se ejecutaron sus pools de 58.000–56.000 y 57.000–56.000. El de 56.000–55.000 no: el mínimo fue 55.130 $, a solo 130 $.","<b>Si pides un préstamo para llevarlo al banco,<\/b> como máximo el 50 % del valor del pool.","<b>El índice de miedo y codicia<\/b> estaba en 8–10 sobre 100: miedo extremo.","<b>Las cifras de los ejemplos son del momento del directo.<\/b> Rentabilidades pasadas no garantizan rentabilidades futuras."],"quiz":[{"q":"Según Ángel, en etapa 4 (corrección) lo prudente es…","o":["Acumular por niveles, sin prisa y sin invertirlo todo de golpe","Invertir todo el capital de una vez","Vender todo y esperar"],"c":0,"why":"En etapa 4 el precio puede seguir corrigiendo; por eso compra escalonadamente y mantiene liquidez."},{"q":"¿Qué hace el auto-exit en un pool de compra?","o":["Desmonta el pool cuando el precio cruza el rango y te quedas con el activo comprado","Duplica las comisiones","Cierra el préstamo de Aave"],"c":0,"why":"Funciona de forma parecida a una orden de stop: asegura la compra en ese nivel de precio."},{"q":"¿Qué es el auto-compound?","o":["Reinvertir automáticamente las comisiones dentro del pool","Pedir un préstamo automático","Cambiar de red sin coste"],"c":0,"why":"Genera rentabilidad sobre la propia rentabilidad: es el interés compuesto aplicado al pool."},{"q":"¿Cuándo se empieza a notar de verdad el interés compuesto?","o":["A partir de los seis meses o el año","El primer día","Nunca en DeFi"],"c":0,"why":"Ángel insistió en que el efecto no se ve en los primeros treinta días, sino a medio plazo."},{"q":"¿Por qué no basta con una IA genérica para invertir?","o":["Porque da la misma respuesta a todos y no aporta ventaja","Porque no sabe sumar","Porque no habla español"],"c":0,"why":"Sin datos ni método propios, todos recibimos la misma respuesta, como en el ejercicio del número 7."}],"descargas":[{"t":"Workbook Día 6","u":"https://assets.cdn.filesafe.space/kfKaFrSWBIS0536cPtFb/media/6a1f0a0f2e08098a07de0383.pdf"}],"checklist":["Sé en qué etapa está el mercado antes de comprar","Entiendo los dos errores: esperar el precio perfecto y el FOMO","Sé qué es el pool trading con auto-exit","Entiendo el auto-compound y el interés compuesto","Conozco el límite del 50 % al pedir un préstamo para llevarlo al banco"]},"vip":{"audio":"https://files.leadconnectorhq.com/file/6b05227d8b5100b36ac60ef2/areavip-en4min-d6-vip.mp3","dur":"1:08","min":2,"videos":[{"kind":"Joan Caules · MetaPro Brain","t":"Acciones tokenizadas en la app: etapas, liquidez y cuentas de la SEC","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b0522708b5100b36ac60d3a/vip6-c1.mp4"},{"kind":"Joan Caules · Práctica","t":"Compra Anthropic tokenizada en Jupiter y monta el pool","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b0522722c68ebcf46cd2569/vip6-c2.mp4"},{"kind":"Joan Caules · Préstamos","t":"Kamino: tus acciones como garantía para pedir un préstamo","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b052274306ac23751c74fd7/vip6-c3.mp4"},{"kind":"Joan Caules · Dudas","t":"¿Qué pasa si el pool se sale de rango por arriba o por abajo?","d":"2 min","mp4":"https://files.leadconnectorhq.com/file/6b052276306ac23751c75013/vip6-c4.mp4"},{"kind":"Ángel Pardo · MetaPro Brain","t":"El mismo pool en dos redes: no siempre gana la comisión más baja","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b052278d40dd20617e09cef/vip6-c5.mp4"},{"kind":"Ángel y Joan · Conceptos","t":"Pérdida impermanente: cuándo es real y cuándo no","d":"2,5 min","mp4":"https://files.leadconnectorhq.com/file/6b0522798b5100b36ac60e6e/vip6-c6.mp4"},{"kind":"Ángel Pardo · Estrategia","t":"Pool trading: comprar Bitcoin escalonado con auto-exit","d":"3 min","mp4":"https://files.leadconnectorhq.com/file/6b05227c8b5100b36ac60ed6/vip6-c7.mp4"}],"ordPractico":[1,2,6,4,0,3,5],"ideas":["<strong>Acciones tokenizadas en MetaPro Brain.<\/strong> Para cada activo: etapa diaria, semanal y mensual, liquidez en DeFi, pools disponibles e incluso las cuentas presentadas ante la SEC.","<strong>Comprar y montar el pool.<\/strong> En Solana se compra la acción tokenizada en Jupiter y se monta el pool en Raydium; hay que elegir el mismo emisor que el del pool.","<strong>Préstamos con acciones.<\/strong> En Kamino (Solana) se depositan las acciones como garantía y se pide un préstamo; <span class=\"d\">Joan pidió como mucho un 30 % para quedarse en zona segura<\/span>.","<strong>Fuera de rango.<\/strong> Por arriba o por abajo dejas de cobrar comisiones: si sale por abajo acumulas el activo; si sale por arriba te quedas en dólares.","<strong>Comparar antes de elegir.<\/strong> Con MetaPro Brain se compara el mismo par en distintas redes y comisiones: <span class=\"d\">la comisión más baja no siempre es la más rentable<\/span>."],"nota":["<b>Para pasar el dinero de tu wallet al banco<\/b> se hace a través de un exchange como Bybit: tienes las guías en las descargas de esta sesión.","<b>La pérdida impermanente<\/b> solo se hace real si vendes el activo por debajo de su precio de compra.","<b>No se pueden usar los mismos tokens<\/b> a la vez en un pool y como garantía de un préstamo.","<b>Las rentabilidades de pools muy nuevos<\/b> (como Anthropic recién salida a bolsa) son puntuales y muy volátiles."],"quiz":[{"q":"¿Qué pasa si un pool se sale de rango por abajo?","o":["Dejas de cobrar comisiones y acumulas el activo","Pierdes todo el capital","Te quedas solo en dólares"],"c":0,"why":"Durante la caída el pool va comprando el activo; fuera de rango deja de cobrar comisiones."},{"q":"¿Puedes usar los mismos tokens en un pool y como garantía de un préstamo a la vez?","o":["No, o están en el pool o están como garantía","Sí, siempre","Solo en Solana"],"c":0,"why":"Los mismos tokens no pueden estar en dos sitios; sí puedes usar el préstamo para comprar más y montar otro pool."},{"q":"Al comparar el mismo par en dos redes, ¿la comisión más baja es siempre la mejor?","o":["No, hay que comparar la rentabilidad a 7 y 30 días","Sí, siempre","Da igual la red"],"c":0,"why":"En el ejemplo, la opción de comisión más baja solo ganaba en las últimas 24 horas."},{"q":"¿Cómo se pasa el dinero de la wallet al banco?","o":["A través de un exchange, como Bybit","Directamente desde Rabby a la cuenta bancaria","No se puede"],"c":0,"why":"El exchange hace de puente entre las finanzas descentralizadas y tu cuenta bancaria."}],"descargas":[{"t":"Guía Bybit 1 · Registro y verificación","u":"https://files.leadconnectorhq.com/file/6af23d5c8128ae72d8cc7077/clase1-guia-bybit-1-registro.pdf"},{"t":"Guía Bybit 2 · Seguridad","u":"https://files.leadconnectorhq.com/file/6af23d5c1ac4234dcd250c60/clase1-guia-bybit-2-seguridad.pdf"},{"t":"Guía Bybit 3 · Ingresar dinero, comprar y retirar","u":"https://files.leadconnectorhq.com/file/6af23d5cac5a20a1b0b3a046/clase1-guia-bybit-3-compra-y-envio.pdf"}],"checklist":["Sé consultar en la app la etapa, la liquidez y las cuentas de un activo tokenizado","Sé qué pasa si mi pool se sale de rango por arriba o por abajo","Entiendo cuándo la pérdida impermanente se hace real","Comparo el mismo pool en distintas redes antes de elegir","Sé que para pasar el dinero al banco se usa un exchange como Bybit"]}}}},fp34:{"formato":1,"edicion":"fp34","version":1,"publicado":"2026-12-06T16:12:08.057Z","nota":"Extraído del código publicado el 6 dic 2026.","rango":"14–18 de diciembre","mostrarDia6":false,"whatsapp":"https://chat.whatsapp.com/4i3gFTNwCDrshcdzwCPZaQ","previa":{"fecha":"2026-12-13","at":"19:00","long":"Domingo 13 de diciembre","titulo":"Instalamos tu setup y nos presentamos como grupo","zoom":"https://us06web.zoom.us/meeting/register/HQ6ne1m7QW6VLTdoW08wMA"},"miniaturas":{"dia6":"https://files.leadconnectorhq.com/file/6b04a6c2d50d9db796acbac6/areavip-vip6.webp","dia1":"https://files.leadconnectorhq.com/file/6afafad87c3b573a627d36ac/areavip-dia1.webp","dia2":"https://files.leadconnectorhq.com/file/6afafad8893246071fbef910/areavip-dia2.webp","dia3":"https://files.leadconnectorhq.com/file/6afafad86b9476a3ac8a122e/areavip-dia3.webp","dia4":"https://files.leadconnectorhq.com/file/6afafad854a6494bd6c1e64f/areavip-dia4.webp","dia5":"https://files.leadconnectorhq.com/file/6afafad854a6494bd6c1e643/areavip-dia5.webp","vip1":"https://files.leadconnectorhq.com/file/6afafadafdf6b54fd76aac52/areavip-vip1.webp","vip2":"https://files.leadconnectorhq.com/file/6afafada6223b8139d5bbb19/areavip-vip2.webp","vip3":"https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f9/areavip-vip3.webp","vip4":"https://files.leadconnectorhq.com/file/6afafada38d69cb41d30e4f8/areavip-vip4.webp","vip6":"https://files.leadconnectorhq.com/file/6b04a6c2d50d9db796acbac6/areavip-vip6.webp"},"dias":{"1":{"fecha":"2026-12-14","short":"Lun","wd":"lunes","num":14,"long":"Lunes 14 de diciembre","title":"El nuevo mercado financiero","vip":"Práctica con los profesores","live":null,"zoom":"https://us06web.zoom.us/meeting/register/9piZ8GSpRYm-m2QN5OEPJg","vipAt":"21:00"},"2":{"fecha":"2026-12-15","short":"Mar","wd":"martes","num":15,"long":"Martes 15 de diciembre","title":"Pon tu dinero a trabajar","vip":"Práctica con los profesores","live":null,"zoom":"https://us06web.zoom.us/meeting/register/PUfIaZhZSLyICa7SvJV9uQ","vipAt":"21:00"},"3":{"fecha":"2026-12-16","short":"Mié","wd":"miércoles","num":16,"long":"Miércoles 16 de diciembre","title":"Financiación 2.0: cómo financiarte con DeFi","vip":"Práctica con los profesores","live":null,"zoom":"https://us06web.zoom.us/meeting/register/d3e1SwZcTqywyFIMCbAGAg","vipAt":"21:00"},"4":{"fecha":"2026-12-17","short":"Jue","wd":"jueves","num":17,"long":"Jueves 17 de diciembre","title":"Activos financieros 2.0","vip":null,"live":null,"zoom":null},"5":{"fecha":"2026-12-18","short":"Vie","wd":"viernes","num":18,"long":"Viernes 18 de diciembre","title":"Gestiona mejor tu capital","vip":null,"live":null,"zoom":null},"6":{"fecha":"2026-12-22","short":"Mar","wd":"martes","num":22,"long":"Martes 22 de diciembre","title":"Sesión final VIP: implementa lo aprendido","vip":null,"live":"https://us06web.zoom.us/meeting/register/Ks2ZGDDsS1uq9Ce2UtpFsg","zoom":null,"final":true}},"kit":{}}};
+let SHOW_DAY6=false, WA_URL='', RANGO='', PREVIA=null, CONTENIDO_VER=0, CONTENIDO_URL='';
+const THUMB={}, DAYS={}, KIT={};
+function contenidoValido(c){ return !!(c&&c.formato===1&&c.edicion===ED&&c.dias&&c.dias[1]&&c.kit&&c.miniaturas); }
+function aplicarContenido(c,url){
+  if(!contenidoValido(c)) return false;
+  [DAYS,THUMB,KIT].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
+  Object.keys(c.dias).forEach(k=>{ DAYS[+k]=c.dias[k]; });
+  Object.assign(THUMB,c.miniaturas);
+  Object.keys(c.kit).forEach(k=>{ KIT[+k]=c.kit[k]; });
+  SHOW_DAY6=!!c.mostrarDia6; WA_URL=c.whatsapp||''; RANGO=c.rango||''; PREVIA=c.previa||null;
+  CONTENIDO_VER=+c.version||0; CONTENIDO_URL=url||'';
+  return true;
+}
+const CONTENIDO_LS='vipContenido_'+ED+(PREVIEW?'_prueba':'');
+aplicarContenido(CONTENIDO_BASE[ED],'');
+(function(){ try{ const c=JSON.parse(LS.get(CONTENIDO_LS)||'null'); if(c&&c.version>=CONTENIDO_VER) aplicarContenido(c.datos,c.url||''); }catch(e){} })();
+function cargarContenido(){
+  const qp=PREVIEW?new URLSearchParams(location.search).get('contenido'):'';
+  const traer=url=>{
+    if(!/^https:\/\/files\.leadconnectorhq\.com\//.test(url||'')) return;
+    if(url===CONTENIDO_URL) return;
+    fetch(url,{credentials:'omit',cache:'force-cache'}).then(r=>r.json()).then(c=>{
+      if(!contenidoValido(c)) return;
+      const antes=JSON.stringify([DAYS,KIT,THUMB,SHOW_DAY6,WA_URL,PREVIA]);
+      aplicarContenido(c,url);
+      try{ LS.set(CONTENIDO_LS,JSON.stringify({version:c.version,url:url,datos:c})); }catch(e){}
+      if(JSON.stringify([DAYS,KIT,THUMB,SHOW_DAY6,WA_URL,PREVIA])!==antes){ clock(); if(!(S.view>=1&&S.view<=NDAYS())) S.view=S.day; const y=scrollY; render(true); scrollTo(0,y); }
+    }).catch(()=>{});
+  };
+  if(qp) return traer(qp);
+  api({accion:'contenido',edicion:ED,canal:PREVIEW?'prueba':'publicada'},r=>{ if(r&&r.ok&&r.url) traer(r.url); });
+}
+
+const NDAYS=()=>SHOW_DAY6&&DAYS[6]?6:5;
+const STYLES={activo:'Activo',reflexivo:'Reflexivo',teorico:'Teórico',pragmatico:'Pragmático'};
+const SEC={}; function st(k){ return SEC[k]||(SEC[k]={video:0,vpicked:false,qi:0,ans:null,score:0,done:false,sent:false,miss:{}}); }
+function kitOf(k){ const [v,sec]=k.split('-'); return (KIT[+v]||{})[sec]||{}; }
+const S={inv:LS.get('vipInv'),informe:LS.get('vipInforme'),tel:LS.get('vipTel'),screen:'entrada',nav:'hoy',tab:'',rep:'clase',tsec:'clase',day:1,phase:'antes',tick:'antes',style:LS.get('vipStyle'),view:1,name:LS.get('vipName')||'',speed:1,busy:false,lt:{i:0,a:[]}};
+
+/* ===== Reloj (hora de España) ===== */
+function madridNow(){
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=t=>+p.find(x=>x.type===t).value; return {y:g('year'),m:g('month'),d:g('day'),h:g('hour')%24,mi:g('minute')};
+}
+const dkey=f=>+String(f||'').replace(/-/g,'');
+function hasKit(v){ const K=KIT[v]; return !!(K&&(K.clase||K.vip)); }
+function clock(){
+  const n=madridNow(); const t=n.h*60+n.mi; let day=1,phase='antes',tick='antes';
+  const key=n.y*10000+n.m*100+n.d;
+  const map={}; for(let i=1;i<=NDAYS();i++) if(DAYS[i]) map[dkey(DAYS[i].fecha)]=i;
+  const END5=dkey(DAYS[5]&&DAYS[5].fecha), END6=NDAYS()===6?dkey(DAYS[6].fecha):99999999;
+  if(map[key]){ day=map[key];
+    if(t<19*60){phase='antes';tick='antes';}
+    else { tick = t<21*60?'directo':(DAYS[day].vip&&t<23*60?'vip':'despues'); phase=(DAYS[day].final&&tick!=='despues')?'clase':(hasKit(day)?'despues':'clase'); }
+  } else if(key>END6){ day=6; phase=hasKit(6)?'despues':'clase'; tick='fin'; }
+  else if(key>END5){ day=5; phase=hasKit(5)?'despues':'clase'; tick='fin'; }
+  else { day=1; phase='antes'; tick='previo'; }
+  if(PREVIEW&&(S.ovDay||S.ovPh)){ if(S.ovDay) day=Math.min(S.ovDay,NDAYS()); const m={previo:['antes','previo'],antes:['antes','antes'],directo:['clase','directo'],vip:['clase','vip'],despues:[hasKit(day)?'despues':'clase','despues']}[S.ovPh||'antes']; phase=m[0]; tick=m[1]; }
+  const ch=(S.day!==day||S.phase!==phase||S.tick!==tick); S.day=day; S.phase=phase; S.tick=tick; return ch;
+}
+if(PREVIEW){ S.ovDay=+LS.get('pvDay')||0; S.ovPh=LS.get('pvPh')||''; }
+clock();
+S.view=S.day;
+if(S.tel) S.screen=S.style?'panel':'bienvenida';
+
+/* ===== Backend ===== */
+function apiJsonp(params,cb){
+  const fn='_vip'+Date.now()+Math.floor(Math.random()*1e4); const sc=document.createElement('script'); let done=false;
+  const fin=r=>{ if(done)return; done=true; try{delete window[fn]}catch(e){window[fn]=undefined} sc.remove(); cb&&cb(r); };
+  window[fn]=r=>fin(r||{ok:false}); setTimeout(()=>fin({ok:false,error:'tiempo'}),15000);
+  sc.onerror=()=>fin({ok:false,error:'red'});
+  sc.src=API+'?'+new URLSearchParams(Object.assign({},params,{callback:fn})).toString(); document.head.appendChild(sc);
+}
+function api(params,cb){
+  if(!API||API.indexOf('__')===0){ cb&&cb({ok:false,error:'sin_api'}); return; }
+  const url=API+'?'+new URLSearchParams(params).toString();
+  let done=false; const fin=r=>{ if(done)return; done=true; cb&&cb(r); };
+  const ctl=('AbortController' in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl)ctl.abort(); },15000);
+  fetch(url,{method:'GET',credentials:'omit',redirect:'follow',cache:'no-store',signal:ctl?ctl.signal:undefined})
+    .then(r=>r.json()).then(j=>{ clearTimeout(to); fin(j||{ok:false}); })
+    .catch(()=>{ clearTimeout(to); apiJsonp(params,fin); });
+}
+function track(evento,detalle){ if(S.tel) api({accion:'evento',tel:S.tel,evento:evento,dia:String(S.view||''),detalle:detalle||''}); }
+/* ===== Trazabilidad de visionado (v1 · 18/11/2026) =====
+   Envía al registro del Área VIP un evento por hito de tiempo REALMENTE visto (no cuenta saltos):
+   visto_clase / visto_vip / visto_capsula · detalle "<hito>|<título>" · hitos 10, 25, 50, 75, 90 %. */
+function trackDia(evento,dia,detalle){ if(S.tel) api({accion:'evento',tel:S.tel,evento:evento,dia:String(dia||''),detalle:detalle||''}); }
+const PROG_HITOS=[10,25,50,75,90], PROG={};
+function progNota(key,kind,dia,titulo,visto,dur){
+  if(!(dur>5)) return; const p=visto/dur*100, P=PROG[key]||(PROG[key]={});
+  PROG_HITOS.forEach(h=>{ if(p>=h && !P[h]){ P[h]=1; trackDia('visto_'+kind,dia,h+'|'+titulo); } });
+}
+function progSeg(k){ const P=PROG[k]||(PROG[k]={}); P._v=P._v||0; return P; }
+function progVideo(el,kind,dia,titulo){ if(!el) return; const key=kind+'|'+dia+'|'+titulo, P=progSeg(key); let last=null;
+  el.addEventListener('timeupdate',()=>{ const t=el.currentTime; if(!el.paused && !el.seeking && last!==null){ const d=t-last; if(d>0 && d<3) P._v+=d; } last=t; progNota(key,kind,dia,titulo,P._v,el.duration); });
+  el.addEventListener('seeking',()=>{ last=null; }); el.addEventListener('pause',()=>{ last=null; });
+}
+let YT_CBS=null;
+function ytApi(cb){ if(window.YT && YT.Player) return cb(); if(YT_CBS){ YT_CBS.push(cb); return; } YT_CBS=[cb];
+  const prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=function(){ try{ prev&&prev(); }catch(e){} const c=YT_CBS; YT_CBS=[]; c.forEach(f=>{ try{f();}catch(e){} }); };
+  const t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; t.async=true; document.head.appendChild(t); }
+function progYT(ifr,kind,dia,titulo,ini,fin){ if(!ifr) return; const key=kind+'|'+dia+'|'+titulo, P=progSeg(key);
+  ytApi(()=>{ let last=null, timer=null, pl=null;
+    const estado=s=>{ if(s===1){ if(!timer) timer=setInterval(()=>{ try{
+          const t=pl.getCurrentTime(), tot=pl.getDuration()||0, a=ini||0, b=(fin&&fin>a)?Math.min(fin,tot||fin):tot;
+          if(last!==null){ const d=t-last; if(d>0 && d<3 && t>=a && t<=b+1) P._v+=d; } last=t;
+          progNota(key,kind,dia,titulo,P._v,b-a);
+        }catch(x){} },1000); }
+      else { last=null; if(timer){ clearInterval(timer); timer=null; } } };
+    try{ pl=new YT.Player(ifr,{events:{onReady:()=>{ try{ estado(pl.getPlayerState()); }catch(x){} },onStateChange:e=>estado(e.data)}}); }catch(x){} });
+}
+const YT_JS='&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+function edSwitch(r){ if(!r||!r.ed) return false; if(r.ed===ED){ LS.set('vipEd',r.ed); return false; } if(r.origen==='equipo'&&new URLSearchParams(location.search).get('ed')) return false; LS.set('vipEd',r.ed); location.reload(); return true; }
+function applyUser(r){
+  if(r.tel){S.tel=r.tel;LS.set('vipTel',r.tel);}
+  if(r.estilo){S.style=r.estilo;LS.set('vipStyle',r.estilo);}
+  if(r.perfil!==undefined){S.inv=r.perfil||'';LS.set('vipInv',S.inv);}
+  if(r.informe!==undefined){S.informe=r.informe||'';LS.set('vipInforme',S.informe);}
+}
+const $=s=>document.querySelector(s);
+
+/* ===== Horas ===== */
+function madUtc(v,hhmm){ const f=(v==='previa'?PREVIA&&PREVIA.fecha:DAYS[v]&&DAYS[v].fecha)||'2026-01-01'; return new Date(f+'T'+hhmm+':00+01:00').toISOString(); } /* nov–mar: España = UTC+1 */
+function localTime(utc){
+  const d=new Date(utc); let tz;
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return ''}
+  if(!tz||tz==='Europe/Madrid')return '';
+  const t=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(d);
+  const wd=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:tz}).format(d);
+  const wdMad=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(d);
+  const CITY={'America/Mexico_City':'Ciudad de México','America/Bogota':'Bogotá','America/Lima':'Lima','America/Santiago':'Santiago de Chile','America/Argentina/Buenos_Aires':'Buenos Aires','America/Buenos_Aires':'Buenos Aires','America/Montevideo':'Montevideo','America/Caracas':'Caracas','America/Guayaquil':'Ecuador','America/Costa_Rica':'Costa Rica','America/Panama':'Panamá','America/Santo_Domingo':'Santo Domingo','America/Guatemala':'Guatemala','America/El_Salvador':'El Salvador','America/Tegucigalpa':'Honduras','America/Managua':'Nicaragua','America/Asuncion':'Asunción','America/La_Paz':'La Paz','America/Puerto_Rico':'Puerto Rico','Atlantic/Canary':'Canarias','America/New_York':'Nueva York','America/Miami':'Miami','America/Los_Angeles':'Los Ángeles','America/Cancun':'Cancún','America/Monterrey':'Monterrey','America/Tijuana':'Tijuana'};
+  let name=tz.split('/').pop().replace(/_/g,' ');
+  if(CITY[tz]) name=CITY[tz]; else try{name=new Intl.DateTimeFormat('es-ES',{timeZone:tz,timeZoneName:'longGeneric'}).formatToParts(d).find(x=>x.type==='timeZoneName').value}catch(e){}
+  return 'En tu zona horaria ('+name+'): '+(wd!==wdMad?wd+' a las ':'')+t+' h';
+}
+function shortLocal(utc){
+  const d=new Date(utc); let tz; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return ''}
+  if(!tz||tz==='Europe/Madrid')return '';
+  const t=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(d);
+  const wd=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:tz}).format(d);
+  const wdMad=new Intl.DateTimeFormat('es-ES',{weekday:'long',timeZone:'Europe/Madrid'}).format(d);
+  const lt=localTime(utc); const m=lt.match(/\((.*?)\)/); const city=m?m[1]:tz;
+  return ' ('+(wd!==wdMad?wd+' ':'')+t+' h en '+city+')';
+}
+function todayLong(){ try{ const s=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date()); return s.charAt(0).toUpperCase()+s.slice(1); }catch(e){ return ''; } }
+
+/* ===== Navegación ===== */
+function logout(){ ['vipTel','vipStyle','vipInv','vipInforme','vipEd'].forEach(k=>LS.del(k)); S.tel='';S.style='';S.inv='';S.informe=''; go('entrada'); }
+function go(s){ S.screen=s; if(s==='panel'){ S.nav='hoy'; S.view=S.day; } stopAudio(); render(); scrollTo(0,0); }
+function nav(n){ if(n==='perfil') n='tests'; S.screen='panel'; S.nav=n; stopAudio(); render(); scrollTo(0,0); if(n==='brain') track('brain_vista'); }
+function defaultTab(v){ const K=KIT[v]||{}; if((S.style==='reflexivo'||S.style==='teorico')&&K.clase&&(K.clase.audio||(K.clase.ideas||[]).length)) return 'repaso'; return 'clase'; }
+function setView(i,tab){ S.view=i; S.screen='panel'; S.nav='dia'; S.tab=tab||defaultTab(i); S.rep=KIT[i]&&KIT[i].clase?'clase':'vip'; S.tsec=S.rep; resetQuiz(); stopAudio(); render(); scrollTo(0,0); }
+function phaseOf(v){ return v<S.day ? 'despues' : (v>S.day ? 'futuro' : (S.phase==='clase'?'antes':S.phase)); }
+/* momento real de un día: futuro | antes | directo | vip | despues */
+function momento(v){ if(v>S.day) return 'futuro'; if(v<S.day) return 'despues'; const t=S.tick; if(t==='previo'||t==='antes') return 'antes'; if(t==='directo') return 'directo'; if(t==='vip') return 'vip'; return 'despues'; }
+const adminOn=()=>S.day>=3&&S.tick!=='previo';
+const brainOn=()=>S.day>=2&&S.tick!=='previo';
+const invUrl=()=>INV_BASE+(S.tel?'&tel='+encodeURIComponent(S.tel):'');
+
+/* ===== Acceso ===== */
+const PREFIXES=[['España','+34'],['México','+52'],['Argentina','+54'],['Colombia','+57'],['Chile','+56'],['Perú','+51'],['Ecuador','+593'],['Uruguay','+598'],['Paraguay','+595'],['Bolivia','+591'],['Venezuela','+58'],['Costa Rica','+506'],['Panamá','+507'],['República Dominicana','+1'],['Puerto Rico','+1'],['Guatemala','+502'],['El Salvador','+503'],['Honduras','+504'],['Nicaragua','+505'],['Estados Unidos','+1'],['Otro país','']];
+function vEntrada(err){
+  return `<section class="entry">
+   <div class="lab" style="color:var(--head);font-size:19px">Finanzas Pro · ${esc(RANGO)}</div>
+   <h1 class="h1">Accede a tu <b>Área VIP</b></h1>
+   <p class="eb">Usa <strong style="color:var(--ink)">el nombre y el teléfono</strong> con los que compraste tu Pase VIP.</p>
+   <form class="card" onsubmit="return login(event)">
+     ${err?`<div class="err" role="alert">No tenemos registrado este teléfono. Asegúrate de introducir el teléfono con el que hiciste la compra de tu acceso VIP.</div>`:''}
+     <div class="field"><label for="nm">Tu nombre</label>
+       <input id="nm" type="text" autocomplete="given-name" placeholder="Ej.: Carmen" value="${esc(S.formName||S.name||'')}"></div>
+     <div class="field"><label for="pf">País</label>
+       <select id="pf">${PREFIXES.map(([n,p])=>`<option value="${p}" ${p===(S.formPf||'+34')&&n===(S.formPn||'España')?'selected':''}>${n}${p?' ('+p+')':''}</option>`).join('')}</select></div>
+     <div class="field"><label for="tel">Tu teléfono</label>
+       <input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej.: 612 345 678" value="${esc(S.formTel||'')}"></div>
+     <button class="btn btn-acc" type="submit" ${S.busy?'disabled':''}>${S.busy?'Comprobando…':'Entrar'}</button>
+   </form>
+   ${err?`<form class="card" onsubmit="return loginMail(event)">
+     <h3 class="h3" style="margin:0 0 6px">¿Prefieres entrar con tu email?</h3>
+     <p class="small" style="margin:0 0 12px">Usa el email con el que compraste tu acceso VIP.</p>
+     <div class="field"><label for="em">Tu email</label>
+       <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="Ej.: carmen@email.com"></div>
+     <button class="btn btn-acc" type="submit" ${S.busy?'disabled':''}>${S.busy?'Comprobando…':'Entrar con mi email'}</button>
+   </form>`:''}
+   <p class="small">¿Eres VIP y no puedes acceder? Escríbenos a <a href="mailto:pregunta@metapro.academy" style="color:var(--head)">pregunta@metapro.academy</a></p>
+  </section>`;
+}
+function afterLogin(r,nm){
+  S.busy=false;
+  if(r&&r.ok){ applyUser(r); S.name=nm||r.nombre||S.name; LS.set('vipName',S.name); if(edSwitch(r)) return; S.formTel=''; S.screen=S.style?'panel':'bienvenida'; S.nav='hoy'; S.view=S.day; }
+  else { S.screen='error'; }
+  render(); scrollTo(0,0);
+}
+function login(e){ e.preventDefault(); if(S.busy)return false;
+  const nm=($('#nm').value||'').trim(); const pfEl=$('#pf'); const pf=pfEl.value; const v=($('#tel').value||'').replace(/\D/g,'');
+  S.formName=nm; S.formTel=$('#tel').value; S.formPf=pf; S.formPn=pfEl.options[pfEl.selectedIndex].text.replace(/ \(.*$/,'');
+  if(v.length<7){ S.screen='error'; render(); return false; }
+  const name=nm?nm.charAt(0).toUpperCase()+nm.slice(1):'';
+  let full=v; const pd=pf.replace(/\D/g,''); if(pd && !v.startsWith(pd)) full=pd+v.replace(/^0+/,'');
+  S.busy=true; render();
+  api({accion:'check',tel:full,nombre:name},r=>afterLogin(r,name)); return false; }
+function loginMail(e){ e.preventDefault(); if(S.busy)return false; const v=($('#em').value||'').trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ $('#em').focus(); return false; }
+  const nm=S.formName?S.formName.charAt(0).toUpperCase()+S.formName.slice(1):''; S.busy=true; render();
+  api({accion:'check',email:v,nombre:nm},r=>afterLogin(r,nm)); return false; }
+
+/* ===== Bienvenida (3 pasos) ===== */
+function waBlock(){ return WA_URL?`<div class="wa"><p><b>Grupo VIP de WhatsApp.</b> Para preguntar a tu profesor asignado, etiquétalo con «@»: así tu pregunta le llega directamente.</p><a class="btn btn-wa" href="${esc(WA_URL)}" target="_blank" rel="noopener" onclick="track('whatsapp')">${ICON_WA}<span>Entrar al grupo VIP</span></a></div>`:''; }
+function vBienvenida(){
+  const done=!!S.style;
+  return `<section class="sec" style="gap:18px">
+   <div><h1 class="h1">Hola, <b>${esc(S.name)}</b></h1><p class="eb" style="margin-top:8px">Bienvenido a tu Área VIP. <strong style="color:var(--ink)">Tres pasos y empezamos.</strong></p></div>
+   <div class="steps">
+    <div class="card step"><div class="num ${done?'ok':''}">${done?'✓':'1'}</div><div class="b"><h3 class="h3">Haz el test de cómo aprendes</h3>
+      <p class="muted">Para adaptar la formación a <span class="d">tu forma de aprender</span>. Son 2 minutos.</p>
+      ${done?`<span class="pill p-ok" style="align-self:flex-start">✓ Tu forma de aprender: ${STYLES[S.style]}</span>`:`<div class="acts"><button class="btn btn-acc" onclick="go('test')">Hacer el test</button><button class="btn btn-line" onclick="go('panel')">Ahora no</button></div><p class="small">Puedes hacerlo después desde «Tests».</p>`}</div></div>
+    <div class="card step"><div class="num">2</div><div class="b"><h3 class="h3">¿Estás en el grupo VIP?</h3><p class="muted">Si aún no estás, entra aquí:</p>${waBlock()}</div></div>
+    <div class="card step"><div class="num">3</div><div class="b"><h3 class="h3">Tu semana de formación</h3><p class="muted">Los directos, las sesiones VIP, todo el contenido de las clases y <strong style="color:var(--ink)">tu itinerario personalizado</strong>.</p><button class="btn btn-acc" style="align-self:flex-start" onclick="go('panel')">Ir a mi semana de formación</button></div></div>
+   </div></section>`;
+}
+
+/* ===== Test de cómo aprendes ===== */
+const LT=[
+["A","Me entusiasma probar herramientas o plataformas nuevas aunque todavía no las domine."],
+["R","Antes de decidir, sigo buscando información aunque eso me haga perder tiempo o alguna oportunidad."],
+["T","No aplico una estrategia hasta entender su lógica, aunque otros ya estén ganando con ella."],
+["P","Lo que aprendo tengo que poder aplicarlo enseguida en mi cartera o en mi vida."],
+["A","Aprendo más haciendo y equivocándome que leyendo sobre algo."],
+["R","Prefiero observar cómo lo hacen otros antes de intentarlo yo."],
+["T","Me gustan los modelos que explican cómo funciona algo en su conjunto."],
+["P","Me gustan las plantillas, las checklists y los pasos concretos."],
+["A","Cuando algo me interesa, me lanzo y voy ajustando sobre la marcha."],
+["R","Antes de elegir comparo las opciones con calma, aunque tarde más que los demás."],
+["T","Valoro más un razonamiento lógico que una opinión o una intuición."],
+["P","Prefiero que me enseñen directamente la técnica que funciona, sin repasar todas las alternativas."]
+];
+const LT_ORD=[0,5,10,3,4,9,2,7,8,1,6,11];
+const LT_ESC=["Nada de acuerdo","Poco de acuerdo","Ni sí ni no","Bastante de acuerdo","Totalmente de acuerdo"];
+const LT_KEY={A:'activo',R:'reflexivo',T:'teorico',P:'pragmatico'};
+function vTest(){
+  const i=S.lt.i, q=LT[LT_ORD[i]];
+  return `<section class="sec" style="gap:16px">
+   <div class="lab" style="color:var(--head);font-size:19px">Test de cómo aprendes</div>
+   <h1 class="h1">¿Cómo <b>aprendes mejor?</b></h1>
+   <div class="card q">
+    <div class="qbar">${LT.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div>
+    <span class="small">Afirmación ${i+1} de ${LT.length}</span>
+    <p class="lt-q">${q[1]}</p>
+    <div class="opts">${LT_ESC.map((t,k)=>`<button class="opt ${S.lt.a[i]===k+1?'on':''}" onclick="ltAnswer(${k+1})">${t}</button>`).join('')}</div>
+    ${i>0?`<button class="btn btn-line" style="align-self:flex-start" onclick="S.lt.i--;render(true)">Anterior</button>`:''}
+   </div>
+   <p class="small">Test orientativo de preferencias de aprendizaje. No mide capacidad ni inteligencia: indica cómo prefieres aprender.</p>
+  </section>`;
+}
+function ltAnswer(v){ S.lt.a[S.lt.i]=v; if(S.lt.i<LT.length-1){ S.lt.i++; render(true); scrollTo(0,0); return; }
+  const sc={A:0,R:0,T:0,P:0}; LT_ORD.forEach((li,k)=>{ sc[LT[li][0]]+=(S.lt.a[k]||3); });
+  const pri={P:0,A:1,R:2,T:3}; const top=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]||pri[a]-pri[b])[0];
+  setStyle(LT_KEY[top]); track('test_aprendizaje',JSON.stringify(sc));
+}
+function setStyle(k){S.style=k; LS.set('vipStyle',k); if(S.tel) api({accion:'guardar',tel:S.tel,estilo:k}); S.lt={i:0,a:[]}; go('bienvenida');}
+
+/* ===== Piezas del panel ===== */
+function slotsDe(v){
+  const D=DAYS[v], m=momento(v), out=[];
+  if(D.final){
+    const act = (m==='antes'||m==='directo'||m==='vip') ? (D.live?`<a class="btn btn-acc" href="${esc(D.live)}" target="_blank" rel="noopener" onclick="track('directo')">Entrar en la sesión final</a>`:`<span class="nolink">El enlace aparecerá aquí antes de la sesión.</span>`)
+            : ytId(D.yt) ? `<button class="btn btn-line" onclick="setView(${v},'clase')">Ver la grabación</button>` : `<span class="nolink">La grabación estará disponible aquí en unas horas.</span>`;
+    out.push(`<div class="slot vip"><span class="hr">19:00</span><span class="v">Sesión final · por Zoom <span class="pill p-vip">Solo VIP</span>${m==='directo'?'<span class="now">● Ahora</span>':''}</span><span class="act">${act}</span></div>`);
+    return `<div class="slots">${out.join('')}</div>`;
+  }
+  const clAct = (m==='antes'||m==='directo')
+      ? (D.live?`<a class="btn btn-acc" href="${esc(D.live)}" target="_blank" rel="noopener" onclick="track('directo')">Entrar al directo</a>`:`<span class="nolink">El enlace al directo aparecerá aquí antes de la clase.</span>`)
+      : ytId(D.yt) ? `<button class="btn btn-line" onclick="setView(${v},'clase')">Ver la grabación</button>`
+      : D.yt ? `<a class="btn btn-line" href="${esc(D.yt)}" target="_blank" rel="noopener" onclick="track('grabacion_clase')">Ver la grabación</a>`
+      : `<span class="nolink">La grabación estará disponible aquí en unas horas.</span>`;
+  out.push(`<div class="slot"><span class="hr">19:00</span><span class="v">Clase en directo ${m==='directo'?'<span class="now">● Ahora</span>':''}<span class="w">${(m==='antes'||m==='directo')?'En StreamYard':'Grabación disponible en esta página'}</span></span><span class="act">${clAct}</span></div>`);
+  if(D.vip){
+    const at=D.vipAt||'20:30';
+    const vAct = (m==='antes'||m==='directo'||m==='vip')
+        ? (D.zoom?`<a class="btn ${m==='vip'?'btn-acc':'btn-line'}" href="${esc(D.zoom)}" target="_blank" rel="noopener" onclick="track('sesion_vip')">Entrar en Zoom</a>`:`<span class="nolink">El enlace de Zoom aparecerá aquí y en el grupo VIP antes de la sesión.</span>`)
+        : ytId(D.vipRec) ? `<button class="btn btn-line" onclick="setView(${v},'vip')">Ver la sesión VIP</button>`
+        : D.vipRec ? `<a class="btn btn-line" href="${esc(D.vipRec)}" target="_blank" rel="noopener">Ver la sesión VIP</a>`
+        : `<span class="nolink">La grabación de la sesión VIP estará disponible aquí en unas horas.</span>`;
+    out.push(`<div class="slot vip"><span class="hr">${D.vipAt?esc(at):'20:30'}</span><span class="v">Sesión VIP · ${esc(D.vip)} ${m==='vip'?'<span class="now">● Ahora</span>':'<span class="pill p-vip">Solo VIP</span>'}<span class="w">${m==='despues'?'Grabación disponible en esta página':(D.vipAt?'Por Zoom, con registro':'Por Zoom, al acabar la clase (hacia las 20:30)')}</span></span><span class="act">${vAct}</span></div>`);
+  }
+  return `<div class="slots">${out.join('')}</div>`;
+}
+function tzLine(v){ const D=DAYS[v]; const a=localTime(madUtc(v,'19:00')); if(!a) return ''; const b=D.vip&&D.vipAt&&!D.final?localTime(madUtc(v,D.vipAt)):''; return `<span class="tz">${a}${b?' · Sesión VIP: '+b.replace(/^.*?: /,''):''}</span>`; }
+function previaCard(){
+  if(!PREVIA) return ''; const n=madridNow(), k=n.y*10000+n.m*100+n.d; if(k>dkey(PREVIA.fecha)&&!(PREVIEW&&S.tick==='previo')) return '';
+  const lz=localTime(madUtc('previa',PREVIA.at||'19:00'));
+  return `<section class="today" style="grid-template-columns:1fr"><div class="in"><span class="pill p-vip" style="align-self:flex-start">Sesión VIP de preparación · por Zoom</span><h3>${esc(PREVIA.titulo||'Sesión de preparación')}</h3>
+    <div class="slots"><div class="slot vip"><span class="hr">${esc(PREVIA.at||'19:00')}</span><span class="v">${esc(PREVIA.long)}<span class="w">Solo VIP · por Zoom, con registro</span></span><span class="act">${PREVIA.zoom?`<a class="btn btn-acc" href="${esc(PREVIA.zoom)}" target="_blank" rel="noopener" onclick="track('sesion_vip','previa')">Entrar en Zoom</a>`:'<span class="nolink">El enlace aparecerá aquí y en el grupo VIP.</span>'}</span></div></div>
+    ${lz?`<span class="tz">${lz}</span>`:''}</div></section>`;
+}
+function todayCard(){
+  const v=S.day, D=DAYS[v], m=momento(v);
+  const pre=S.tick==='previo', fin=S.tick==='fin';
+  const pill = pre ? `Empezamos el ${D.wd} ${D.num}` : fin ? 'Semana completada' : `● Hoy · ${D.final?'Sesión final':'Día '+v}${m==='directo'?' · en directo':m==='vip'?' · sesión VIP':''}`;
+  return `<section class="today" aria-label="Hoy"><div class="th"><img src="${esc(THUMB['dia'+v])}" alt=""></div><div class="in">
+    <span class="pill ${pre||fin?'p-vip':'p-live'}" style="align-self:flex-start">${pill}</span>
+    <h3>${esc(D.title)}</h3>
+    ${fin?`<p style="color:var(--hero-ink)">Repasa aquí lo imprescindible de cada clase y de cada sesión VIP. Si tienes dudas, pregunta en el grupo VIP de WhatsApp etiquetando a tu profesor.</p><button class="btn btn-acc" style="align-self:flex-start" onclick="nav('clases')">Ver todas las clases</button>`:slotsDe(v)}
+    ${m==='despues'&&!fin&&hasKit(v)?`<button class="btn btn-acc" style="align-self:flex-start" onclick="setView(${v})">Ver lo imprescindible del día →</button>`:''}
+    ${!fin?tzLine(v):''}
+  </div></section>`;
+}
+function testsBlock(noTitle){
+  const e=!!S.style, i=!!S.inv;
+  return `<div class="sec">${noTitle?'':'<h2 class="h2">Tus <b>tests</b></h2>'}<div class="tgrid">
+   <div class="tst ${e?'':'pend'}">${e?'<span class="pill p-ok" style="align-self:flex-start">✓ Hecho</span>':'<span class="pill p-pend" style="align-self:flex-start">Pendiente</span>'}<b>Cómo aprendes</b>
+     <span class="muted">${e?`Tu estilo es <b style="color:var(--ink)">${STYLES[S.style]}</b>: el contenido de cada día se ordena según tu forma de aprender.`:'Ordena el contenido de cada día según tu forma de aprender. 2 minutos.'}</span>
+     <div class="acts"><button class="btn ${e?'btn-line':'btn-ink'}" onclick="go('test')">${e?'Repetir el test':'Hacer el test · 2 min'}</button></div></div>
+   <div class="tst ${i?'':'pend'}">${i?'<span class="pill p-ok" style="align-self:flex-start">✓ Hecho</span>':'<span class="pill p-pend" style="align-self:flex-start">Pendiente</span>'}<b>Tu perfil inversor</b>
+     <span class="muted">${i?`Tu perfil es <b style="color:var(--ink)">${esc(S.inv)}</b>. Al final de la semana te pediremos que lo repitas para ver tu evolución.`:'Descubre qué tipo de inversor eres hoy. Guardamos tu resultado aquí. 3 minutos.'}</span>
+     <div class="acts">${i&&S.informe?`<a class="btn btn-ink" href="${esc(S.informe)}" target="_blank" rel="noopener">Ver mi informe</a>`:''}<a class="btn ${i?'btn-line':'btn-ink'}" href="${invUrl()}" target="_blank" rel="noopener" onclick="track('test_inversor')">${i?'Repetir el test':'Hacer el test · 3 min'}</a></div></div>
+  </div></div>`;
+}
+function dayCards(){
+  const n=NDAYS();
+  return `<div class="days ${n===6?'n6':''}">${Array.from({length:n},(_,k)=>k+1).map(i=>{ const D=DAYS[i], m=momento(i), lk=m==='futuro', today=i===S.day&&S.tick!=='previo'&&S.tick!=='fin';
+    return `<button class="dc ${lk?'lk':''}" onclick="setView(${i})"><div class="im"><img src="${esc(THUMB['dia'+i])}" alt="">${lk?`<span class="lo"><span>${LOCK(18)}</span></span>`:''}</div>
+      <div class="cp"><span class="lab">${D.final?'Sesión final':'Día '+i} · ${D.short} ${D.num}</span><b>${esc(D.title)}</b>
+      ${lk?`<span class="pill p-lock" style="align-self:flex-start">${LOCK(12)} Se abre el ${D.wd}</span>`:today?'<span class="pill p-live" style="align-self:flex-start">Hoy</span>':m==='despues'?(hasKit(i)?'<span class="pill p-ok" style="align-self:flex-start">✓ Disponible</span>':'<span class="pill p-pend" style="align-self:flex-start">Resumen en preparación</span>'):''}</div></button>`; }).join('')}</div>`;
+}
+function vHoy(){
+  let h=`<div><div class="eb">${esc(todayLong())}</div><h1 class="h1">Hola, <b>${esc(S.name||'')}</b></h1></div>`;
+  if(PREVIA&&S.day===1) h+=previaCard();
+  h+=todayCard();
+  h+=testsBlock();
+  h+=waBlock();
+  h+=`<div class="sec"><h2 class="h2">Tu semana de <b>Finanzas Pro</b></h2>${dayCards()}</div>`;
+  if(adminOn()) h+=admisionCard();
+  return h;
+}
+function vClases(){ return `<div><h1 class="h1">Tus <b>clases</b></h1><p class="eb" style="margin-top:6px">Cada clase es a las 19:00 h (España). El contenido de cada día se abre ese día.</p></div>${dayCards()}`; }
+function admisionCard(){ return `<section class="cta"><span class="lab" style="color:var(--acc-hi);font-size:18px">Siguiente paso</span><h2>Proceso de admisión a la academia</h2><p>Si quieres seguir formándote con nosotros, solicita tu plaza. Revisaremos tu caso contigo.</p><a class="btn btn-acc" href="${ADMISION_URL}" target="_blank" rel="noopener" onclick="track('admision')">Entra en el proceso de admisión</a></section>`; }
+function vAdmision(){ return `<div><h1 class="h1">Proceso de <b>admisión</b></h1></div>${admisionCard()}`; }
+function vBrain(){ const on=brainOn();
+  return `<div><h1 class="h1">MetaPro <b>Brain</b></h1><p class="eb" style="margin-top:6px">La IA que te ayuda a invertir con el método de MetaPro.</p></div>
+   <div class="card sec">${on?`<p>Pregúntale sobre pools de liquidez, préstamos o tu cartera: te responde con los datos y el método de la academia.</p><a class="btn btn-acc" style="align-self:flex-start" href="${BRAIN_URL}" target="_blank" rel="noopener" onclick="track('brain')">Abrir MetaPro Brain</a>`
+     :`<div class="rlock">${LOCK(18)}<span>Disponible desde el ${esc(DAYS[2]?DAYS[2].wd:'martes')}, Día 2.</span></div>`}</div>`; }
+function vTests(){ return `<div><h1 class="h1">Tus <b>tests</b></h1><p class="eb" style="margin-top:6px">Dos tests cortos para que el Área VIP se adapte a ti.</p></div>${testsBlock(true)}
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="muted">${S.name?'Has entrado como <b style="color:var(--ink)">'+esc(S.name)+'</b>':'Sesión iniciada'}</span><button class="btn btn-line" onclick="logout()">Salir</button></div>`; }
+
+/* ===== Día ===== */
+function lead(html){ const m=String(html).match(/^\s*<(strong|b)>(.*?)<\/\1>\s*:?\s*([\s\S]*)$/); if(m){ let b=m[3].replace(/^[:;,.\s]+/,''); b=b.replace(/^([a-záéíóúñ])/,c=>c.toUpperCase()); return {t:m[2].replace(/[:.]$/,''),b}; } return {t:'',b:html}; }
+function vDia(){
+  const v=S.view, D=DAYS[v], m=momento(v), K=KIT[v]||{};
+  let h=`<div class="dhead"><img src="${esc(THUMB['dia'+v])}" alt="" style="${m==='futuro'?'filter:grayscale(1)':''}"><div class="t"><span class="lab">${D.final?'Sesión final':'Día '+v} · ${esc(D.long)}</span><h1>${esc(D.title)}</h1>
+    ${m==='futuro'?`<span class="pill p-lock" style="align-self:flex-start">${LOCK(12)} Se abre el ${D.wd} ${D.num}</span>`:v===S.day&&S.tick!=='fin'&&S.tick!=='previo'?'<span class="pill p-live" style="align-self:flex-start">Hoy</span>':''}</div></div>`;
+  if(m==='futuro') return h+`<div class="card lockbox">${LOCK_BIG}<span class="lab">${D.final?'Sesión final':'Día '+v} · ${esc(D.long)}</span><h2 class="h2"><b>Este día se abre el ${D.wd}</b></h2><p class="muted" style="max-width:46ch">${D.final?'Sesión final por Zoom a las 19:00 h (España), solo VIP.':'Clase en directo a las 19:00 h (España)'+(D.vip?' y sesión VIP «'+esc(D.vip)+'»'+(D.vipAt?' a las '+esc(D.vipAt)+' h':' al acabar')+'.':'. Ese día no hay sesión VIP.')} Te avisamos por WhatsApp.</p><button class="btn btn-line" onclick="nav('hoy')">Volver a hoy</button></div>`;
+  if(m!=='despues') return h+`<section class="today" style="grid-template-columns:1fr"><div class="in">${slotsDe(v)}${tzLine(v)}</div></section>
+     <div class="note"><b>Después de la clase</b> tendrás aquí <span class="d">la grabación, la clase en vídeos cortos, la sesión VIP, el repaso en 4 minutos, los tests y las descargas</span>.</div>`;
+  const tabs=[['clase',D.final?'Sesión final':'Clase en directo',(K.clase&&K.clase.videos||[]).length]];
+  if(!D.final&&(D.vip||D.vipRec||K.vip)) tabs.push(['vip','Sesión VIP',(K.vip&&K.vip.videos||[]).length]);
+  const rep=['clase','vip'].some(s=>K[s]&&(K[s].audio||(K[s].ideas||[]).length||(K[s].checklist||[]).length));
+  const tst=['clase','vip'].filter(s=>K[s]&&(K[s].quiz||[]).length);
+  const dsc=['clase','vip'].some(s=>K[s]&&((K[s].descargas||[]).length||(K[s].enlaces||[]).length));
+  if(rep) tabs.push(['repaso','Repaso','']);
+  if(tst.length) tabs.push(['tests','Tests',tst.length]);
+  if(dsc) tabs.push(['descargas','Descargas','']);
+  if(!tabs.some(t=>t[0]===S.tab)) S.tab=tabs[0][0];
+  h+=`<div class="tabs" role="tablist">${tabs.map(([id,t,n])=>`<button class="tab" role="tab" aria-selected="${S.tab===id}" onclick="S.tab='${id}';stopAudio();render(true)">${t}${n?`<span class="n">${n}</span>`:''}</button>`).join('')}</div>`;
+  if(S.style&&S.tab===defaultTab(v)) h+=`<p class="order">Te abrimos primero ${S.tab==='repaso'?'el repaso':'los vídeos'}, según tu forma de aprender: <b>${STYLES[S.style]}</b>.</p>`;
+  if(S.tab==='clase'||S.tab==='vip') h+=vVideos(v,S.tab);
+  else if(S.tab==='repaso') h+=vRepaso(v);
+  else if(S.tab==='tests') h+=vTestsDia(v);
+  else h+=vDescargas(v);
+  if(!hasKit(v)) h+=`<div class="note">Estamos preparando el resumen de la clase${D.vip?' y de la sesión VIP':''}: <span class="d">un audio breve, los vídeos cortos, las ideas clave y un test</span>. Estará disponible aquí por la mañana.</div>`;
+  if(D.opinion) h+=`<div class="card sec"><h3 class="h3">Danos tu opinión y entra en el sorteo</h3><p class="muted">Responde al cuestionario del día ${v}: cuéntanos qué te ha parecido y envíanos tus preguntas. Al responderlo, participas en el sorteo.</p><a class="btn btn-acc" style="align-self:flex-start" href="${esc(D.opinion)}" target="_blank" rel="noopener">Responder y entrar en el sorteo</a></div>`;
+  return h;
+}
+function ytId(u){ const m=(u||'').match(/(?:live\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/); return m?m[1]:''; }
+function recBox(v,sec){
+  const D=DAYS[v], url=sec==='vip'?D.vipRec:D.yt, id=ytId(url), th=THUMB[(sec==='vip'?'vip':'dia')+v]||THUMB['dia'+v];
+  const nm=sec==='vip'?'la sesión VIP completa':(D.final?'la sesión final completa':'la clase completa');
+  if(id) return `<div class="sec rec"><span class="h3">Ver ${nm}</span><button class="thumb" id="${sec==='vip'?'vthumb':'lthumb'}-${v}" type="button" onclick="${sec==='vip'?'playVip':'playLesson'}(${v})" aria-label="Ver ${nm}"><img src="${esc(th)}" alt=""><span class="lplay" aria-hidden="true">${ICON_PLAY}</span></button></div>`;
+  if(url) return `<a class="btn btn-line" style="align-self:flex-start" href="${esc(url)}" target="_blank" rel="noopener" onclick="track('${sec==='vip'?'grabacion_vip':'grabacion_clase'}')">Ver ${nm}</a>`;
+  return `<div class="note">La grabación de ${nm.replace(' completa','')} estará disponible aquí en unas horas.</div>`;
+}
+function playLesson(v){ const id=ytId(DAYS[v].yt), el=document.getElementById('lthumb-'+v); if(!id||!el) return; stopAudio(); track('grabacion_clase','dia'+v);
+  const w=document.createElement('div'); w.className='thumb lframe'; w.id='lthumb-'+v; setTimeout(()=>progYT(w.querySelector('iframe'),'clase',v,'dia'+v),0);
+  w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${YT_JS}" title="Clase del día ${v}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  el.replaceWith(w); w.scrollIntoView({block:'center',behavior:'smooth'}); }
+function playVip(v){ const id=ytId(DAYS[v].vipRec), el=document.getElementById('vthumb-'+v); if(!id||!el) return; stopAudio(); track('grabacion_vip','dia'+v);
+  const w=document.createElement('div'); w.className='thumb lframe'; w.id='vthumb-'+v; setTimeout(()=>progYT(w.querySelector('iframe'),'vip',v,'dia'+v),0);
+  w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${YT_JS}" title="Sesión VIP del día ${v}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  el.replaceWith(w); w.scrollIntoView({block:'center',behavior:'smooth'}); }
+function vVideos(v,sec){
+  const K=(KIT[v]||{})[sec], k=v+'-'+sec;
+  let h=recBox(v,sec);
+  if(!K||!(K.videos||[]).length) return h;
+  const T=st(k), V=K.videos, ord=(K.ordPractico&&(S.style==='activo'||S.style==='pragmatico'))?K.ordPractico:V.map((_,i)=>i);
+  if(!T.vpicked) T.video=ord[0];
+  const cur=V[T.video];
+  h+=`<div class="player"><div class="sec"><div class="chh" style="margin:0"><span class="h3">${sec==='vip'?'La sesión VIP':'La clase'} en vídeos cortos</span></div>
+    <div class="vframe" id="vframe-${k}"><div class="poster"><div class="pk">${esc(cur.kind)} · ${esc(cur.d)}</div><div class="pt">${esc(cur.t)}</div></div><button class="bigplay" onclick="playVideo('${k}')" aria-label="Ver vídeo: ${esc(cur.t)}">${ICON_PLAY}</button></div>
+    <p class="small">Lo importante, en vídeos de pocos minutos. Elige uno de la lista.</p></div>
+    <div><div class="chh"><span class="h3">${V.length} vídeos</span></div>
+    <ul class="chs">${ord.map(i=>{const x=V[i];return `<li><button class="ch" aria-current="${i===T.video}" onclick="pickVideo('${k}',${i})"><span class="ck">${ICON_PLAY_W}</span><span class="t"><span>${esc(x.kind)}</span>${esc(x.t)}</span><span class="du">${esc(x.d)}</span></button></li>`}).join('')}</ul></div></div>`;
+  return h;
+}
+function secSeg(name,val,list){ if(list.length<2) return ''; return `<div class="subseg">${list.map(s=>`<button aria-pressed="${val===s}" onclick="S.${name}='${s}';stopAudio();render(true)">${s==='clase'?(DAYS[S.view].final?'Sesión final':'Clase en directo'):'Sesión VIP'}</button>`).join('')}</div>`; }
+function vRepaso(v){
+  const K=KIT[v]||{}, list=['clase','vip'].filter(s=>K[s]&&(K[s].audio||(K[s].ideas||[]).length||(K[s].checklist||[]).length));
+  if(!list.includes(S.rep)) S.rep=list[0];
+  const s=S.rep, X=K[s], k=v+'-'+s, on=AUD_KEY===k&&AUD&&!AUD.paused;
+  let h=secSeg('rep',s,list);
+  if(X.audio) h+=`<div class="audio"><button class="pb" id="aplay-${k}" onclick="toggleAudio('${k}')" aria-label="Reproducir el audio">${on?ICON_PAUSE:ICON_PLAY}</button>
+    <div class="w"><div class="lab" style="color:var(--acc-hi);font-size:18px">En ${X.min||4} minutos · ${s==='vip'?'la sesión VIP':'la clase'}</div><span style="font-size:15.5px">Una conversación a dos voces con lo más importante.</span>
+    <div class="track" onclick="seekAudio(event,'${k}')"><div class="fill" id="afill-${k}"></div></div><div class="times"><span id="acur-${k}">0:00</span><span id="adur-${k}">${esc(X.dur||'4:00')}</span></div></div>
+    <button class="speed" id="aspeed-${k}" onclick="cycleSpeed('${k}')">Velocidad: ${String(S.speed).replace('.',',')}x</button></div>`;
+  if((X.ideas||[]).length) h+=`<div class="sec"><h2 class="h2">Ideas <b>clave</b></h2><div class="igrid">${X.ideas.map((x,j)=>{const l=lead(x);return `<article class="idea"><span class="n">${String(j+1).padStart(2,'0')}</span>${l.t?`<h3>${l.t}</h3>`:''}<p>${l.b}</p></article>`}).join('')}</div></div>`;
+  if((X.nota||[]).length) h+=`<div class="sec"><h2 class="h2">A tener <b>en cuenta</b></h2><div class="tips">${X.nota.map(x=>{const l=lead(x);return `<div class="tip"><span class="ti">${SHIELD}</span><div>${l.t?`<h3>${l.t}</h3>`:''}<p>${l.b}</p></div></div>`}).join('')}</div></div>`;
+  if((X.checklist||[]).length) h+=`<div class="card sec"><h2 class="h2">Tu lista de <b>comprobación</b></h2><ul class="check">${X.checklist.map((x,j)=>`<li><label for="ck-${k}-${j}"><input type="checkbox" id="ck-${k}-${j}">${x}</label></li>`).join('')}</ul></div>`;
+  return h;
+}
+function vTestsDia(v){
+  const K=KIT[v]||{}, list=['clase','vip'].filter(s=>K[s]&&(K[s].quiz||[]).length);
+  if(!list.includes(S.tsec)) S.tsec=list[0];
+  const s=S.tsec, k=v+'-'+s, T=st(k), Qs=K[s].quiz, Vs=K[s].videos||[];
+  let h=`<div class="tpick">${list.map((x,n)=>{ const q=st(v+'-'+x), N=K[x].quiz.length;
+    const pill= q.done?`<span class="pill p-ok">✓ ${q.score} de ${N}</span>`: (q.qi>0||q.ans!==null)?`<span class="pill p-pend">En curso · ${q.qi+1} de ${N}</span>`:'<span class="pill p-lock">Pendiente</span>';
+    return `<button class="tp" aria-pressed="${s===x}" onclick="S.tsec='${x}';render(true)"><span class="lab">Test ${n+1} · ${x==='clase'?(DAYS[v].final?'Sesión final':'Clase en directo'):'Sesión VIP'}</span><b>${esc(x==='clase'?DAYS[v].title:DAYS[v].vip)}</b><span class="f"><span class="muted">${N} preguntas</span>${pill}</span></button>`; }).join('')}</div>`;
+  const rep=i=>Vs[i]?`<a href="javascript:pickVideo('${k}',${i},true)">${esc(Vs[i].t)}</a>`:'';
+  if(T.done){
+    const miss=Object.keys(T.miss).map(Number); if(!T.sent){T.sent=true; track('test_'+k,T.score+'/'+Qs.length);}
+    return h+`<div class="card done"><h2 class="h2"><b>${T.score} de ${Qs.length}</b> respuestas correctas</h2>
+      ${miss.length?`<p class="muted">Te recomendamos repasar:</p><ul style="margin:0;padding-left:22px;text-align:left">${[...new Set(miss.map(i=>Qs[i].v))].filter(x=>x!==undefined&&Vs[x]).map(x=>`<li style="margin-bottom:6px">${rep(x)}</li>`).join('')}</ul>`:'<p class="muted">Muy bien: tienes claros los conceptos.</p>'}
+      <button class="btn btn-line" onclick="resetQuiz('${k}')">Repetir el test</button></div>`;
+  }
+  const Q=Qs[T.qi];
+  h+=`<div class="card q"><div class="qbar">${Qs.map((_,i)=>`<i class="${i<T.qi||(i===T.qi&&T.ans!==null)?'on':''}"></i>`).join('')}</div>
+    <span class="lab" style="color:var(--head);font-size:17px">${s==='clase'?'Clase en directo':'Sesión VIP'} · pregunta ${T.qi+1} de ${Qs.length}</span><p class="lt-q">${esc(Q.q)}</p>
+    <div class="opts">${Q.o.map((o,i)=>{ let c=''; if(T.ans!==null){ if(i===Q.c)c='good'; else if(i===T.ans)c='bad'; } return `<button class="opt ${c}" ${T.ans!==null?'disabled':''} onclick="answer('${k}',${i})">${esc(o)}</button>`; }).join('')}</div>`;
+  if(T.ans!==null){
+    h+= T.ans===Q.c ? `<div class="why ok"><b>Correcto.</b> ${esc(Q.why)}</div>` : `<div class="why ko"><b>No es correcto.</b> ${esc(Q.why)}${Vs[Q.v]?'<br>Repasa: '+rep(Q.v):''}</div>`;
+    h+=`<button class="btn btn-ink" style="align-self:flex-start" onclick="nextQ('${k}')">${T.qi<Qs.length-1?'Siguiente pregunta':'Ver resultado'}</button>`;
+  }
+  return h+`</div>`;
+}
+function listas(v){ const K=KIT[v]||{}, ds=[], en=[]; ['clase','vip'].forEach(s=>{ if(!K[s]) return; (K[s].descargas||[]).forEach(x=>{ if(!ds.some(y=>y.u===x.u)) ds.push(x); }); (K[s].enlaces||[]).forEach(x=>{ if(!en.some(y=>y.u===x.u)) en.push(x); }); }); return {ds,en}; }
+function vDescargas(v){ const {ds,en}=listas(v);
+  return `<div class="dlg"><div class="sec"><span class="sub">Guías en PDF</span>${ds.map(d=>`<a class="res" href="${esc(d.u)}" target="_blank" rel="noopener" onclick="track('descarga',${esc(JSON.stringify(d.t))})"><span>${esc(d.t)}</span><span class="k">PDF ↓</span></a>`).join('')||'<p class="muted">Este día no tiene guías.</p>'}</div>
+   <div class="sec"><span class="sub">Enlaces oficiales</span>${en.length?`<p class="small">Usa siempre estos enlaces oficiales: no busques las aplicaciones en Google, pueden aparecer copias falsas.</p>`+en.map(d=>`<a class="res" href="${esc(d.u)}" target="_blank" rel="noopener" onclick="track('enlace',${esc(JSON.stringify(d.t))})"><span>${esc(d.t)}<span class="u">${esc(d.u.replace(/^https?:\/\//,'').replace(/\/$/,''))}</span></span><span class="k">Abrir ↗</span></a>`).join(''):'<p class="muted">Este día no tiene enlaces.</p>'}</div></div>`; }
+function vRecursos(){
+  let h=`<div><h1 class="h1">Tus <b>recursos</b></h1><p class="eb" style="margin-top:6px">Las guías y los enlaces oficiales de cada clase, día a día.</p></div>`;
+  for(let i=1;i<=NDAYS();i++){ const D=DAYS[i], m=momento(i), L=listas(i);
+    h+=`<section class="rday"><div class="rband"><img src="${esc(THUMB['dia'+i])}" alt="" style="${m==='futuro'?'filter:grayscale(1)':''}"><div><span class="dn">${D.final?'Final':'Día '+i}</span><b>${esc(D.title)}</b><span class="eb" style="font-size:15px">${esc(D.long)}</span></div></div>`;
+    h+= (m!=='futuro'&&(L.ds.length||L.en.length)) ? vDescargas(i) : `<div class="rlock">${LOCK(16)}<span>${m==='futuro'?'Se publican el '+D.wd+' '+D.num+', después de la clase.':'Se publican hoy, después de la clase.'}</span></div>`;
+    h+=`</section>`; }
+  return h;
+}
+
+/* ===== Menús ===== */
+function sideNav(){
+  const n=NDAYS(), pend=!S.style||!S.inv;
+  let h=`<aside class="side" aria-label="Área VIP"><div class="logo"><img src="${LOGO}" alt="MetaPro Academy"></div>`;
+  h+=item('hoy',IC.hoy,'Hoy',esc(todayLong()));
+  h+=`<div class="nh lab">Clases</div>`;
+  for(let i=1;i<=n;i++){ const D=DAYS[i], m=momento(i), today=i===S.day&&S.tick!=='previo'&&S.tick!=='fin';
+    h+=`<button class="ni ${m==='futuro'?'lk':''}" ${S.nav==='dia'&&S.view===i?'aria-current="page"':''} onclick="setView(${i})"><span class="ic">${m==='futuro'?LOCK(16):(D.final?'F':i)}</span><span class="t"><b>${esc(D.title)}</b><span>${today?'Hoy · 19:00':D.short+' '+D.num}</span></span>${today?'<span class="pill p-live">Hoy</span>':(m==='despues'&&hasKit(i)?'<span class="pill p-ok">✓</span>':'')}</button>`; }
+  h+=`<div class="nh lab">Tus tests</div>`;
+  h+=`<button class="ni" ${S.nav==='tests'?'aria-current="page"':''} onclick="nav('tests')"><span class="ic">${IC.test}</span><span class="t"><b>Cómo aprendes</b><span>${S.style?STYLES[S.style]:'2 min'}</span></span>${S.style?'<span class="pill p-ok">✓</span>':'<span class="pill p-pend">Pendiente</span>'}</button>`;
+  h+=`<button class="ni" ${S.nav==='tests'?'aria-current="page"':''} onclick="nav('tests')"><span class="ic">${IC.test}</span><span class="t"><b>Perfil inversor</b><span>${S.inv?esc(S.inv):'3 min'}</span></span>${S.inv?'<span class="pill p-ok">✓</span>':'<span class="pill p-pend">Pendiente</span>'}</button>`;
+  h+=`<div class="nh lab">Material</div>`+item('recursos',IC.rec,'Recursos','Guías y enlaces por día');
+  h+=`<div class="foot">${item('brain',IC.brain,'MetaPro Brain',brainOn()?'Tu copiloto con IA':'Desde el Día 2')}${adminOn()?item('admision',IC.adm,'Proceso de admisión','Sigue con nosotros'):''}<button class="ni" onclick="logout()"><span class="ic">${IC.out}</span><span class="t"><b>Salir</b></span></button></div></aside>`;
+  return h;
+}
+function item(n,ic,t,sub){ return `<button class="ni" ${S.nav===n?'aria-current="page"':''} onclick="nav('${n}')"><span class="ic">${ic}</span><span class="t"><b>${t}</b><span>${sub}</span></span></button>`; }
+function topBar(withNav){
+  const c = S.nav==='dia' ? `Clases › <b>${DAYS[S.view]&&DAYS[S.view].final?'Sesión final':'Día '+S.view}</b>` : ({hoy:'<b>Hoy</b>',clases:'<b>Clases</b>',recursos:'<b>Recursos</b>',tests:'<b>Tus tests</b>',brain:'<b>MetaPro Brain</b>',admision:'<b>Proceso de admisión</b>'}[S.nav]||'');
+  const pend=!S.style||!S.inv;
+  return `<div class="top"><img class="lg" src="${LOGO}" alt="MetaPro Academy">${withNav?`<div class="crumb">${c}</div><button class="av" aria-label="Tus tests y tu perfil" onclick="nav('tests')">${esc((S.name||'·').charAt(0).toUpperCase())}${pend?'<span class="dot"></span>':''}</button>`:`<span class="lab" style="color:var(--head);font-size:18px;text-align:right">Área VIP<br>Finanzas Pro</span>`}</div>`;
+}
+function bottomNav(){
+  const cur = S.nav==='dia'?'clases':S.nav;
+  const it=[['hoy','Hoy','hoy'],['clases','Clases','clases'],['recursos','Recursos','rec'],['tests','Tests','test'],['brain','Brain','brain']];
+  if(adminOn()) it.push(['admision','Admisión','adm']);   /* la admisión aparece desde el Día 3 */
+  const pend=!S.style||!S.inv;
+  return `<nav class="bnav" aria-label="Menú" style="grid-template-columns:repeat(${it.length},1fr)">${it.map(([n,t,ic])=>`<button class="${n==='admision'?'adm':''}" ${cur===n?'aria-current="page"':''} onclick="nav('${n}')"><span class="bi">${IC[ic]}${n==='tests'&&pend?'<i class="bd"></i>':''}</span>${t}</button>`).join('')}</nav>`;
+}
+const FOOT=`<footer><p><b style="color:var(--ink)">Aviso:</b> En MetaPro Academy no damos consejos de inversión. Todo el contenido de esta área tiene una finalidad exclusivamente educativa. Cada persona es responsable de sus propias decisiones de inversión.</p><p>¿Necesitas ayuda? Escríbenos a <a href="mailto:pregunta@metapro.academy">pregunta@metapro.academy</a> · <a href="https://metapro.academy" target="_blank" rel="noopener">© MetaPro Academy</a></p></footer>`;
+
+/* ===== Cinta: próxima clase ===== */
+function tickerMsgs(){
+  const d=S.day, D=DAYS[d], tk=S.tick;
+  if(tk==='previo'){ const a=[]; if(PREVIA) a.push('Sesión VIP de preparación: '+PREVIA.long.toLowerCase()+' a las '+(PREVIA.at||'19:00')+' h (hora España)'+shortLocal(madUtc('previa',PREVIA.at||'19:00')));
+    a.push('Empezamos el '+DAYS[1].long.toLowerCase()+' a las 19:00 h (hora España)'+shortLocal(madUtc(1,'19:00'))); a.push('Día 1: '+DAYS[1].title); return a; }
+  if(tk==='antes'){
+    if(D.final) return ['Hoy a las 19:00 h (hora España)'+shortLocal(madUtc(d,'19:00'))+': sesión final VIP por Zoom','Implementa lo aprendido y resuelve tus dudas con los profesores'];
+    return ['Nos vemos hoy a las 19:00 h (hora España)'+shortLocal(madUtc(d,'19:00'))+' en el directo',
+            D.vip?'Sesión VIP'+(D.vipAt?' a las '+D.vipAt+' h'+shortLocal(madUtc(d,D.vipAt)):' al acabar la clase, hacia las 20:30 h'+shortLocal(madUtc(d,'20:30'))):'Hoy no hay sesión VIP: solo la clase en directo',
+            'Día '+d+': '+D.title];
+  }
+  if(tk==='directo') return D.vip?['Ahora: clase en directo','A continuación, sesión VIP por Zoom: '+D.vip]:['Ahora: clase en directo','Hoy no hay sesión VIP'];
+  if(tk==='vip') return ['Ahora: sesión VIP por Zoom · '+D.vip,'Entra desde tu Área VIP'];
+  if(tk!=='fin' && d<5){ const N=DAYS[d+1];
+    return ['Mañana '+N.wd+', 19:00 h (hora España)'+shortLocal(madUtc(d+1,'19:00'))+': '+N.title, N.vip?'Sesión VIP: '+N.vip:'Último día de la semana'];
+  }
+  if(!SHOW_DAY6) return ['Repasa aquí lo imprescindible de cada clase y cada sesión VIP','Si tienes dudas, pregunta en el grupo VIP de WhatsApp etiquetando a tu profesor'];
+  if(d<6&&DAYS[6]) return [DAYS[6].long+', 19:00 h (hora España)'+shortLocal(madUtc(6,'19:00'))+': '+DAYS[6].title,'Te avisamos también en el grupo VIP de WhatsApp'];
+  return ['Repasa aquí lo imprescindible de cada clase y cada sesión VIP','Si tienes dudas, pregunta en el grupo VIP de WhatsApp etiquetando a tu profesor'];
+}
+function renderTicker(){
+  const el=$('#ticker'); if(!el) return;
+  const msgs=tickerMsgs();
+  const grp='<span class="tk-grupo">'+msgs.map(m=>'<span class="tk">'+esc(m)+'</span><span class="tk-sep" aria-hidden="true">✦</span>').join('')+'</span>';
+  el.setAttribute('aria-label',msgs.join('. '));
+  el.innerHTML='<div class="tk-pista">'+grp+grp.replace('class="tk-grupo"','class="tk-grupo" aria-hidden="true"')+'</div>';
+  const pista=el.firstChild; requestAnimationFrame(()=>{ const w=pista.scrollWidth/2; pista.style.setProperty('--tkdur',Math.max(30,w/55)+'s'); });
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('#ticker'); if(t) t.classList.toggle('paused'); });
+
+/* ===== Interacciones ===== */
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+let AUD=null, AUD_KEY='';
+function ensureAudio(k){
+  if(AUD&&AUD_KEY===k) return AUD;
+  if(AUD){ AUD.pause(); const b=document.getElementById('aplay-'+AUD_KEY); if(b)b.innerHTML=ICON_PLAY; }
+  AUD_KEY=k; AUD=new Audio(kitOf(k).audio); AUD.preload='metadata';
+  AUD.addEventListener('timeupdate',()=>{const f=document.getElementById('afill-'+k),c=document.getElementById('acur-'+k); if(f&&AUD.duration){f.style.width=(AUD.currentTime/AUD.duration*100)+'%'; c.textContent=fmt(AUD.currentTime);}});
+  AUD.addEventListener('loadedmetadata',()=>{const d=document.getElementById('adur-'+k); if(d)d.textContent=fmt(AUD.duration);});
+  AUD.addEventListener('ended',()=>{const b=document.getElementById('aplay-'+k); if(b)b.innerHTML=ICON_PLAY;});
+  return AUD;
+}
+function toggleAudio(k){ const a=ensureAudio(k); a.playbackRate=S.speed; const b=document.getElementById('aplay-'+k); if(a.paused){a.play(); b.innerHTML=ICON_PAUSE; if(!st(k).asent){st(k).asent=1;track('audio_'+k);}} else {a.pause(); b.innerHTML=ICON_PLAY;} }
+function stopAudio(){ if(AUD&&!AUD.paused){ AUD.pause(); } }
+function seekAudio(e,k){ const a=ensureAudio(k); const r=e.currentTarget.getBoundingClientRect(); const g=()=>{a.currentTime=(e.clientX-r.left)/r.width*a.duration;}; if(a.duration)g(); else a.addEventListener('loadedmetadata',g,{once:true}); }
+function cycleSpeed(k){ const sp=[1,1.25,0.75]; S.speed=sp[(sp.indexOf(S.speed)+1)%sp.length]; if(AUD)AUD.playbackRate=S.speed; document.querySelectorAll('[id^="aspeed-"]').forEach(x=>x.textContent='Velocidad: '+String(S.speed).replace('.',',')+'x'); }
+function pickVideo(k,i,scroll){ const T=st(k); T.video=i; T.vpicked=true; const sec=k.split('-')[1]; if(S.tab!==sec){ S.tab=sec; } const y=scrollY; render(true); scrollTo(0,y); const f=document.getElementById('vframe-'+k); if(f) f.scrollIntoView({block:'center',behavior:'smooth'}); }
+function playVideo(k){ const K=kitOf(k), x=K.videos[st(k).video]; stopAudio(); track('video_'+k,x.t); const fr=document.getElementById('vframe-'+k); fr.innerHTML= x.mp4 ? `<video src="${esc(x.mp4)}" controls autoplay playsinline preload="metadata"></video>` : `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt||K.yt}?start=${x.s}&end=${x.e}&autoplay=1&rel=0${YT_JS}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(x.t)}"></iframe>`;
+  const capT=String(k).replace(/^\d+-?/,'')+': '+x.t, capD=parseInt(k,10)||S.view;
+  if(x.mp4) progVideo(fr.querySelector('video'),'capsula',capD,capT); else progYT(fr.querySelector('iframe'),'capsula',capD,capT,+x.s||0,+x.e||0); }
+function resetQuiz(k){ if(k===undefined){ Object.keys(SEC).forEach(x=>delete SEC[x]); return; } const T=st(k); Object.assign(T,{qi:0,ans:null,score:0,done:false,sent:false,miss:{}}); rerenderQuiz(); }
+function answer(k,i){ const T=st(k), Q=kitOf(k).quiz[T.qi]; T.ans=i; if(i===Q.c)T.score++; else T.miss[T.qi]=1; rerenderQuiz(); }
+function nextQ(k){ const T=st(k); if(T.qi<kitOf(k).quiz.length-1){T.qi++;T.ans=null;} else T.done=true; rerenderQuiz(); }
+function rerenderQuiz(){ const y=scrollY; render(true); scrollTo(0,y); }
+
+/* ===== Modo revisión (solo equipo: ?revision=mp33equipo) ===== */
+function pvBar(){
+  if(!PREVIEW) return;
+  let b=document.getElementById('pvbar'); if(!b){ b=document.createElement('div'); b.id='pvbar'; document.body.prepend(b); }
+  b.style.cssText='background:#2E2B27;color:#F2D29A;font:15px Poppins,sans-serif;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center';
+  const sel=(id,opts,val)=>`<select id="${id}" style="font:15px Poppins;padding:3px">${opts.map(([v,t])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${t}</option>`).join('')}</select>`;
+  const dias=[[0,'Real (hora actual)']]; for(let i=1;i<=NDAYS();i++) dias.push([i,DAYS[i].short+' '+DAYS[i].num]);
+  b.innerHTML=`<b>Modo revisión (solo equipo)</b>
+   <label>Edición ${sel('pve',EDICIONES.map(e=>[e,e.toUpperCase()]),ED)}</label>
+   <label>Día ${sel('pvd',dias,S.ovDay||0)}</label>
+   <label>Momento ${sel('pvp',[['previo','Antes de empezar la semana'],['antes','Antes de la clase'],['directo','Durante la clase'],['vip','Durante la VIP'],['despues','Después']],S.ovPh||'antes')}</label>
+   <label>Perfil inversor ${sel('pvi',[['','Sin hacer'],['Halcón','Halcón'],['Toro','Toro'],['Ardilla','Ardilla'],['Oveja','Oveja'],['Avestruz','Avestruz']],S.inv)}</label>
+   <label>Estilo ${sel('pvs',[['','Sin test'],['activo','Activo'],['reflexivo','Reflexivo'],['teorico','Teórico'],['pragmatico','Pragmático']],S.style)}</label>
+   <span>Contenido v${CONTENIDO_VER}${CONTENIDO_URL?' (servidor)':' (copia de la página)'}</span>
+   <button onclick="logout()" style="font:15px Poppins;padding:3px 10px">Volver a la entrada</button>`;
+  b.querySelector('#pve').onchange=e=>{ const u=new URL(location.href); u.searchParams.set('ed',e.target.value); location.href=u.toString(); };
+  b.querySelector('#pvd').onchange=e=>{S.ovDay=+e.target.value;LS.set('pvDay',S.ovDay);clock();S.view=S.day;render();};
+  b.querySelector('#pvp').onchange=e=>{S.ovPh=e.target.value;LS.set('pvPh',S.ovPh);clock();S.view=S.day;render();};
+  b.querySelector('#pvi').onchange=e=>{S.inv=e.target.value;render();};
+  b.querySelector('#pvs').onchange=e=>{S.style=e.target.value;LS.set('vipStyle',S.style);render();};
+}
+
+/* ===== Pintado ===== */
+function render(keep){
+  pvBar(); if(!keep) renderTicker();
+  const app=$('#app'); let inner, panel=false;
+  if(S.screen==='entrada') inner=vEntrada(false);
+  else if(S.screen==='error') inner=vEntrada(true);
+  else if(S.screen==='bienvenida') inner=vBienvenida();
+  else if(S.screen==='test') inner=vTest();
+  else { panel=true; inner=({hoy:vHoy,clases:vClases,dia:vDia,recursos:vRecursos,tests:vTests,brain:vBrain,admision:vAdmision}[S.nav]||vHoy)(); }
+  app.innerHTML = `<div class="app ${panel?'':'solo'}">${panel?sideNav():''}<div class="main">${topBar(panel)}<div class="content">${inner}</div>${FOOT}</div></div>${panel?bottomNav():''}`;
+  if(AUD && AUD_KEY){ const f=document.getElementById('afill-'+AUD_KEY); if(f&&AUD.duration){ f.style.width=(AUD.currentTime/AUD.duration*100)+'%'; document.getElementById('acur-'+AUD_KEY).textContent=fmt(AUD.currentTime); document.getElementById('adur-'+AUD_KEY).textContent=fmt(AUD.duration); } const b=document.getElementById('aplay-'+AUD_KEY); if(b) b.innerHTML=AUD.paused?ICON_PLAY:ICON_PAUSE; }
+}
+render();
+cargarContenido();
+if(S.tel) api({accion:'check',tel:S.tel},r=>{ if(r&&r.ok){ applyUser(r); if(edSwitch(r)) return; render(true); } });
+setInterval(()=>{ if(clock()) render(); },60000);
+</script>
+</body>
+</html>
