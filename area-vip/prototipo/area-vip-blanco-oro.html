@@ -229,7 +229,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .rband img{width:80px}.rband .dn{font-size:33px}.rband b{font-size:18.5px}
   .bnav{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:0;margin-top:auto;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(10px + env(safe-area-inset-bottom,0px));z-index:6}
   .bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13.5px;color:var(--muted);padding:6px 0}
-  .bnav button svg{width:22px;height:22px}
+  .bnav button svg{width:24px;height:24px}
+  .bnav button{font-size:12.5px!important;padding:6px 0}
+  .bnav .bi{position:relative;display:grid;place-items:center;height:32px;min-width:32px}
+  .tgrid{grid-template-columns:1fr}
+  .main{min-height:100vh}
+  .bnav .bd{position:absolute;top:-2px;right:-6px;width:9px;height:9px;border-radius:50%;background:var(--live);border:2px solid var(--bg)}
+  .bnav button.adm{color:var(--head)}
+  .bnav button.adm .bi{background:var(--chip);border-radius:10px;padding:0 10px}
   .bnav button[aria-current="page"]{color:var(--head);font-weight:600}
 }
 @media (prefers-reduced-motion:no-preference){ .ch,.dc,.opt,.tp,.res{transition:border-color .15s,background .15s} }
@@ -280,19 +287,22 @@ function side(){
   [1,2,3,4,5].forEach(i=>{ const s=st(i), p=prog(i);
     h+=`<button class="ni ${s==='lock'?'lk':''}" ${ST.view==='dia'&&ST.day===i?'aria-current="page"':''} onclick="${openDay(i)}"><span class="ic">${s==='lock'?LOCK(15):i}</span><span class="t"><b>${esc(D(i).title)}</b><span>${s==='hoy'?'Hoy · 19:00':D(i).short+' '+D(i).num+(s==='ok'?' · '+p.pct+' %':'')}</span>${s==='ok'?`<div class="mini"><i style="width:${p.pct}%"></i></div>`:''}</span>${s==='hoy'?'<span class="pill p-live">Hoy</span>':s==='ok'&&p.pct===100?'<span class="pill p-ok">✓</span>':''}</button>`; });
   h+=`<div class="nh lab">Tus tests</div>`;
-  Object.keys(TESTS).forEach(k=>{ const ok=ST.tests[k]; h+=`<button class="ni" onclick="go('perfil')"><span class="ic">${IC.test}</span><span class="t"><b>${TESTS[k].t}</b><span>${TESTS[k].min}</span></span>${ok?'<span class="pill p-ok">✓</span>':'<span class="pill p-pend">Pendiente</span>'}</button>`; });
+  Object.keys(TESTS).forEach(k=>{ const ok=ST.tests[k]; h+=`<button class="ni" ${ST.view==='tests'?'aria-current="page"':''} onclick="go('tests')"><span class="ic">${IC.test}</span><span class="t"><b>${TESTS[k].t}</b><span>${TESTS[k].min}</span></span>${ok?'<span class="pill p-ok">✓</span>':'<span class="pill p-pend">Pendiente</span>'}</button>`; });
   h+=`<div class="nh lab">Material</div>`+item('recursos',IC.rec,'Recursos','Guías y enlaces por día',ST.view==='recursos');
   h+=`<div class="foot">${item('brain',IC.brain,'MetaPro Brain','Tu copiloto con IA',ST.view==='brain')}${item('admision',IC.adm,'Proceso de admisión','Sigue con nosotros',ST.view==='admision')}</div></aside>`;
   return h;
 }
 function item(v,ic,t,sub,cur){ return `<button class="ni" ${cur?'aria-current="page"':''} onclick="go('${v}')"><span class="ic">${ic}</span><span class="t"><b>${t}</b><span>${sub}</span></span></button>`; }
 function topBar(){
-  const c= ST.view==='dia' ? `Clases › <b>Día ${ST.day}</b>` : ({hoy:'<b>Hoy</b>',clases:'<b>Clases</b>',recursos:'<b>Recursos</b>',perfil:'<b>Mi perfil</b>',brain:'<b>MetaPro Brain</b>',admision:'<b>Proceso de admisión</b>'}[ST.view]||'');
+  const c= ST.view==='dia' ? `Clases › <b>Día ${ST.day}</b>` : ({hoy:'<b>Hoy</b>',clases:'<b>Clases</b>',recursos:'<b>Recursos</b>',perfil:'<b>Mi perfil</b>',tests:'<b>Tus tests</b>',brain:'<b>MetaPro Brain</b>',admision:'<b>Proceso de admisión</b>'}[ST.view]||'');
   const pend=Object.values(ST.tests).some(x=>!x);
   return `<div class="top"><img class="lg" src="${LOGO}" alt="MetaPro Academy"><div class="crumb">${c}</div><button class="av" aria-label="Mi perfil y tests" onclick="go('perfil')">L${pend?'<span class="dot"></span>':''}</button></div>`;
 }
-function bnav(){ const cur= ST.view==='recursos'?'recursos': (ST.view==='dia'||ST.view==='clases')?'clases':'hoy';
-  return `<nav class="bnav" aria-label="Menú">${[['hoy','Hoy','hoy'],['clases','Clases','clases'],['recursos','Recursos','rec']].map(([v,t,ic])=>`<button ${cur===v?'aria-current="page"':''} onclick="go('${v}')">${IC[ic]}${t}</button>`).join('')}</nav>`; }
+function bnav(){ const cur= ST.view==='recursos'?'recursos': (ST.view==='dia'||ST.view==='clases')?'clases': ST.view==='tests'?'tests': ST.view==='brain'?'brain': ST.view==='admision'?'admision':'hoy';
+  const it=[['hoy','Hoy','hoy'],['clases','Clases','clases'],['recursos','Recursos','rec'],['tests','Tests','test'],['brain','Brain','brain']];
+  if(TODAY>=3) it.push(['admision','Admisión','adm']);   /* la admisión aparece desde el miércoles (día 3) */
+  const pend=Object.values(ST.tests).some(x=>!x);
+  return `<nav class="bnav" aria-label="Menú" style="grid-template-columns:repeat(${it.length},1fr)">${it.map(([v,t,ic])=>`<button class="${v==='admision'?'adm':''}" ${cur===v?'aria-current="page"':''} onclick="go('${v}')"><span class="bi">${IC[ic]}${v==='tests'&&pend?'<i class="bd"></i>':''}</span>${t}</button>`).join('')}</nav>`; }
 
 /* ---------- franjas del día: botón según el momento ---------- */
 function slots(i){ const d=D(i), today=i===TODAY, ph=today?ST.ph:(i<TODAY?'despues':'antes'), va=d.vipAt||'20:30';
@@ -313,7 +323,7 @@ function todayCard(){ const t=D(TODAY); return `<section class="today" aria-labe
   ${slots(TODAY)}
   ${ST.ph==='despues'?`<button class="btn btn-acc" style="align-self:flex-start" onclick="go('dia',${TODAY},'clase')">Ver el kit del día →</button>`:''}
   <span style="font-size:12.5px;color:var(--hero-mute)">En tu zona horaria (Ciudad de México): 12:00 h y 13:30 h</span></div></section>`; }
-function testsBlock(){ return `<div class="sec"><h2 class="h2">Tus <b>tests</b></h2><div class="tgrid">${Object.keys(TESTS).map(k=>{ const ok=ST.tests[k], T=TESTS[k];
+function testsBlock(noTitle){ return `<div class="sec">${noTitle?'':'<h2 class="h2">Tus <b>tests</b></h2>'}<div class="tgrid">${Object.keys(TESTS).map(k=>{ const ok=ST.tests[k], T=TESTS[k];
   return `<div class="tst ${ok?'':'pend'}">${ok?'<span class="pill p-ok" style="align-self:flex-start">✓ Hecho</span>':'<span class="pill p-pend" style="align-self:flex-start">Pendiente</span>'}<b>${T.t}</b><span class="muted">${ok?T.hecho:T.pend}</span><button class="btn ${ok?'btn-line':'btn-ink'}" onclick="ST.tests['${k}']=${!ok};render()">${ok?'Repetir':'Hacer · '+T.min}</button></div>`; }).join('')}</div></div>`; }
 function dayCards(){ return `<div class="days">${[1,2,3,4,5].map(i=>{ const s=st(i), p=prog(i);
   return `<button class="dc ${s==='lock'?'lk':''}" onclick="${openDay(i)}"><div class="im"><img src="${TH['dia'+i]}" alt="">${s==='lock'?`<span class="lo"><span>${LOCK(18)}</span></span>`:''}</div><div class="cp"><span class="lab">Día ${i} · ${D(i).short} ${D(i).num}</span><b>${esc(D(i).title)}</b>${s==='ok'?`<span class="progress"><i style="width:${p.pct}%"></i></span>`:s==='hoy'?'<span class="pill p-live" style="align-self:flex-start">Hoy</span>':`<span class="pill p-lock" style="align-self:flex-start">${LOCK(12)} Se abre el ${D(i).wd}</span>`}</div></button>`; }).join('')}</div>`; }
@@ -380,6 +390,7 @@ function vRecursos(){
     h+=`</section>`; });
   return h;
 }
+function vTests(){ return `<div><h1 class="h1">Tus <b>tests</b></h1><p class="muted" style="margin:6px 0 0">Dos tests cortos para que el Área VIP se adapte a ti.</p></div>${testsBlock(true)}`; }
 function vPerfil(){ return `<div><h1 class="h1">Mi <b>perfil</b></h1></div>${testsBlock()}${waBlock()}
   <div class="sec"><button class="res" onclick="go('brain')"><span>MetaPro Brain · tu copiloto con IA</span><span class="k">Abrir ↗</span></button><button class="res" onclick="go('admision')"><span>Proceso de admisión a la academia</span><span class="k">Ver →</span></button></div>
   <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>Has entrado con <b>+52 55 •••• 4821</b></span><button class="btn btn-line">Salir</button></div>`; }
@@ -387,7 +398,7 @@ function vBrain(){ return `<div><h1 class="h1">MetaPro <b>Brain</b></h1></div><d
 function vAdmision(){ return `<div class="today" style="grid-template-columns:1fr"><div class="in" style="padding:30px"><span class="lab" style="color:var(--acc-hi);font-size:15px">Siguiente paso</span><h3 style="font-size:24px">Proceso de admisión a la academia</h3><p style="margin:0">Si quieres seguir formándote con nosotros, solicita tu plaza. Revisaremos tu caso contigo.</p><button class="btn btn-acc" style="align-self:flex-start">Solicitar mi plaza</button></div></div>`; }
 
 function render(){
-  const v=ST.view, body=({hoy:vHoy,clases:vClases,dia:vDia,recursos:vRecursos,perfil:vPerfil,brain:vBrain,admision:vAdmision}[v]||vHoy)();
+  const v=ST.view, body=({tests:vTests,hoy:vHoy,clases:vClases,dia:vDia,recursos:vRecursos,perfil:vPerfil,brain:vBrain,admision:vAdmision}[v]||vHoy)();
   document.getElementById('app').innerHTML=side()+`<div class="main">${topBar()}<div class="content">${body}</div>${bnav()}</div>`;
 }
 document.getElementById('seg-dev').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
