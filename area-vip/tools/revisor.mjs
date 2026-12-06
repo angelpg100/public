@@ -50,6 +50,7 @@ for (const d of DIAS) {
     const h = head(u); add(7, d, 'Miniatura ' + k, h.code === 200 || h.code === 206 ? 'ok' : 'bloquea', h.code + ' ' + h.type); }
   // Regla 4: «Entrar al directo» lleva a StreamYard (la sesión final va por Zoom)
   if (D.final) add(4, d, 'Enlace de la sesión final', /^https:\/\/us06web\.zoom\.us\//.test(D.live || '') ? 'ok' : 'bloquea', D.live || 'falta');
+  else if (/^https:\/\/us06web\.zoom\.us\//.test(D.live || '')) add(4, d, 'Botón «Entrar al directo»', 'aviso', 'esta clase es por Zoom, no por StreamYard: confirmar que es lo previsto · ' + D.live);
   else add(4, d, 'Botón «Entrar al directo» → StreamYard', /^https:\/\/streamyard\.com\//.test(D.live || '') ? 'ok' : (D.live ? 'bloquea' : 'aviso'), D.live || 'FALTA el enlace de StreamYard');
   if (D.live && permitido(D.live)) { const h = head(D.live); if (!(h.code >= 200 && h.code < 400)) add(4, d, 'El enlace del directo responde', 'bloquea', String(h.code)); }
   if (D.vip && !D.final) { add(4, d, 'Botón «Entrar en Zoom» (sesión VIP)', /^https:\/\/us06web\.zoom\.us\//.test(D.zoom || '') ? 'ok' : (D.zoom ? 'bloquea' : 'aviso'), D.zoom || 'FALTA el enlace de Zoom'); }
